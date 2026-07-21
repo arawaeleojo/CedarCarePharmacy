@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments - Cedar Care Pharmacy</title>
+    <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #0b7a42;
+            --primary-light: #eef7f2;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --bg-body: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+            --sidebar-width: 280px;
+            --card-radius: 18px;
+            --btn-radius: 12px;
+            --shadow-subtle: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: #fff;
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1040;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: margin-left 0.3s ease, width 0.3s ease;
+        }
+
+        @media (max-width: 991.98px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+
+        .sidebar-logo {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-nav {
+            padding: 24px 16px;
+            flex-grow: 1;
+        }
+
+        .nav-link-custom {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            font-weight: 500;
+            border-radius: var(--btn-radius);
+            margin-bottom: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link-custom:hover {
+            background-color: var(--primary-light);
+            color: var(--primary-green);
+        }
+
+        .nav-link-custom.active {
+            background-color: var(--primary-green);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(11, 122, 66, 0.2);
+        }
+
+        .nav-link-custom i {
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nested-nav {
+            list-style: none;
+            padding-left: 38px;
+            margin-bottom: 8px;
+            display: none;
+        }
+
+        .nested-nav.show {
+            display: block;
+        }
+
+        .nested-link {
+            display: block;
+            padding: 8px 12px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .nested-link:hover,
+        .nested-link.active {
+            color: var(--primary-green);
+            background-color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        .top-header {
+            background-color: #fff;
+            padding: 16px 32px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+        }
+
+        .dash-card {
+            background: var(--card-bg);
+            border-radius: var(--card-radius);
+            padding: 24px;
+            box-shadow: var(--shadow-subtle);
+            border: none;
+            height: 100%;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background-color: var(--primary-light);
+            color: var(--primary-green);
+        }
+
+        .table-rounded-wrapper {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background-color: #f9fafb;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 16px;
+            vertical-align: middle;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .bg-paid {
+            background-color: #dcfce3;
+            color: #16a34a;
+        }
+
+        .bg-pending {
+            background-color: #fffbeb;
+            color: #d97706;
+        }
+
+        .bg-failed {
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1030;
+            display: none;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <a href="../index.html"><img src="../assets/img/logo.png" alt="Cedar Care Pharmacy" height="40"></a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link-custom"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="orders.html" class="nav-link-custom"><i class="fas fa-box"></i> Orders</a>
+            <a href="categories.html" class="nav-link-custom"><i class="fas fa-tags"></i> Categories</a>
+            <a href="products.html" class="nav-link-custom"><i class="fas fa-pills"></i> Products</a>
+
+            <a href="#" class="nav-link-custom" id="featuredToggle">
+                <i class="fas fa-star"></i> Featured <i class="fas fa-chevron-down ms-auto"
+                    style="font-size: 0.8rem;"></i>
+            </a>
+            <ul class="nested-nav" id="featuredMenu">
+                <li><a href="featured_categories.html" class="nested-link">Featured Categories</a></li>
+                <li><a href="featured_products.html#products" class="nested-link">Featured Products</a></li>
+            </ul>
+
+            <a href="inventory.html" class="nav-link-custom"><i class="fas fa-warehouse"></i> Inventory</a>
+            <a href="customers.html" class="nav-link-custom"><i class="fas fa-users"></i> Customers</a>
+            <a href="payments.html" class="nav-link-custom active"><i class="fas fa-credit-card"></i> Payments</a>
+            <a href="outreaches.html" class="nav-link-custom"><i class="fas fa-hand-holding-medical"></i> Outreaches</a>
+
+            <!-- <a href="#" class="nav-link-custom" id="settingsToggle">
+                <i class="fas fa-cog"></i> Settings <i class="fas fa-chevron-down ms-auto"
+                    style="font-size: 0.8rem;"></i>
+            </a>
+            <ul class="nested-nav" id="settingsMenu">
+                <li><a href="settings.html#general" class="nested-link">General</a></li>
+                <li><a href="settings.html#branding" class="nested-link">Branding</a></li>
+                <li><a href="settings.html#payments" class="nested-link">Payments</a></li>
+                <li><a href="settings.html#shipping" class="nested-link">Shipping</a></li>
+                <li><a href="settings.html#homepage" class="nested-link">Homepage</a></li>
+                <li><a href="settings.html#contact" class="nested-link">Contact Info</a></li>
+            </ul> -->
+
+            <a href="profile.html" class="nav-link-custom"><i class="fas fa-user-shield"></i> Profile</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn border-0 d-lg-none" id="mobileMenuBtn"><i
+                        class="fas fa-bars fs-4 text-dark"></i></button>
+                <h4 class="fw-bolder mb-0 d-none d-sm-block">Payments</h4>
+            </div>
+            <div class="header-actions">
+                <div class="dropdown">
+                    <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle text-dark fw-semibold"
+                        data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=eef7f2&color=0b7a42" alt="Admin"
+                            class="rounded-circle me-2" width="40">
+                        <span class="d-none d-md-inline">Admin User</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm rounded-4 mt-3">
+                        <li><a class="dropdown-item py-2" href="profile.html">My Profile</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item py-2 text-danger" href="../login.html">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-4 p-md-5">
+            <div class="row g-4 mb-5">
+                <div class="col-sm-6 col-xl-3">
+                    <div class="dash-card d-flex align-items-center gap-3">
+                        <div class="stat-icon"><i class="fas fa-wallet"></i></div>
+                        <div>
+                            <h3 class="fw-bold mb-0">₦4.2M</h3>
+                            <small class="text-muted">Total Revenue</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="dash-card d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="fas fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold mb-0">1,240</h3>
+                            <small class="text-muted">Successful</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="dash-card d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-warning bg-opacity-10 text-warning"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h3 class="fw-bold mb-0">45</h3>
+                            <small class="text-muted">Pending</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="dash-card d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-times-circle"></i>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold mb-0">12</h3>
+                            <small class="text-muted">Failed</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dash-card p-0">
+                <div class="p-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <h5 class="fw-bold mb-0">Transactions</h5>
+                    <button class="btn btn-sm btn-outline-secondary rounded-pill border px-3"><i
+                            class="fas fa-file-export"></i> Export CSV</button>
+                </div>
+                <div class="table-responsive table-rounded-wrapper border-0 rounded-0">
+                    <table class="table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Order</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Method</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold text-dark">TRX-982341</td>
+                                <td><a href="orders.html"
+                                        class="text-success text-decoration-none fw-semibold">#CCP-2043</a></td>
+                                <td>Eleojo Arawa</td>
+                                <td class="fw-bold">₦12,500.00</td>
+                                <td class="text-muted small">Paystack</td>
+                                <td><span class="status-badge bg-paid">Successful</span></td>
+                                <td class="text-muted small">July 21, 2026</td>
+                                <td><button class="btn btn-sm btn-light border px-3 rounded-pill fw-medium"
+                                        data-bs-toggle="modal" data-bs-target="#paymentModal">View</button></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold text-dark">TRX-982340</td>
+                                <td><a href="orders.html"
+                                        class="text-success text-decoration-none fw-semibold">#CCP-2042</a></td>
+                                <td>John Doe</td>
+                                <td class="fw-bold">₦8,200.00</td>
+                                <td class="text-muted small">Bank Transfer</td>
+                                <td><span class="status-badge bg-pending">Pending</span></td>
+                                <td class="text-muted small">July 20, 2026</td>
+                                <td><button class="btn btn-sm btn-light border px-3 rounded-pill fw-medium"
+                                        data-bs-toggle="modal" data-bs-target="#paymentModal">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal: View Payment -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: var(--card-radius); border: none;">
+                <div class="modal-header border-bottom p-4">
+                    <h5 class="modal-title fw-bold">Transaction Details</h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="text-center mb-4">
+                        <div class="stat-icon bg-success bg-opacity-10 text-success rounded-circle mx-auto mb-2"><i
+                                class="fas fa-check"></i></div>
+                        <h3 class="fw-bolder text-dark mb-0">₦12,500.00</h3>
+                        <span class="status-badge bg-paid mt-2">Successful</span>
+                    </div>
+                    <ul class="list-group list-group-flush mb-4 small">
+                        <li class="list-group-item d-flex justify-content-between px-0"><span
+                                class="text-muted">Transaction Ref</span><span class="fw-bold">TRX-982341</span></li>
+                        <li class="list-group-item d-flex justify-content-between px-0"><span class="text-muted">Order
+                                ID</span><span class="fw-bold text-success">#CCP-2043</span></li>
+                        <li class="list-group-item d-flex justify-content-between px-0"><span
+                                class="text-muted">Gateway</span><span class="fw-bold">Paystack</span></li>
+                        <li class="list-group-item d-flex justify-content-between px-0"><span
+                                class="text-muted">Customer</span><span class="fw-bold">Eleojo Arawa</span></li>
+                        <li class="list-group-item d-flex justify-content-between px-0"><span
+                                class="text-muted">Date</span><span class="fw-bold">July 21, 2026 10:45 AM</span></li>
+                    </ul>
+                    <button class="btn btn-outline-secondary w-100 fw-bold border rounded-pill"><i
+                            class="fas fa-file-export me-2"></i> Export Receipt</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const toggles = [{ btn: 'featuredToggle', menu: 'featuredMenu' }, { btn: 'settingsToggle', menu: 'settingsMenu' }];
+        toggles.forEach(t => {
+            const btn = document.getElementById(t.btn); const menu = document.getElementById(t.menu);
+            if (btn && menu) btn.addEventListener('click', (e) => { e.preventDefault(); menu.classList.toggle('show'); btn.querySelector('.fa-chevron-down').style.transform = menu.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0)'; });
+        });
+        const sidebar = document.getElementById('sidebar'); const mobileMenuBtn = document.getElementById('mobileMenuBtn'); const sidebarOverlay = document.getElementById('sidebarOverlay');
+        mobileMenuBtn.addEventListener('click', () => { sidebar.classList.add('mobile-open'); sidebarOverlay.classList.add('show'); });
+        sidebarOverlay.addEventListener('click', () => { sidebar.classList.remove('mobile-open'); sidebarOverlay.classList.remove('show'); });
+    </script>
+</body>
+
+</html>

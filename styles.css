@@ -1,0 +1,429 @@
+/* ==========================================================================
+   1. GLOBAL VARIABLES & TYPOGRAPHY
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Brand Colors */
+    --primary-green: #0d824d; 
+    --primary-green-hover: #086339;
+    --primary-light: #eef7f2;
+    --secondary-blue: #1c3664;
+    
+    /* Neutrals (Strictly Light Theme) */
+    --bg-main: #ffffff;
+    --bg-secondary: #f8fafc;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    
+    /* Typography */
+    --font-primary: 'Space Grotesk', sans-serif;
+    
+    /* Utilities */
+    --transition-speed: 0.3s;
+    --border-radius-sm: 6px;
+    --border-radius-md: 10px;
+    --border-radius-lg: 16px;
+    --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+/* Base Reset & Enforcement */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--bg-main) !important;
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-speed) ease;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ==========================================================================
+   2. BUTTONS & INPUTS
+   ========================================================================== */
+.btn-primary-custom {
+    background-color: var(--primary-green);
+    color: var(--bg-main);
+    border: none;
+    padding: 10px 24px;
+    border-radius: var(--border-radius-sm);
+    font-weight: 500;
+    transition: all var(--transition-speed) ease;
+}
+
+.btn-primary-custom:hover {
+    background-color: var(--primary-green-hover);
+    color: var(--bg-main);
+    transform: translateY(-1px);
+}
+
+.btn-outline-custom {
+    background-color: transparent;
+    color: var(--primary-green);
+    border: 1px solid var(--primary-green);
+    padding: 10px 24px;
+    border-radius: var(--border-radius-sm);
+    font-weight: 500;
+}
+
+.form-control-custom {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    padding: 12px 16px;
+    font-family: var(--font-primary);
+    background-color: var(--bg-main);
+}
+
+.form-control-custom:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 3px var(--primary-light);
+    outline: none;
+}
+
+/* ==========================================================================
+   3. HEADER & NAVIGATION
+   ========================================================================== */
+.top-header {
+    background-color: var(--bg-main);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 0;
+}
+
+.search-bar-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+}
+
+.search-bar-container input {
+    width: 100%;
+    padding-left: 45px;
+    border-radius: 50px;
+}
+
+.search-bar-container .search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-icon-badge {
+    position: relative;
+}
+
+.nav-icon-badge .badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: var(--primary-green);
+    color: var(--bg-main);
+    border-radius: 50%;
+    padding: 3px 6px;
+    font-size: 0.7rem;
+}
+
+.main-nav {
+    background-color: var(--bg-main);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.nav-link {
+    color: var(--text-main);
+    font-weight: 500;
+    padding: 16px 12px !important;
+}
+
+.nav-link:hover {
+    color: var(--primary-green);
+}
+
+/* ==========================================================================
+   4. HERO SECTION
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    background-color: var(--primary-green);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+/* The static overlay keeps text firmly positioned without animation */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(13,130,77,0.95) 0%, rgba(13,130,77,0.6) 50%, rgba(13,130,77,0) 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 60px 40px;
+    color: var(--bg-main);
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    max-width: 400px;
+    font-weight: 300;
+}
+
+/* ==========================================================================
+   5. CARDS & PRODUCT GRIDS
+   ========================================================================== */
+.section-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    text-align: center;
+    color: var(--secondary-blue);
+}
+
+.category-card {
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 24px;
+    text-align: center;
+    transition: var(--transition-speed);
+    height: 100%;
+}
+
+.category-card:hover {
+    border-color: var(--primary-green);
+    box-shadow: var(--box-shadow);
+}
+
+.product-card {
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 20px;
+    position: relative;
+    transition: var(--transition-speed);
+}
+
+.product-card:hover {
+    box-shadow: var(--box-shadow);
+}
+
+.product-image-wrapper {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.product-image-wrapper img {
+    max-height: 100%;
+}
+
+.product-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--secondary-blue);
+}
+
+.product-price {
+    font-size: 1.125rem;
+    color: var(--primary-green);
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   6. INFO BANNER (Home Delivery / Trust Badges)
+   ========================================================================== */
+.trust-banner {
+    background-color: var(--bg-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.trust-item i {
+    font-size: 1.5rem;
+    color: var(--primary-green);
+}
+
+.trust-text h6 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.trust-text p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   7. COMMUNITY OUTREACH & SERVICES
+   ========================================================================== */
+.outreach-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.outreach-card {
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.outreach-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.outreach-content {
+    padding: 16px;
+}
+
+.outreach-content h5 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.services-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.service-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.service-item i {
+    color: var(--primary-green);
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   8. FOOTER
+   ========================================================================== */
+.site-footer {
+    background-color: var(--bg-secondary);
+    padding: 60px 0 20px;
+    border-top: 1px solid var(--border-color);
+    margin-top: 60px;
+}
+
+.footer-logo {
+    max-width: 180px;
+    margin-bottom: 20px;
+}
+
+.footer-heading {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--secondary-blue);
+    margin-bottom: 20px;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+}
+
+.footer-links a:hover {
+    color: var(--primary-green);
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: var(--primary-light);
+    color: var(--primary-green);
+    border-radius: 50%;
+}
+
+.social-links a:hover {
+    background-color: var(--primary-green);
+    color: var(--bg-main);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}

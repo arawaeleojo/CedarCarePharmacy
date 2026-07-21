@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - Cedar Care Pharmacy</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/img/favicon.png" type="image/png">
+
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- AOS CSS for Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-green: #0b7a42;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --bg-white: #ffffff;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-white);
+            color: var(--text-main);
+            overflow-x: hidden;
+            color-scheme: light;
+        }
+
+        /* Full Screen Background Split */
+        .auth-bg-split {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100vh;
+            background:
+                linear-gradient(to right, rgba(240, 253, 244, 0.95) 0%, rgba(240, 253, 244, 0.6) 50%, rgba(240, 253, 244, 0.1) 100%),
+                url('https://images.unsplash.com/photo-1550831107-1553da8c8464?w=1200') center/cover no-repeat;
+            z-index: 0;
+        }
+
+        /* ===========================
+   HEADER
+=========================== */
+
+.header {
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.header .container{
+    height: 88px;
+}
+
+.logo img{
+    height: 48px;
+}
+
+/* Search */
+
+.search-wrapper{
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+}
+
+.search-wrapper input{
+    width:100%;
+    height:48px;
+    border:none;
+    border-radius:50px;
+    background:#f4f5f7;
+    padding-left:48px;
+    padding-right:18px;
+    transition:.3s;
+}
+
+.search-wrapper input:focus{
+    background:#fff;
+    border:1px solid var(--primary-green);
+    box-shadow:0 0 0 4px rgba(11,122,66,.08);
+    outline:none;
+}
+
+.search-wrapper i{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#8d8d8d;
+}
+
+/* Navigation */
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+/* Shop */
+
+.header-link{
+    color:#1f2937;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.header-link:hover{
+    color:var(--primary-green);
+}
+
+/* Account */
+
+.account-link{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    text-decoration:none;
+    color:#1f2937;
+    font-weight:600;
+}
+
+/* Wishlist + Cart */
+
+.nav-icon{
+    width:44px;
+    height:44px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    position:relative;
+
+    color:#1f2937;
+    text-decoration:none;
+
+    transition:.25s;
+}
+
+.nav-icon:hover{
+
+    background:#eef7f2;
+    color:var(--primary-green);
+
+}
+
+.nav-icon i{
+
+    font-size:20px;
+
+}
+
+/* Badge */
+
+.cart-badge{
+
+    position:absolute;
+
+    top:2px;
+    right:2px;
+
+    width:18px;
+    height:18px;
+
+    border-radius:50%;
+
+    background:var(--primary-green);
+
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:11px;
+    font-weight:600;
+
+}
+
+        .nav-link-active {
+            color: var(--primary-green) !important;
+            border-bottom: 2px solid var(--primary-green);
+            padding-bottom: 4px;
+        }
+
+        /* Auth Layout Styles */
+        .auth-form-side {
+            padding-top: 60px;
+            padding-bottom: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-form-inner {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .auth-banner-content {
+            padding-top: 60px;
+            padding-bottom: 80px;
+        }
+
+        /* Form Inputs */
+        .form-label-custom {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .input-group-custom {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .input-group-custom:focus-within {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(11, 122, 66, 0.1);
+        }
+
+        .input-group-custom .input-group-text {
+            background: white;
+            border: none;
+            color: #9ca3af;
+            padding-right: 0;
+        }
+
+        .input-group-custom .form-control {
+            border: none;
+            box-shadow: none;
+            padding-left: 12px;
+            font-size: 0.95rem;
+        }
+
+        .input-group-custom .form-control::placeholder {
+            color: #9ca3af;
+        }
+
+        .password-toggle {
+            background: white;
+            border: none;
+            color: #9ca3af;
+            cursor: pointer;
+            padding: 0 16px;
+        }
+
+        .btn-success-custom {
+            background-color: var(--primary-green);
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-success-custom:hover {
+            background-color: #086134;
+            transform: translateY(-2px);
+        }
+
+        /* Banner Elements */
+        .benefit-item i {
+            color: var(--primary-green);
+            font-size: 1.25rem;
+            width: 24px;
+        }
+
+        .trust-badge-bottom {
+            background: white;
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Fixed Split Background -->
+    <div class="auth-bg-split d-none d-lg-block"></div>
+
+        <header class="header shadow-sm">
+        
+            <div class="container d-flex align-items-center justify-content-between">
+        
+                <!-- Logo -->
+                <a href="index.html" class="logo">
+                    <img src="assets/img/logo.png" alt="Cedar Care Pharmacy">
+                </a>
+        
+                <!-- Search -->
+                <div class="search-wrapper d-none d-lg-block">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search medicines, wellness products...">
+                </div>
+        
+                <!-- Right Side -->
+                <div class="header-actions">
+        
+                    <!-- Shop -->
+                    <a href="shop.html" class="header-link d-flex align-items-center gap-2">
+                        <i class="fas fa-store"></i>
+                        <span>Shop</span>
+                    </a>
+        
+                    <!-- Wishlist -->
+                    <a href="wishlist.html" class="nav-icon">
+        
+                        <i class="fa fa-heart"></i>
+        
+                        <span class="cart-badge">
+                            2
+                        </span>
+        
+                    </a>
+        
+                    <!-- Cart -->
+                    <a href="cart.html" class="nav-icon">
+        
+                        <i class="fas fa-shopping-cart"></i>
+        
+                        <span class="cart-badge">
+                            3
+                        </span>
+        
+                    </a>
+        
+                    <!-- Account -->
+                    <div class="dropdown">
+        
+                        <a href="#" class="nav-link-active account-link dropdown-toggle" data-bs-toggle="dropdown">
+        
+                            <i class="fa fa-user"></i>
+        
+                            <span>Account</span>
+        
+                        </a>
+        
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 mt-3 p-2">
+        
+                            <li>
+                                <a class="dropdown-item rounded-3 py-2" href="login.html">
+                                    Login
+                                </a>
+                            </li>
+        
+                            <li>
+                                <a class="dropdown-item text-success rounded-3 py-2" href="signup.html">
+                                    Create Account
+                                </a>
+                            </li>
+        
+                        </ul>
+        
+                    </div>
+        
+                </div>
+        
+            </div>
+        
+        </header>
+
+    <!-- Main Container -->
+    <main class="container position-relative z-2">
+        <div class="row min-vh-100">
+
+            <!-- Left Side: Form -->
+            <div class="col-lg-6 auth-form-side pe-lg-5">
+                <!-- Added AOS Fade Up Animation -->
+                <div class="auth-form-inner ms-lg-auto me-lg-4" data-aos="fade-up" data-aos-duration="1000">
+                    <span class="text-success fw-bold small text-uppercase" style="letter-spacing: 1px;">Create
+                        Account</span>
+                    <h2 class="fw-bolder mt-2 mb-3">Create your account</h2>
+                    <p class="text-muted small mb-4">Join Cedarcare Pharmacy & Stores and enjoy a better way to shop for
+                        health and wellness.</p>
+
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label-custom">Full Name</label>
+                            <div class="input-group input-group-custom">
+                                <span class="input-group-text"><i class="far fa-user"></i></span>
+                                <input type="text" class="form-control" placeholder="Enter your full name">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label-custom">Email Address</label>
+                            <div class="input-group input-group-custom">
+                                <span class="input-group-text"><i class="far fa-envelope"></i></span>
+                                <input type="email" class="form-control" placeholder="Enter your email address">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label-custom d-flex justify-content-between">
+                                Phone Number <span class="text-muted fw-normal">(Optional)</span>
+                            </label>
+                            <div class="input-group input-group-custom">
+                                <span class="input-group-text"><i class="fas fa-phone-alt"></i></span>
+                                <input type="tel" class="form-control" placeholder="Enter your phone number">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label-custom">Password</label>
+                            <div class="input-group input-group-custom">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" placeholder="Create a password">
+                                <button type="button" class="password-toggle"><i class="far fa-eye"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label-custom">Confirm Password</label>
+                            <div class="input-group input-group-custom">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" placeholder="Confirm your password">
+                                <button type="button" class="password-toggle"><i class="far fa-eye"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input class="form-check-input shadow-none" type="checkbox" id="terms">
+                            <label class="form-check-label small text-muted" for="terms">
+                                I agree to the <a href="#" class="text-success fw-semibold text-decoration-none">Terms
+                                    of Service</a> and <a href="#"
+                                    class="text-success fw-semibold text-decoration-none">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-success-custom text-white w-100 mb-4">Create
+                            Account</button>
+
+                        <p class="text-center text-muted small mb-0">
+                            Already have an account? <a href="login.html"
+                                class="text-success fw-bold text-decoration-none">Login</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Side: Content overlay -->
+            <div class="col-lg-6 d-none d-lg-flex flex-column auth-banner-content ps-lg-5">
+                <!-- Added AOS Fade Left Animation with delay -->
+                <div class="ms-lg-4 d-flex flex-column h-100" data-aos="fade-left" data-aos-duration="1000"
+                    data-aos-delay="200">
+                    <h1 class="display-5 fw-bolder text-dark mb-2">Better health,<br><span
+                            class="text-success">delivered to you.</span></h1>
+                    <p class="text-dark fw-medium mb-5">Create an account to access exclusive benefits</p>
+
+                    <div class="d-flex flex-column gap-4">
+                        <div class="d-flex gap-3 benefit-item">
+                            <div class="bg-white rounded-circle p-2 shadow-sm d-flex align-items-center justify-content-center"
+                                style="width:40px; height:40px;">
+                                <i class="fas fa-truck text-success fs-6"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold text-dark mb-1">Fast Delivery</h6>
+                                <p class="text-dark opacity-75 small mb-0 fw-medium">Get your medicines delivered safely
+                                    to your doorstep.</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3 benefit-item">
+                            <div class="bg-white rounded-circle p-2 shadow-sm d-flex align-items-center justify-content-center"
+                                style="width:40px; height:40px;">
+                                <i class="fas fa-tag text-success fs-6"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold text-dark mb-1">Exclusive Offers</h6>
+                                <p class="text-dark opacity-75 small mb-0 fw-medium">Enjoy special discounts and
+                                    member-only offers.</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3 benefit-item">
+                            <div class="bg-white rounded-circle p-2 shadow-sm d-flex align-items-center justify-content-center"
+                                style="width:40px; height:40px;">
+                                <i class="fas fa-shield-alt text-success fs-6"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold text-dark mb-1">Secure & Easy</h6>
+                                <p class="text-dark opacity-75 small mb-0 fw-medium">Your health and data are always
+                                    protected.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="trust-badge-bottom align-self-start">
+                        <i class="far fa-check-circle text-success fs-4"></i>
+                        <span class="fw-semibold text-dark small">100% secure. Your information is protected.</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation JS Initialization -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-out-cubic',
+            once: true, /* Only animate once when page loads */
+            offset: 50
+        });
+    </script>
+</body>
+
+</html>

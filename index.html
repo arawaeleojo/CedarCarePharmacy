@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cedar Care Pharmacy & Stores</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/img/favicon.png" type="image/png">
+
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Base Styles -->
+    <style>
+        :root {
+            --primary-green: #0b7a42;
+            --primary-light: #eef7f2;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --bg-main: #fcfefa;
+            /* Soft tinted white */
+            --bg-alt: #f0f7f3;
+            /* Distinct soft green-gray for alternating sections */
+            --card-bg: #eaf3ee;
+            /* Color to make cards pop */
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            color-scheme: light;
+            overflow-x: hidden;
+        }
+
+        /* ===========================
+           HEADER
+        =========================== */
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .header .container {
+            height: 88px;
+        }
+
+        .logo img {
+            height: 48px;
+        }
+
+        /* Search */
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            height: 48px;
+            border: none;
+            border-radius: 50px;
+            background: #f4f5f7;
+            padding-left: 48px;
+            padding-right: 18px;
+            transition: .3s;
+        }
+
+        .search-wrapper input:focus {
+            background: #fff;
+            border: 1px solid var(--primary-green);
+            box-shadow: 0 0 0 4px rgba(11, 122, 66, .08);
+            outline: none;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8d8d8d;
+        }
+
+        /* Navigation */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .header-link {
+            color: #1f2937;
+            text-decoration: none;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .header-link:hover {
+            color: var(--primary-green);
+        }
+
+        .account-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .nav-icon {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            position: relative;
+            color: #1f2937;
+            text-decoration: none;
+            transition: .25s;
+        }
+
+        .nav-icon:hover {
+            background: #eef7f2;
+            color: var(--primary-green);
+        }
+
+        .nav-icon i {
+            font-size: 20px;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary-green);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* ===========================
+           HERO SECTION (100vh & Glossy Gradient)
+        =========================== */
+        @keyframes gradientGlossy {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .hero-section {
+            /* Dramatic, glossy gradient */
+            background: linear-gradient(135deg, #054f2a 0%, #1ab86b 25%, #0b7a42 50%, #15a35d 75%, #04381d 100%);
+            background-size: 300% 300%;
+            animation: gradientGlossy 12s ease infinite;
+            box-shadow: inset 0 0 150px rgba(255, 255, 255, 0.15);
+            /* Glossy inner glow */
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-gradient-overlay {
+            /* Subtle dark to light fade to ensure text readability */
+            background: linear-gradient(90deg, rgba(4, 56, 29, 0.85) 0%, rgba(11, 122, 66, 0.2) 60%, transparent 100%);
+        }
+
+        .carousel-item-img {
+            max-height: 75vh;
+            object-fit: contain;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.25));
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Smooth Slide-In Transitions for Hero Content */
+        .carousel-item {
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .hero-text-content {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 0.9s cubic-bezier(0.25, 1, 0.5, 1) 0.3s;
+            /* 0.3s delay waits for crossfade */
+        }
+
+        .hero-img-container {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: all 0.9s cubic-bezier(0.25, 1, 0.5, 1) 0.4s;
+            /* slightly longer delay for staggered effect */
+            position: relative;
+        }
+
+        .carousel-item.active .hero-text-content {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .carousel-item.active .hero-img-container {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Floating Pills in Hero */
+        @keyframes floatPill {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(var(--rot));
+            }
+
+            50% {
+                transform: translateY(-25px) rotate(var(--rot));
+            }
+        }
+
+        .floating-pill {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.3);
+            z-index: 1;
+            animation: floatPill 5s ease-in-out infinite;
+            filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.1));
+        }
+
+        .pill-1 {
+            top: 15%;
+            left: 5%;
+            --rot: 25deg;
+            transform: rotate(25deg);
+            animation-delay: 0s;
+            font-size: 2.5rem;
+        }
+
+        .pill-2 {
+            bottom: 20%;
+            left: -5%;
+            --rot: -15deg;
+            transform: rotate(-15deg);
+            animation-delay: 1.5s;
+            font-size: 3rem;
+        }
+
+        .pill-3 {
+            top: 25%;
+            right: 5%;
+            --rot: 45deg;
+            transform: rotate(45deg);
+            animation-delay: 2s;
+            font-size: 2rem;
+        }
+
+        .pill-4 {
+            bottom: 30%;
+            right: 0;
+            --rot: -30deg;
+            transform: rotate(-30deg);
+            animation-delay: 0.5s;
+            font-size: 1.5rem;
+        }
+
+        /* Carousel Controls */
+        .carousel-control-custom {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 10;
+        }
+
+        .carousel-control-custom:hover {
+            background-color: white;
+        }
+
+        .carousel-control-custom:hover i {
+            color: var(--primary-green) !important;
+        }
+
+        .carousel-control-prev-custom {
+            left: 20px;
+        }
+
+        .carousel-control-next-custom {
+            right: 20px;
+        }
+
+        /* ===========================
+           SLEEK SHARP CARDS (No Rounded Corners)
+        =========================== */
+        .category-card,
+        .product-card,
+        .outreach-card {
+            border: none;
+            background: var(--card-bg);
+            border-radius: 0;
+            /* Forced sharp corners */
+            transition: all 0.4s ease;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .category-card:hover,
+        .product-card:hover,
+        .outreach-card:hover {
+            box-shadow: 0 15px 40px rgba(11, 122, 66, 0.15);
+            transform: translateY(-8px);
+        }
+
+        /* Image Wrapper forcing full width/height */
+        .card-img-wrapper {
+            width: 100%;
+            height: 220px;
+            background-color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img-wrapper img,
+        .outreach-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+            /* Sharp images */
+            transition: transform 0.6s ease;
+        }
+
+        .category-card:hover .card-img-wrapper img,
+        .product-card:hover .card-img-wrapper img,
+        .outreach-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .btn-outline-green {
+            border: 1px solid var(--primary-green);
+            color: var(--primary-green);
+            border-radius: 0;
+            /* Sharp buttons */
+            padding: 10px 24px;
+            font-weight: 600;
+            transition: all 0.3s;
+            background-color: white;
+        }
+
+        .btn-outline-green:hover {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        .btn-cart-circle {
+            background-color: var(--primary-green);
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 0;
+            /* Sharp cart button */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-cart-circle:hover {
+            transform: scale(1.1);
+            background-color: #086134;
+        }
+
+        /* Custom Tabs */
+        .nav-tabs-custom {
+            border-bottom: none;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .nav-tabs-custom .nav-link {
+            border: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 10px 24px;
+            border-radius: 0;
+            /* Sharp tabs */
+            text-transform: uppercase;
+            transition: all 0.3s;
+            background-color: var(--card-bg);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        }
+
+        .nav-tabs-custom .nav-link.active {
+            color: white;
+            background-color: var(--primary-green);
+            box-shadow: 0 8px 20px rgba(11, 122, 66, 0.2);
+        }
+
+        /* ===========================
+           MARQUEE AUTOSCROLL (Outreaches)
+        =========================== */
+        .marquee-wrapper {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 1.5rem;
+            width: max-content;
+            animation: scrollMarquee 25s linear infinite;
+            padding-bottom: 20px;
+        }
+
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scrollMarquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(calc(-50% - 0.75rem));
+            }
+
+            /* Shift by exactly half the track minus half gap */
+        }
+
+        .outreach-card {
+            width: 320px;
+            flex-shrink: 0;
+        }
+
+        /* Section Spacing & Backgrounds */
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .bg-white-section {
+            background-color: var(--bg-main);
+        }
+
+        .bg-alt-section {
+            background-color: var(--bg-alt);
+        }
+
+        /* Footer */
+        .footer-social-icon {
+            background-color: white;
+            color: var(--primary-green);
+            width: 40px;
+            height: 40px;
+            border-radius: 0;
+            /* Sharp */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer-social-icon:hover {
+            background-color: var(--primary-green);
+            color: white;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header shadow-sm">
+        <div class="container d-flex align-items-center justify-content-between">
+            <a href="index.html" class="logo">
+                <img src="assets/img/logo.png" alt="Cedar Care Pharmacy">
+            </a>
+            <div class="search-wrapper d-none d-lg-block">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search medicines, wellness products...">
+            </div>
+            <div class="header-actions">
+                <a href="shop.html" class="header-link d-flex align-items-center gap-2">
+                    <i class="fas fa-store"></i>
+                    <span>Shop</span>
+                </a>
+                <a href="wishlist.html" class="nav-icon">
+                    <i class="fa fa-heart"></i>
+                    <span class="cart-badge">2</span>
+                </a>
+                <a href="cart.html" class="nav-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge">3</span>
+                </a>
+                <div class="dropdown">
+                    <a href="#" class="account-link dropdown-toggle" data-bs-toggle="dropdown">
+                        <i class="fa fa-user"></i>
+                        <span>Account</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-3 p-2 rounded-0">
+                        <li><a class="dropdown-item py-2" href="login.html">Login</a></li>
+                        <li><a class="dropdown-item py-2" href="signup.html">Create Account</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 100vh Hero Section with Glossy Animated Gradient & Smooth Transitions -->
+    <section class="hero-section position-relative overflow-hidden">
+        <div class="hero-gradient-overlay position-absolute top-0 start-0 w-100 h-100 z-2"></div>
+
+        <div id="heroCarousel" class="carousel slide carousel-fade h-100 w-100 position-absolute top-0 start-0 z-3"
+            data-bs-ride="carousel">
+            <div class="carousel-inner h-100">
+
+                <!-- Slide 1 -->
+                <div class="carousel-item active h-100">
+                    <div class="container h-100">
+                        <div class="row h-100 align-items-center">
+                            <div class="col-lg-6 position-relative z-3 hero-text-content">
+                                <p class="text-white small fw-bold mb-3 text-uppercase" style="letter-spacing: 2px;">
+                                    Trusted Healthcare Since Day One
+                                </p>
+                                
+                                <h1 class="display-3 fw-bolder text-white mb-4" style="line-height: 1.1;">
+                                    Welcome to <span style="color: #8be4a1;">CedarCare</span><br>Pharmacy
+                                </h1>
+                                
+                                <p class="text-white-50 mb-5 fs-5 pe-lg-5">
+                                    Your trusted destination for quality medicines, wellness products, and professional pharmaceutical care.
+                                </p>
+                                
+                                <a href="#"
+                                    class="btn btn-light rounded-0 px-5 py-3 fw-bold text-success d-inline-flex align-items-center gap-3 shadow-lg">
+                                    Explore Our Store <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+
+                            <div
+                                class="col-lg-6 h-100 d-flex justify-content-end align-items-center hero-img-container">
+                                <!-- Floating Pills -->
+                                <i class="fas fa-capsule floating-pill pill-1"></i>
+                                <i class="fas fa-pills floating-pill pill-2"></i>
+                                <i class="fas fa-capsule floating-pill pill-3"></i>
+                                <i class="fas fa-tablets floating-pill pill-4"></i>
+
+                                <img src="https://images.unsplash.com/photo-1585435557343-3b092031a831?w=1200"
+                                    class="carousel-item-img w-100" alt="Medicine Display">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="carousel-item h-100">
+                    <div class="container h-100">
+                        <div class="row h-100 align-items-center">
+                            <div class="col-lg-6 position-relative z-3 hero-text-content">
+                                <p class="text-white small fw-bold mb-3 text-uppercase" style="letter-spacing: 2px;">
+                                    Your Health, Our Priority
+                                </p>
+                                
+                                <h1 class="display-3 fw-bolder text-white mb-4" style="line-height: 1.1;">
+                                    Trusted medicines<br>for a <span style="color: #8be4a1;">healthier</span> you
+                                </h1>
+                                
+                                <p class="text-white-50 mb-5 fs-5 pe-lg-5">
+                                    Quality medicines and wellness essentials delivered with care.
+                                </p>
+                                
+                                <a href="#"
+                                    class="btn btn-light rounded-0 px-5 py-3 fw-bold text-success d-inline-flex align-items-center gap-3 shadow-lg">
+                                    Shop Now <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                            <div
+                                class="col-lg-6 h-100 d-flex justify-content-end align-items-center hero-img-container">
+                                <i class="fas fa-baby-carriage floating-pill pill-1"></i>
+                                <i class="fas fa-heart floating-pill pill-2"></i>
+                                <i class="fas fa-capsule floating-pill pill-3"></i>
+                                <img src="https://images.unsplash.com/photo-1576602976047-174e57a47881?w=1200"
+                                    class="carousel-item-img w-100" alt="Health Products">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="carousel-item h-100">
+                    <div class="container h-100">
+                        <div class="row h-100 align-items-center">
+                            <div class="col-lg-6 position-relative z-3 hero-text-content">
+                                <p class="text-white small fw-bold mb-3 text-uppercase" style="letter-spacing: 2px;">
+                                    Vitamins & Supplements</p>
+                                <h1 class="display-3 fw-bolder text-white mb-4" style="line-height: 1.1;">
+                                    Boost your daily<br><span style="color: #8be4a1;">vitality</span> & focus
+                                </h1>
+                                <p class="text-white-50 mb-5 fs-5 pe-lg-5">Enhance your immune system and overall
+                                    wellbeing with our certified organic supplements.</p>
+                                <a href="#"
+                                    class="btn btn-light rounded-0 px-5 py-3 fw-bold text-success d-inline-flex align-items-center gap-3 shadow-lg">
+                                    Explore Vitamins <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                            <div
+                                class="col-lg-6 h-100 d-flex justify-content-end align-items-center hero-img-container">
+                                <i class="fas fa-leaf floating-pill pill-1"></i>
+                                <i class="fas fa-seedling floating-pill pill-2"></i>
+                                <i class="fas fa-pills floating-pill pill-3"></i>
+                                <img src="https://images.unsplash.com/photo-1576602976047-174e57a47881?w=1200"
+                                    class="carousel-item-img w-100" alt="Vitamins">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <button
+                class="carousel-control-prev carousel-control-custom carousel-control-prev-custom position-absolute border-0"
+                type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <i class="fas fa-chevron-left text-white fs-4"></i>
+            </button>
+            <button
+                class="carousel-control-next carousel-control-custom carousel-control-next-custom position-absolute border-0"
+                type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <i class="fas fa-chevron-right text-white fs-4"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Alternating Section 1: Categories (Sharp, 4 per row, Full Images) -->
+    <section class="section-padding bg-white-section text-center">
+        <div class="container">
+            <h2 class="fw-bolder mb-5" data-aos="fade-up">Shop by Category</h2>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 justify-content-center">
+
+                <div class="col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="category-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1628771065518-0d82f1938462?w=400"
+                                alt="Pain Management">
+                        </div>
+                        <div class="p-4 d-flex flex-column align-items-center flex-grow-1">
+                            <h5 class="fw-bold mb-2">Pain Management</h5>
+                            <p class="small text-muted mb-4">Relief for pain, fever and inflammation.</p>
+                            <a href="#" class="btn btn-outline-green mt-auto w-100">See More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="category-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=400"
+                                alt="Cough & Cold">
+                        </div>
+                        <div class="p-4 d-flex flex-column align-items-center flex-grow-1">
+                            <h5 class="fw-bold mb-2">Cough & Cold</h5>
+                            <p class="small text-muted mb-4">Syrups, lozenges and cold relief essentials.</p>
+                            <a href="#" class="btn btn-outline-green mt-auto w-100">See More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col" data-aos="fade-up" data-aos-delay="300">
+                    <div class="category-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1550831107-1553da8c8464?w=400"
+                                alt="Chronic Diseases">
+                        </div>
+                        <div class="p-4 d-flex flex-column align-items-center flex-grow-1">
+                            <h5 class="fw-bold mb-2">Chronic Diseases</h5>
+                            <p class="small text-muted mb-4">Medicines for daily management.</p>
+                            <a href="#" class="btn btn-outline-green mt-auto w-100">See More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col" data-aos="fade-up" data-aos-delay="400">
+                    <div class="category-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=400"
+                                alt="Medical Gear">
+                        </div>
+                        <div class="p-4 d-flex flex-column align-items-center flex-grow-1">
+                            <h5 class="fw-bold mb-2">Medical Gear</h5>
+                            <p class="small text-muted mb-4">Health devices and medical supplies.</p>
+                            <a href="#" class="btn btn-outline-green mt-auto w-100">See More</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Alternating Section 2: Trust Banner -->
+    <section class="py-5 bg-alt-section border-top border-bottom">
+        <div class="container" data-aos="fade-up">
+            <div class="row text-start align-items-center justify-content-center gy-4">
+                <div class="col-lg-3 col-md-6 d-flex align-items-center gap-4">
+                    <i class="fas fa-truck text-success fs-2"></i>
+                    <div>
+                        <h5 class="fw-bold mb-1">Home Delivery</h5>
+                        <span class="text-muted small">We deliver to your doorstep</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 d-flex align-items-center gap-4 border-start">
+                    <i class="fas fa-undo text-success fs-2 ms-lg-3"></i>
+                    <div>
+                        <h5 class="fw-bold mb-1">30 Days Return</h5>
+                        <span class="text-muted small">If goods have problems</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 d-flex align-items-center gap-4 border-start">
+                    <i class="far fa-credit-card text-success fs-2 ms-lg-3"></i>
+                    <div>
+                        <h5 class="fw-bold mb-1">Secure Payment</h5>
+                        <span class="text-muted small">100% secure checkout</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 d-flex align-items-center gap-4 border-start">
+                    <i class="fas fa-headset text-success fs-2 ms-lg-3"></i>
+                    <div>
+                        <h5 class="fw-bold mb-1">24/7 Support</h5>
+                        <span class="text-muted small">Dedicated live support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alternating Section 3: Featured Products (Sharp, 4 per row, Full Images) -->
+    <section class="section-padding bg-white-section text-center">
+        <div class="container">
+            <h2 class="fw-bolder mb-5" data-aos="fade-up">Featured Products</h2>
+
+            <ul class="nav nav-tabs nav-tabs-custom mb-5" data-aos="fade-up">
+                <li class="nav-item"><a class="nav-link active" href="#">HER HEALTH</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">HIS HEALTH</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">MOTHER & CHILD</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">VITAMINS & SUPPLEMENTS</a></li>
+            </ul>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 justify-content-center">
+
+                <div class="col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="product-card text-start">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=400" alt="Product">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <p class="text-muted fw-semibold text-uppercase mb-2"
+                                style="font-size: 0.75rem; letter-spacing: 0.5px;">Pain Relief</p>
+                            <h5 class="fw-bold mb-4">UniPlex Douon Syrup</h5>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <span class="text-success fw-bolder">₦950.00</span>
+                                <button class="btn-cart-circle shadow-sm"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-card text-start">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1628771065518-0d82f1938462?w=400" alt="Product">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <p class="text-muted fw-semibold text-uppercase mb-2"
+                                style="font-size: 0.75rem; letter-spacing: 0.5px;">Analgesics</p>
+                            <h5 class="fw-bold mb-4">Boska</h5>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <span class="text-success fw-bolder">₦1,400.00</span>
+                                <button class="btn-cart-circle shadow-sm"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col" data-aos="fade-up" data-aos-delay="300">
+                    <div class="product-card text-start">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400" alt="Product">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <p class="text-muted fw-semibold text-uppercase mb-2"
+                                style="font-size: 0.75rem; letter-spacing: 0.5px;">Analgesics</p>
+                            <h5 class="fw-bold mb-4">Colipan</h5>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <span class="text-success fw-bolder">₦900.00</span>
+                                <button class="btn-cart-circle shadow-sm"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col" data-aos="fade-up" data-aos-delay="400">
+                    <div class="product-card text-start">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400" alt="Product">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <p class="text-muted fw-semibold text-uppercase mb-2"
+                                style="font-size: 0.75rem; letter-spacing: 0.5px;">Pediatrics</p>
+                            <h5 class="fw-bold mb-4">Rexifen Peadiatric</h5>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <span class="text-success fw-bolder">₦900.00</span>
+                                <button class="btn-cart-circle shadow-sm"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Alternating Section 4: Outreaches (Seamless CSS Marquee) -->
+    <section class="section-padding bg-alt-section border-top overflow-hidden">
+        <div class="container row align-items-center mx-auto mb-4">
+            <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                <h2 class="fw-bolder mb-2">Medical Outreaches</h2>
+                <p class="text-muted fs-6">We are committed to improving health and wellbeing in our communities.</p>
+            </div>
+            <div class="col-lg-6 text-lg-end" data-aos="fade-left">
+                <a href="#" class="btn btn-success rounded-0 px-5 py-3 fw-bold shadow-sm"
+                    style="background-color: var(--primary-green);">
+                    View All <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Infinite Scrolling Marquee Track -->
+        <div class="marquee-wrapper">
+            <div class="marquee-track">
+
+                <!-- Set 1 -->
+                <div class="outreach-card">
+                    <div style="height: 200px;"><img
+                            src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400" alt="Checkup">
+                    </div>
+                    <div class="p-4 bg-white">
+                        <small class="text-success fw-bold text-uppercase">Mar 12, 2026</small>
+                        <h5 class="fw-bold mt-2 mb-2">Free Health Checkup</h5>
+                        <p class="text-muted small mb-0"><i class="fas fa-map-marker-alt me-2"></i>Agege, Lagos</p>
+                    </div>
+                </div>
+                <div class="outreach-card">
+                    <div style="height: 200px;"><img
+                            src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=400" alt="Diabetes">
+                    </div>
+                    <div class="p-4 bg-white">
+                        <small class="text-success fw-bold text-uppercase">Jan 25, 2026</small>
+                        <h5 class="fw-bold mt-2 mb-2">Diabetes Awareness</h5>
+                        <p class="text-muted small mb-0"><i class="fas fa-map-marker-alt me-2"></i>Ojodu, Lagos</p>
+                    </div>
+                </div>
+                <div class="outreach-card">
+                    <div style="height: 200px;"><img
+                            src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400" alt="Children">
+                    </div>
+                    <div class="p-4 bg-white">
+                        <small class="text-success fw-bold text-uppercase">Dec 05, 2025</small>
+                        <h5 class="fw-bold mt-2 mb-2">Children Health Outreach</h5>
+                        <p class="text-muted small mb-0"><i class="fas fa-map-marker-alt me-2"></i>Ikorodu, Lagos</p>
+                    </div>
+                </div>
+                <div class="outreach-card">
+                    <div style="height: 200px;"><img
+                            src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400" alt="Nutrition">
+                    </div>
+                    <div class="p-4 bg-white">
+                        <small class="text-success fw-bold text-uppercase">Oct 10, 2025</small>
+                        <h5 class="fw-bold mt-2 mb-2">Nutrition & Diet Seminar</h5>
+                        <p class="text-muted small mb-0"><i class="fas fa-map-marker-alt me-2"></i>Surulere, Lagos</p>
+                    </div>
+                </div>
+
+                <!-- Set 2 (Duplicated for seamless loop) -->
+                <div class="outreach-card">
+                    <div style="height: 200px;"><img
+                            src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400" alt="Checkup">
+                    </div>
+                    <div class="p-4 bg-white">
+                        <small class="text-success fw-bold text-uppercase">Mar 12, 2026</small>
+                        <h5 class="fw-bold mt-2 mb-2">Free Health Checkup</h5>
+                        <p class="text-muted small mb-0"><i class="fas fa-map-marker-alt me-2"></i>Agege, Lagos</p>
+                    </div>
+                </div>
+                <div class="outreach-card">
+                    <div style="height: 200px;"><img
+                            src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=400" alt="Diabetes">
+                    </div>
+                    <div class="p-4 bg-white">
+                        <small class="text-success fw-bold text-uppercase">Jan 25, 2026</small>
+                        <h5 class="fw-bold mt-2 mb-2">Diabetes Awareness</h5>
+                        <p class="text-muted small mb-0"><i class="fas fa-map-marker-alt me-2"></i>Ojodu, Lagos</p>
+                    </div>
+                </div>
+                <div class="outreach-card">
+                    <div style="height: 200px;"><img
+                            src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400" alt="Children">
+                    </div>
+                    <div class="p-4 bg-white">
+                        <small class="text-success fw-bold text-uppercase">Dec 05, 2025</small>
+                        <h5 class="fw-bold mt-2 mb-2">Children Health Outreach</h5>
+                        <p class="text-muted small mb-0"><i class="fas fa-map-marker-alt me-2"></i>Ikorodu, Lagos</p>
+                    </div>
+                </div>
+                <div class="outreach-card">
+                    <div style="height: 200px;"><img
+                            src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400" alt="Nutrition">
+                    </div>
+                    <div class="p-4 bg-white">
+                        <small class="text-success fw-bold text-uppercase">Oct 10, 2025</small>
+                        <h5 class="fw-bold mt-2 mb-2">Nutrition & Diet Seminar</h5>
+                        <p class="text-muted small mb-0"><i class="fas fa-map-marker-alt me-2"></i>Surulere, Lagos</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Alternating Section 5: In-store Services -->
+    <section class="bg-white-section p-0 overflow-hidden border-top">
+        <div class="row g-0 h-100">
+            <div class="col-lg-6 position-relative min-vh-100" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=1200" alt="In-store Service"
+                    class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover">
+            </div>
+            <div class="col-lg-6 p-5 d-flex flex-column justify-content-center section-padding" data-aos="fade-left">
+                <div class="px-xl-5">
+                    <h2 class="fw-bolder mb-5">In-store Services</h2>
+                    <div class="row g-5 mb-5">
+                        <div class="col-sm-6 d-flex gap-3">
+                            <i class="far fa-check-circle text-success fs-3 mt-1"></i>
+                            <div>
+                                <h5 class="fw-bold mb-2">Blood glucose check</h5>
+                                <p class="text-muted small mb-0">Monitor your blood sugar levels efficiently.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 d-flex gap-3">
+                            <i class="far fa-check-circle text-success fs-3 mt-1"></i>
+                            <div>
+                                <h5 class="fw-bold mb-2">Weight Management</h5>
+                                <p class="text-muted small mb-0">Personalized support for a healthier you.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 d-flex gap-3">
+                            <i class="far fa-check-circle text-success fs-3 mt-1"></i>
+                            <div>
+                                <h5 class="fw-bold mb-2">Blood pressure check</h5>
+                                <p class="text-muted small mb-0">Keep track of your blood pressure safely.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 d-flex gap-3">
+                            <i class="far fa-check-circle text-success fs-3 mt-1"></i>
+                            <div>
+                                <h5 class="fw-bold mb-2">Asthma Service</h5>
+                                <p class="text-muted small mb-0">Support and care for better breathing.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 d-flex gap-3">
+                            <i class="far fa-check-circle text-success fs-3 mt-1"></i>
+                            <div>
+                                <h5 class="fw-bold mb-2">Body Mass Index</h5>
+                                <p class="text-muted small mb-0">Get your BMI and health advice quickly.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 d-flex gap-3">
+                            <i class="far fa-check-circle text-success fs-3 mt-1"></i>
+                            <div>
+                                <h5 class="fw-bold mb-2">Medicine Use Review</h5>
+                                <p class="text-muted small mb-0">Ensure safe use of your medicines.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-success rounded-0 px-5 py-3 fw-bold shadow-lg"
+                        style="background-color: var(--primary-green);">
+                        Book an Appointment <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-5 pb-4 bg-alt-section border-top">
+        <div class="container section-padding pb-0">
+            <div class="row g-5 mb-5">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <img src="assets/img/logo.png" alt="Logo" height="55" class="mb-4">
+                    <p class="text-muted mb-4 pe-4 fs-6 lh-lg">Your trusted online pharmacy for quality medicines,
+                        healthcare products, and exceptional customer service.</p>
+                    <ul class="list-unstyled text-muted lh-lg">
+                        <li class="mb-3 d-flex align-items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-success mt-2 fs-5"></i>
+                            <span>Adesha Street, Aguda(Olu Oweodan)<br>Junction, Surulere, Lagos, Nigeria.</span>
+                        </li>
+                        <li class="mb-3 d-flex align-items-center gap-3">
+                            <i class="fas fa-phone-alt text-success fs-5"></i> 234-708-247-9421, 234-803-2695-766
+                        </li>
+                        <li class="d-flex align-items-center gap-3">
+                            <i class="fas fa-envelope text-success fs-5"></i> info@cedarcarepharm.com
+                        </li>
+                    </ul>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="footer-social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="footer-social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="footer-social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="footer-social-icon"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <h5 class="fw-bold mb-4 text-dark">Quick Links</h5>
+                    <ul class="list-unstyled lh-lg">
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-green">Shop</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-green">About Us</a>
+                        </li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-green">Outreaches</a>
+                        </li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-green">Services</a>
+                        </li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-green">Contact Us</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-6" data-aos="fade-up" data-aos-delay="300">
+                    <h5 class="fw-bold mb-4 text-dark">Customer Care</h5>
+                    <ul class="list-unstyled lh-lg">
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-green">My Account</a>
+                        </li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-green">Track Order</a>
+                        </li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-green">Returns &
+                                Refunds</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-green">Shipping
+                                Policy</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-green">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <h5 class="fw-bold mb-4 text-dark">Newsletter</h5>
+                    <p class="text-muted lh-lg mb-4">Subscribe to get our latest updates, promotional offers, and health
+                        tips delivered directly to your inbox.</p>
+                    <form>
+                        <div class="input-group mb-3 shadow-sm rounded-0 overflow-hidden">
+                            <input type="email" class="form-control py-3 ps-4 border-0" placeholder="Enter your email"
+                                aria-label="Email">
+                            <button class="btn btn-success px-5 fw-bold rounded-0"
+                                style="background-color: var(--primary-green);" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-4 border-top">
+                <p class="text-muted mb-3 mb-md-0">&copy; 2026 Cedar Care Pharmacy & Stores. All rights reserved.</p>
+                <div class="d-flex gap-3 text-muted fs-3">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-out-cubic',
+            once: false,
+            mirror: true,
+            offset: 50
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - Cedar Care Pharmacy</title>
+    <!-- [Insert exact same <head> structure & CSS styling from dashboard.html here] -->
+    <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #0b7a42;
+            --primary-light: #eef7f2;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --bg-body: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+            --sidebar-width: 280px;
+            --card-radius: 18px;
+            --btn-radius: 12px;
+            --shadow-subtle: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: #fff;
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1040;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: margin-left 0.3s ease, width 0.3s ease;
+        }
+
+        @media (max-width: 991.98px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+
+        .sidebar-logo {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-nav {
+            padding: 24px 16px;
+            flex-grow: 1;
+        }
+
+        .nav-link-custom {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            font-weight: 500;
+            border-radius: var(--btn-radius);
+            margin-bottom: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link-custom:hover {
+            background-color: var(--primary-light);
+            color: var(--primary-green);
+        }
+
+        .nav-link-custom.active {
+            background-color: var(--primary-green);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(11, 122, 66, 0.2);
+        }
+
+        .nav-link-custom i {
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nested-nav {
+            list-style: none;
+            padding-left: 38px;
+            margin-bottom: 8px;
+            display: none;
+        }
+
+        .nested-nav.show {
+            display: block;
+        }
+
+        .nested-link {
+            display: block;
+            padding: 8px 12px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .nested-link:hover,
+        .nested-link.active {
+            color: var(--primary-green);
+            background-color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        .top-header {
+            background-color: #fff;
+            padding: 16px 32px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-muted);
+            background: #f3f4f6;
+            text-decoration: none;
+            position: relative;
+            transition: 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary-green);
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background-color: #ef4444;
+            border-radius: 50%;
+            border: 2px solid #fff;
+        }
+
+        .dash-card {
+            background: var(--card-bg);
+            border-radius: var(--card-radius);
+            padding: 24px;
+            box-shadow: var(--shadow-subtle);
+            border: none;
+            height: 100%;
+        }
+
+        .btn-green {
+            background-color: var(--primary-green);
+            color: white;
+            border-radius: var(--btn-radius);
+            padding: 10px 24px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+        }
+
+        .btn-green:hover {
+            background-color: #086134;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-green {
+            border: 1px solid var(--primary-green);
+            color: var(--primary-green);
+            background: transparent;
+            border-radius: var(--btn-radius);
+            padding: 10px 24px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-outline-green:hover {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1030;
+            display: none;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <a href="../index.html"><img src="../assets/img/logo.png" alt="Cedar Care Pharmacy" height="40"></a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link-custom">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+            <a href="orders.html" class="nav-link-custom">
+                <i class="fas fa-box"></i> Orders
+            </a>
+            <a href="wishlist.html" class="nav-link-custom active">
+                <i class="far fa-heart"></i> Wishlist
+            </a>
+            <a href="cart.html" class="nav-link-custom">
+                <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+
+            <div class="my-3 border-top pt-3">
+                <a href="#" class="nav-link-custom" id="personalInfoToggle">
+                    <i class="far fa-user"></i> Personal Info <i class="fas fa-chevron-down ms-auto"
+                        style="font-size: 0.8rem;"></i>
+                </a>
+                <ul class="nested-nav" id="personalInfoMenu">
+                    <li><a href="personal_info.html#account" class="nested-link">Account Details</a></li>
+                    <li><a href="personal_info.html#addresses" class="nested-link">Addresses</a></li>
+                    <li><a href="personal_info.html#security" class="nested-link">Security</a></li>
+                </ul>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn border-0 d-lg-none" id="mobileMenuBtn">
+                    <i class="fas fa-bars fs-4 text-dark"></i>
+                </button>
+                <h4 class="fw-bolder mb-0 d-none d-sm-block">Wishlist</h4>
+            </div>
+
+            <div class="header-actions">
+                <a href="../shop.html" class="btn btn-outline-green d-none d-md-block">Continue Shopping</a>
+                <a href="#" class="icon-btn">
+                    <i class="far fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </a>
+                <div class="dropdown">
+                    <a href="#"
+                        class="d-flex align-items-center text-decoration-none dropdown-toggle text-dark fw-semibold"
+                        data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=eef7f2&color=0b7a42"
+                            alt="Profile" class="rounded-circle me-2" width="40">
+                        <span class="d-none d-md-inline">John Doe</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm rounded-4 mt-3">
+                        <li><a class="dropdown-item py-2" href="personal_info.html">Profile</a></li>
+                        <li><a class="dropdown-item py-2" href="orders.html">My Orders</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item py-2 text-danger" href="#" data-bs-toggle="modal"
+                                data-bs-target="#logoutModal">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-4 p-md-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bolder mb-0">My Wishlist</h3>
+                <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fs-6">14 Items</span>
+            </div>
+
+            <div class="row g-4">
+                <!-- Wishlist Card -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="dash-card p-3 d-flex flex-column">
+                        <div class="bg-light rounded-4 p-4 text-center mb-3 position-relative">
+                            <button
+                                class="btn btn-sm btn-white position-absolute top-0 end-0 m-2 shadow-sm rounded-circle text-danger"><i
+                                    class="fas fa-trash-alt"></i></button>
+                            <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=200" alt="Product"
+                                class="img-fluid" style="height: 120px; object-fit: contain;">
+                        </div>
+                        <small class="text-success fw-bold">In Stock</small>
+                        <h6 class="fw-bold mt-1 mb-2">UniPlex Douon Syrup</h6>
+                        <p class="fw-bold text-dark mb-4">₦950.00</p>
+                        <button class="btn btn-outline-green w-100 mt-auto"><i
+                                class="fas fa-shopping-cart me-2"></i>Move to Cart</button>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="dash-card p-3 d-flex flex-column">
+                        <div class="bg-light rounded-4 p-4 text-center mb-3 position-relative">
+                            <button
+                                class="btn btn-sm btn-white position-absolute top-0 end-0 m-2 shadow-sm rounded-circle text-danger"><i
+                                    class="fas fa-trash-alt"></i></button>
+                            <img src="https://images.unsplash.com/photo-1628771065518-0d82f1938462?w=200" alt="Product"
+                                class="img-fluid" style="height: 120px; object-fit: contain;">
+                        </div>
+                        <small class="text-success fw-bold">In Stock</small>
+                        <h6 class="fw-bold mt-1 mb-2">Boska Analgesics</h6>
+                        <p class="fw-bold text-dark mb-4">₦1,400.00</p>
+                        <button class="btn btn-outline-green w-100 mt-auto"><i
+                                class="fas fa-shopping-cart me-2"></i>Move to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal: Logout -->
+    <div class="modal fade" id="logoutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content text-center"
+                style="border-radius: var(--card-radius); padding: 20px; border: none;">
+                <div class="modal-body">
+                    <div class="stat-icon bg-danger bg-opacity-10 text-danger rounded-circle mx-auto mb-3"
+                        style="width: 60px; height: 60px; font-size: 1.5rem;">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Logout</h5>
+                    <p class="text-muted mb-4">Are you sure you want to log out of your account?</p>
+                    <div class="d-grid gap-2">
+                        <a href="../login.html" class="btn btn-danger fw-bold rounded-pill">Yes, Logout</a>
+                        <button type="button" class="btn btn-light fw-bold rounded-pill"
+                            data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const personalInfoToggle = document.getElementById('personalInfoToggle');
+        const personalInfoMenu = document.getElementById('personalInfoMenu');
+        personalInfoToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            personalInfoMenu.classList.toggle('show');
+            const icon = personalInfoToggle.querySelector('.fa-chevron-down');
+            icon.style.transform = personalInfoMenu.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0)';
+        });
+        const sidebar = document.getElementById('sidebar');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        mobileMenuBtn.addEventListener('click', () => { sidebar.classList.add('mobile-open'); sidebarOverlay.classList.add('show'); });
+        sidebarOverlay.addEventListener('click', () => { sidebar.classList.remove('mobile-open'); sidebarOverlay.classList.remove('show'); });
+    </script>
+</body>
+
+</html>

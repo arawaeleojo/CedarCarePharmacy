@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist - Cedar Care Pharmacy</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/img/favicon.png" type="image/png">
+
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-green: #0b7a42;
+            --primary-light: #eef7f2;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --bg-main: #f9fafb;
+            --bg-white: #ffffff;
+            --border-color: #e5e7eb;
+            --footer-bg: #e6f2ea;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            color-scheme: light;
+            overflow-x: hidden;
+        }
+
+        /* ===========================
+   HEADER
+=========================== */
+
+.header {
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.header .container{
+    height: 88px;
+}
+
+.logo img{
+    height: 48px;
+}
+
+/* Search */
+
+.search-wrapper{
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+}
+
+.search-wrapper input{
+    width:100%;
+    height:48px;
+    border:none;
+    border-radius:50px;
+    background:#f4f5f7;
+    padding-left:48px;
+    padding-right:18px;
+    transition:.3s;
+}
+
+.search-wrapper input:focus{
+    background:#fff;
+    border:1px solid var(--primary-green);
+    box-shadow:0 0 0 4px rgba(11,122,66,.08);
+    outline:none;
+}
+
+.search-wrapper i{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#8d8d8d;
+}
+
+/* Navigation */
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+/* Shop */
+
+.header-link{
+    color:#1f2937;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.header-link:hover{
+    color:var(--primary-green);
+}
+
+/* Account */
+
+.account-link{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    text-decoration:none;
+    color:#1f2937;
+    font-weight:600;
+}
+
+/* Wishlist + Cart */
+
+.nav-icon{
+    width:44px;
+    height:44px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    position:relative;
+
+    color:#1f2937;
+    text-decoration:none;
+
+    transition:.25s;
+}
+
+.nav-icon:hover{
+
+    background:#eef7f2;
+    color:var(--primary-green);
+
+}
+
+.nav-icon i{
+
+    font-size:20px;
+
+}
+
+/* Badge */
+
+.cart-badge{
+
+    position:absolute;
+
+    top:2px;
+    right:2px;
+
+    width:18px;
+    height:18px;
+
+    border-radius:50%;
+
+    background:var(--primary-green);
+
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:11px;
+    font-weight:600;
+
+}
+
+        /* Wishlist Grid & Cards */
+        .wishlist-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .wishlist-card:hover {
+            border-color: var(--primary-green);
+            box-shadow: 0 10px 25px rgba(11, 122, 66, 0.08);
+        }
+
+        .wishlist-heart {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: var(--text-muted);
+            background: transparent;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .wishlist-heart:hover {
+            color: #dc3545;
+        }
+
+        .wishlist-img-wrapper {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .wishlist-img-wrapper img {
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .btn-add-cart {
+            border: 1px solid var(--primary-green);
+            color: var(--primary-green);
+            background: transparent;
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 10px;
+            transition: all 0.3s;
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-add-cart:hover {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        .btn-trash {
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            background: white;
+            border-radius: 8px;
+            padding: 0 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-trash:hover {
+            border-color: #dc3545;
+            color: #dc3545;
+            background: #fff5f5;
+        }
+
+        /* Summary Action Card */
+        .action-card {
+            background: #f4faf6;
+            border: 1px solid var(--primary-light);
+            border-radius: 16px;
+            padding: 32px 24px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .icon-circle-green {
+            background: white;
+            color: var(--primary-green);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-solid-green {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .btn-solid-green:hover {
+            background-color: #086134;
+            transform: translateY(-2px);
+        }
+
+        .btn-share {
+            background: white;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-share:hover {
+            background: var(--bg-main);
+            border-color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <header class="header shadow-sm">
+    
+        <div class="container d-flex align-items-center justify-content-between">
+    
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <img src="assets/img/logo.png" alt="Cedar Care Pharmacy">
+            </a>
+    
+            <!-- Search -->
+            <div class="search-wrapper d-none d-lg-block">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search medicines, wellness products...">
+            </div>
+    
+            <!-- Right Side -->
+            <div class="header-actions">
+    
+                <!-- Shop -->
+                <a href="shop.html" class="header-link d-flex align-items-center gap-2">
+                    <i class="fas fa-store"></i>
+                    <span>Shop</span>
+                </a>
+    
+                <!-- Wishlist -->
+                <a href="wishlist.html" class="nav-icon text-success">
+    
+                    <i class="fa fa-heart"></i>
+    
+                    <span class="cart-badge">
+                        2
+                    </span>
+    
+                </a>
+    
+                <!-- Cart -->
+                <a href="cart.html" class="nav-icon">
+    
+                    <i class="fas fa-shopping-cart"></i>
+    
+                    <span class="cart-badge">
+                        3
+                    </span>
+    
+                </a>
+    
+                <!-- Account -->
+                <div class="dropdown">
+    
+                    <a href="#" class="account-link dropdown-toggle" data-bs-toggle="dropdown">
+    
+                        <i class="fa fa-user"></i>
+    
+                        <span>Account</span>
+    
+                    </a>
+    
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 mt-3 p-2">
+    
+                        <li>
+                            <a class="dropdown-item rounded-3 py-2" href="login.html">
+                                Login
+                            </a>
+                        </li>
+    
+                        <li>
+                            <a class="dropdown-item rounded-3 py-2" href="signup.html">
+                                Create Account
+                            </a>
+                        </li>
+    
+                    </ul>
+    
+                </div>
+    
+            </div>
+    
+        </div>
+    
+    </header>
+
+    <main class="container my-5">
+
+        <!-- Breadcrumb & Header Action -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+            <div>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2">
+                        <li class="breadcrumb-item"><a href="index.html"
+                                class="text-muted text-decoration-none">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Wishlist</li>
+                    </ol>
+                </nav>
+                <h2 class="fw-bolder mb-1">My Wishlist (3)</h2>
+                <p class="text-muted small mb-0">Save items you love and shop them later.</p>
+            </div>
+
+            <button class="btn-share shadow-sm">
+                <i class="far fa-share-square"></i> Share Wishlist
+            </button>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mb-5">
+
+            <!-- Wishlist Item 1 -->
+            <div class="col">
+                <div class="wishlist-card shadow-sm">
+                    <button class="wishlist-heart"><i class="far fa-heart"></i></button>
+                    <div class="wishlist-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1576602976047-174e57a47881?w=300" alt="Wellwoman">
+                    </div>
+                    <div class="d-flex flex-column flex-grow-1">
+                        <h6 class="fw-bold mb-3 text-dark">Wellwoman Original<br>Multivitamin Tablets</h6>
+                        <div class="mt-auto">
+                            <h5 class="fw-bolder mb-2">₦8,800.00</h5>
+                            <p class="text-success small fw-semibold mb-3">In Stock</p>
+                            <div class="d-flex gap-2">
+                                <button class="btn-add-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                                <button class="btn-trash"><i class="far fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wishlist Item 2 -->
+            <div class="col">
+                <div class="wishlist-card shadow-sm">
+                    <button class="wishlist-heart"><i class="far fa-heart"></i></button>
+                    <div class="wishlist-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300" alt="Panadol">
+                    </div>
+                    <div class="d-flex flex-column flex-grow-1">
+                        <h6 class="fw-bold mb-3 text-dark">Panadol Extra Advance<br>Caplets (32s)</h6>
+                        <div class="mt-auto">
+                            <h5 class="fw-bolder mb-2">₦3,200.00</h5>
+                            <p class="text-success small fw-semibold mb-3">In Stock</p>
+                            <div class="d-flex gap-2">
+                                <button class="btn-add-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                                <button class="btn-trash"><i class="far fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wishlist Item 3 -->
+            <div class="col">
+                <div class="wishlist-card shadow-sm">
+                    <button class="wishlist-heart"><i class="far fa-heart"></i></button>
+                    <div class="wishlist-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=300" alt="Emzolyn">
+                    </div>
+                    <div class="d-flex flex-column flex-grow-1">
+                        <h6 class="fw-bold mb-3 text-dark">Emzolyn Cough Syrup<br>100ML</h6>
+                        <div class="mt-auto">
+                            <h5 class="fw-bolder mb-2">₦1,200.00</h5>
+                            <p class="text-success small fw-semibold mb-3">In Stock</p>
+                            <div class="d-flex gap-2">
+                                <button class="btn-add-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                                <button class="btn-trash"><i class="far fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Summary Card -->
+            <div class="col">
+                <div class="action-card shadow-sm">
+                    <div class="icon-circle-green">
+                        <i class="far fa-heart"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2">Love it? Don't lose it.</h5>
+                    <p class="text-muted small mb-4">Items in your wishlist are saved for 30 days.</p>
+
+                    <button class="btn-solid-green">
+                        <i class="fas fa-cart-plus"></i> Add All to Cart <i class="fas fa-arrow-right ms-1"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="pt-5 pb-4 border-top border-success border-opacity-10" style="background-color: var(--footer-bg);">
+        <div class="container pb-0">
+            <div class="row g-5 mb-5">
+                <div class="col-lg-4">
+                    <img src="assets/img/logo.png" alt="Logo" height="55" class="mb-4">
+                    <p class="text-muted mb-4 pe-4 fs-6 lh-lg">Your trusted online pharmacy for quality medicines,
+                        healthcare products, and exceptional customer service.</p>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h5 class="fw-bold mb-4 text-dark">Quick Links</h5>
+                    <ul class="list-unstyled lh-lg">
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Shop</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h5 class="fw-bold mb-4 text-dark">Customer Care</h5>
+                    <ul class="list-unstyled lh-lg">
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">My Account</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-4 text-dark">Newsletter</h5>
+                    <form>
+                        <div
+                            class="input-group mb-3 shadow-sm rounded-pill overflow-hidden border border-success bg-white">
+                            <input type="email" class="form-control py-3 ps-4 border-0" placeholder="Enter your email">
+                            <button class="btn btn-success px-4 fw-bold"
+                                style="background-color: var(--primary-green);">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div
+                class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-4 border-top border-success border-opacity-10">
+                <p class="text-muted mb-3 mb-md-0">&copy; 2026 Cedar Care Pharmacy & Stores. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
