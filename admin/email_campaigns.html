@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Campaigns - Cedar Care Pharmacy</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+
+    <!-- Google Fonts: Outfit[cite: 2, 3] -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS[cite: 2, 3] -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome[cite: 2, 3] -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-green: #0b7a42;
+            --primary-light: #eef7f2;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --bg-body: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+            --sidebar-width: 280px;
+            --card-radius: 18px;
+            --btn-radius: 12px;
+            --shadow-subtle: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Sidebar & Layout Styles[cite: 2, 3] */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: #fff;
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1040;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: margin-left 0.3s ease, width 0.3s ease;
+        }
+
+        @media (max-width: 991.98px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+
+        .sidebar-logo {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-nav {
+            padding: 24px 16px;
+            flex-grow: 1;
+        }
+
+        .nav-link-custom {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            font-weight: 500;
+            border-radius: var(--btn-radius);
+            margin-bottom: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link-custom:hover {
+            background-color: var(--primary-light);
+            color: var(--primary-green);
+        }
+
+        .nav-link-custom.active {
+            background-color: var(--primary-green);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(11, 122, 66, 0.2);
+        }
+
+        .nav-link-custom i {
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nested-nav {
+            list-style: none;
+            padding-left: 38px;
+            margin-bottom: 8px;
+            display: none;
+        }
+
+        .nested-nav.show {
+            display: block;
+        }
+
+        .nested-link {
+            display: block;
+            padding: 8px 12px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .nested-link:hover,
+        .nested-link.active {
+            color: var(--primary-green);
+            background-color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        /* Top Header[cite: 2, 3] */
+        .top-header {
+            background-color: #fff;
+            padding: 16px 32px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+        }
+
+        /* Dash Card & UI Elements[cite: 2, 3] */
+        .dash-card {
+            background: var(--card-bg);
+            border-radius: var(--card-radius);
+            padding: 24px;
+            box-shadow: var(--shadow-subtle);
+            border: none;
+            height: 100%;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background-color: var(--primary-light);
+            color: var(--primary-green);
+        }
+
+        .btn-green {
+            background-color: var(--primary-green);
+            color: white;
+            border-radius: var(--btn-radius);
+            padding: 10px 24px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+        }
+
+        .btn-green:hover {
+            background-color: #086134;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-custom {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: var(--btn-radius);
+            padding: 10px 20px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .btn-outline-custom:hover {
+            background-color: #f8fafc;
+            color: var(--primary-green);
+            border-color: var(--border-color);
+        }
+
+        /* Tables & Badges[cite: 2, 3] */
+        .table-rounded-wrapper {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .table thead th {
+            background-color: #f9fafb;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 16px;
+            vertical-align: middle;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .bg-completed {
+            background-color: #dcfce3;
+            color: #16a34a;
+        }
+
+        .bg-sending {
+            background-color: #eff6ff;
+            color: #2563eb;
+        }
+
+        .bg-draft {
+            background-color: #f3f4f6;
+            color: #4b5563;
+        }
+
+        .bg-failed {
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1030;
+            display: none;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
+        }
+
+        /* Custom Email Editor Styles */
+        .editor-toolbar {
+            background-color: #f9fafb;
+            border-bottom: 1px solid var(--border-color);
+            border-radius: 12px 12px 0 0;
+            padding: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .editor-btn {
+            background: transparent;
+            border: none;
+            border-radius: 6px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: 0.2s;
+        }
+
+        .editor-btn:hover {
+            background-color: #e5e7eb;
+            color: var(--text-main);
+        }
+
+        .editor-divider {
+            width: 1px;
+            background-color: var(--border-color);
+            margin: 0 5px;
+        }
+
+        .customer-list-container {
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        .customer-item {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .customer-item:hover {
+            border-color: var(--primary-green);
+            background-color: var(--primary-light);
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary-green);
+            border-color: var(--primary-green);
+        }
+
+        .success-alert {
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Layout[cite: 2, 3] -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <a href="../index.html"><img src="../assets/img/logo.png" alt="Cedar Care Pharmacy" height="40"></a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link-custom"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="orders.html" class="nav-link-custom"><i class="fas fa-box"></i> Orders</a>
+            <a href="categories.html" class="nav-link-custom"><i class="fas fa-tags"></i> Categories</a>
+            <a href="products.html" class="nav-link-custom"><i class="fas fa-pills"></i> Products</a>
+
+            <a href="#" class="nav-link-custom" id="featuredToggle">
+                <i class="fas fa-star"></i> Featured <i class="fas fa-chevron-down ms-auto"
+                    style="font-size: 0.8rem;"></i>
+            </a>
+            <ul class="nested-nav" id="featuredMenu">
+                <li><a href="featured_categories.html" class="nested-link">Featured Categories</a></li>
+                <li><a href="featured_products.html#products" class="nested-link">Featured Products</a></li>
+            </ul>
+
+            <a href="discounts.html" class="nav-link-custom"><i class="fas fa-percent"></i> Discounts</a>
+            <a href="inventory.html" class="nav-link-custom"><i class="fas fa-warehouse"></i> Inventory</a>
+            <a href="customers.html" class="nav-link-custom"><i class="fas fa-users"></i> Customers</a>
+            <a href="payments.html" class="nav-link-custom"><i class="fas fa-credit-card"></i> Payments</a>
+            <a href="email_campaigns.html" class="nav-link-custom active"><i class="fas fa-envelope-open-text"></i> Email
+                Campaigns</a>
+            <a href="outreaches.html" class="nav-link-custom"><i class="fas fa-hand-holding-medical"></i> Outreaches</a>
+            <a href="profile.html" class="nav-link-custom"><i class="fas fa-user-shield"></i> Profile</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <!-- Header[cite: 2, 3] -->
+        <header class="top-header">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn border-0 d-lg-none" id="mobileMenuBtn"><i
+                        class="fas fa-bars fs-4 text-dark"></i></button>
+                <div class="d-none d-sm-block">
+                    <h4 class="fw-bolder mb-0">Email Campaigns</h4>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="dropdown">
+                    <a href="#"
+                        class="d-flex align-items-center text-decoration-none dropdown-toggle text-dark fw-semibold"
+                        data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=eef7f2&color=0b7a42"
+                            alt="Admin" class="rounded-circle me-2" width="40">
+                        <span class="d-none d-md-inline">Admin User</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm rounded-4 mt-3">
+                        <li><a class="dropdown-item py-2" href="profile.html">My Profile</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item py-2 text-danger" href="../login.html">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-4 p-md-5">
+            <!-- Page Header Actions -->
+            <div
+                class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-5 gap-3">
+                <div>
+                    <h3 class="fw-bolder mb-1">Campaign Manager</h3>
+                    <p class="text-muted mb-0 small">Create, manage and send promotional emails to your customers.</p>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button class="btn-outline-custom"><i class="fas fa-layer-group me-2"></i>Templates</button>
+                    <button class="btn-outline-custom"><i class="fas fa-history me-2"></i>History</button>
+                    <button class="btn-green"><i class="fas fa-plus me-2"></i>New Campaign</button>
+                </div>
+            </div>
+
+            <!-- Success Alert (Hidden by default) -->
+            <div class="alert alert-success border-0 bg-success bg-opacity-10 d-flex align-items-center justify-content-between rounded-4 p-3 mb-4 success-alert"
+                id="successAlert">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="stat-icon bg-success text-white" style="width: 36px; height: 36px; font-size: 1rem;"><i
+                            class="fas fa-check"></i></div>
+                    <div>
+                        <h6 class="fw-bold text-success mb-0">Campaign Sent Successfully</h6>
+                        <small class="text-success text-opacity-75">582 Emails Queued • 3 Failed</small>
+                    </div>
+                </div>
+                <button class="btn btn-sm btn-outline-success border-0 fw-bold">View Report</button>
+            </div>
+
+            <!-- KPI Cards[cite: 3] -->
+            <div class="row g-4 mb-4">
+                <div class="col-sm-6 col-xl-3">
+                    <div class="dash-card d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-users"></i></div>
+                        <div>
+                            <h4 class="fw-bold mb-0">12,482</h4>
+                            <small class="text-muted">Total Customers</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="dash-card d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-info bg-opacity-10 text-info"><i class="fas fa-envelope-open-text"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-0">8,904</h4>
+                            <small class="text-muted">Marketing Subs</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="dash-card d-flex align-items-center gap-3">
+                        <div class="stat-icon"><i class="fas fa-paper-plane"></i></div>
+                        <div>
+                            <h4 class="fw-bold mb-0">143</h4>
+                            <small class="text-muted">Campaigns Sent</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="dash-card d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-warning bg-opacity-10 text-warning"><i class="fas fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-0">45.2k</h4>
+                            <small class="text-muted">Sent This Month</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Layout Split -->
+            <div class="row g-4 mb-5">
+                <!-- Left Column: Campaign Builder -->
+                <div class="col-xl-7 d-flex flex-column">
+                    <div class="dash-card p-0 flex-grow-1 d-flex flex-column">
+                        <div class="p-4 border-bottom">
+                            <h5 class="fw-bold mb-0">Compose Campaign</h5>
+                        </div>
+
+                        <div class="p-4 flex-grow-1">
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold small text-muted">Campaign Name</label>
+                                <input type="text" class="form-control px-3 py-2 rounded-3 shadow-none border"
+                                    placeholder="e.g. Summer Health Essentials Promo">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold small text-muted">Subject Line</label>
+                                <input type="text" class="form-control px-3 py-2 rounded-3 shadow-none border"
+                                    placeholder="Keep your family healthy this summer ☀️">
+                            </div>
+
+                            <!-- Rich Text Editor -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold small text-muted">Email Body</label>
+                                <div class="border border-color rounded-4 overflow-hidden">
+                                    <div class="editor-toolbar">
+                                        <button class="editor-btn" title="Bold"><i class="fas fa-bold"></i></button>
+                                        <button class="editor-btn" title="Italic"><i class="fas fa-italic"></i></button>
+                                        <button class="editor-btn" title="Underline"><i
+                                                class="fas fa-underline"></i></button>
+                                        <div class="editor-divider"></div>
+                                        <button class="editor-btn" title="Text Color"><i
+                                                class="fas fa-palette"></i></button>
+                                        <button class="editor-btn" title="Lists"><i class="fas fa-list-ul"></i></button>
+                                        <div class="editor-divider"></div>
+                                        <button class="editor-btn" title="Insert Image"><i
+                                                class="far fa-image"></i></button>
+                                        <button class="editor-btn" title="Insert Link"><i
+                                                class="fas fa-link"></i></button>
+                                        <button class="editor-btn" title="Insert Button"><i
+                                                class="far fa-square"></i></button>
+                                        <div class="ms-auto d-flex">
+                                            <button class="editor-btn" title="Undo"><i class="fas fa-undo"></i></button>
+                                            <button class="editor-btn" title="Redo"><i class="fas fa-redo"></i></button>
+                                            <div class="editor-divider"></div>
+                                            <button class="btn btn-sm text-success fw-bold px-3"><i
+                                                    class="fas fa-eye me-1"></i> Preview</button>
+                                        </div>
+                                    </div>
+                                    <textarea class="form-control border-0 shadow-none p-4" rows="10"
+                                        placeholder="Write your beautiful email here..."
+                                        style="resize: vertical;"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Attachments -->
+                            <div class="d-flex gap-2 flex-wrap">
+                                <button class="btn btn-sm btn-outline-custom px-3 py-2"><i
+                                        class="far fa-image me-2"></i> Attach Image</button>
+                                <button class="btn btn-sm btn-outline-custom px-3 py-2"><i
+                                        class="fas fa-cloud-upload-alt me-2"></i> Upload Banner</button>
+                                <button class="btn btn-sm btn-outline-custom px-3 py-2"><i
+                                        class="fas fa-paperclip me-2"></i> Upload File</button>
+                            </div>
+                        </div>
+
+                        <!-- Action Bar -->
+                        <div
+                            class="p-4 bg-light border-top rounded-bottom-4 d-flex justify-content-between align-items-center">
+                            <button class="btn text-muted fw-semibold px-0">Save Draft</button>
+                            <div class="d-flex gap-2">
+                                <button class="btn-outline-custom bg-white">Schedule Later</button>
+                                <button class="btn-green shadow-sm px-4" data-bs-toggle="modal"
+                                    data-bs-target="#sendModal">Send Campaign <i
+                                        class="fas fa-paper-plane ms-2"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Recipients -->
+                <div class="col-xl-5 d-flex flex-column">
+                    <div class="dash-card p-0 flex-grow-1 d-flex flex-column">
+                        <div class="p-4 border-bottom d-flex justify-content-between align-items-center bg-white rounded-top-4"
+                            style="z-index: 10;">
+                            <h5 class="fw-bold mb-0">Recipients</h5>
+                            <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-2">Selected:
+                                58</span>
+                        </div>
+
+                        <div class="p-4 pb-2">
+                            <div class="position-relative mb-4">
+                                <i class="fas fa-search position-absolute text-muted"
+                                    style="top: 50%; left: 15px; transform: translateY(-50%);"></i>
+                                <input type="text" class="form-control rounded-pill ps-5 shadow-none border"
+                                    placeholder="Search by name, email, or phone...">
+                            </div>
+
+                            <div class="bg-light p-3 rounded-4 mb-3 border">
+                                <h6 class="small fw-bold text-muted text-uppercase mb-3">Smart Filters</h6>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="f1">
+                                            <label class="form-check-label small" for="f1">Select All</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="f2" checked>
+                                            <label class="form-check-label small" for="f2">Marketing Subs</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="f3">
+                                            <label class="form-check-label small" for="f3">With Orders</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="f4">
+                                            <label class="form-check-label small" for="f4">Purchased this Month</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <h6 class="small fw-bold text-muted text-uppercase mb-2">Customer List</h6>
+                        </div>
+
+                        <!-- Customer List -->
+                        <div class="px-4 pb-4 customer-list-container flex-grow-1">
+                            <div class="d-flex flex-column gap-2">
+                                <!-- Customer Item[cite: 2] -->
+                                <label class="customer-item d-flex align-items-center justify-content-between m-0">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <input class="form-check-input mt-0" type="checkbox" checked>
+                                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=eef7f2&color=0b7a42"
+                                            class="rounded-circle" width="36" alt="Avatar">
+                                        <div>
+                                            <div class="fw-bold fs-6 mb-0 text-dark">John Doe</div>
+                                            <div class="text-muted" style="font-size: 0.75rem;">john@example.com</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="fw-bold text-dark small">₦8,200.00</div>
+                                        <div class="text-muted" style="font-size: 0.75rem;">1 order</div>
+                                    </div>
+                                </label>
+
+                                <label class="customer-item d-flex align-items-center justify-content-between m-0">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <input class="form-check-input mt-0" type="checkbox" checked>
+                                        <img src="https://ui-avatars.com/api/?name=Eleojo+Arawa&background=eef7f2&color=0b7a42"
+                                            class="rounded-circle" width="36" alt="Avatar">
+                                        <div>
+                                            <div class="fw-bold fs-6 mb-0 text-dark">Eleojo Arawa</div>
+                                            <div class="text-muted" style="font-size: 0.75rem;">arawa@example.com</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="fw-bold text-dark small">₦45,000.00</div>
+                                        <div class="text-muted" style="font-size: 0.75rem;">5 orders</div>
+                                    </div>
+                                </label>
+
+                                <label class="customer-item d-flex align-items-center justify-content-between m-0">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <input class="form-check-input mt-0" type="checkbox">
+                                        <img src="https://ui-avatars.com/api/?name=Mary+Johnson&background=fce7f3&color=be185d"
+                                            class="rounded-circle" width="36" alt="Avatar">
+                                        <div>
+                                            <div class="fw-bold fs-6 mb-0 text-dark">Mary Johnson</div>
+                                            <div class="text-muted" style="font-size: 0.75rem;">mary.j@example.com</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="fw-bold text-dark small">₦12,500.00</div>
+                                        <div class="text-muted" style="font-size: 0.75rem;">2 orders</div>
+                                    </div>
+                                </label>
+
+                                <label class="customer-item d-flex align-items-center justify-content-between m-0">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <input class="form-check-input mt-0" type="checkbox" checked>
+                                        <img src="https://ui-avatars.com/api/?name=David+James&background=e0e7ff&color=4338ca"
+                                            class="rounded-circle" width="36" alt="Avatar">
+                                        <div>
+                                            <div class="fw-bold fs-6 mb-0 text-dark">David James</div>
+                                            <div class="text-muted" style="font-size: 0.75rem;">david.j@example.com
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="fw-bold text-dark small">₦0.00</div>
+                                        <div class="text-muted" style="font-size: 0.75rem;">0 orders</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campaign History Table[cite: 2, 3] -->
+            <div class="dash-card p-0 mb-4">
+                <div class="p-4 border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-0">Campaign History</h5>
+                    <a href="#" class="text-success fw-semibold text-decoration-none small">View All</a>
+                </div>
+                <div class="table-responsive table-rounded-wrapper border-0 rounded-0">
+                    <table class="table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Campaign Name & Subject</th>
+                                <th>Status</th>
+                                <th>Recipients</th>
+                                <th>Delivered</th>
+                                <th>Failed</th>
+                                <th>Sent By</th>
+                                <th>Date</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="fw-bold text-dark">Monthly Newsletter - June</div>
+                                    <div class="text-muted small">Your health updates for June</div>
+                                </td>
+                                <td><span class="status-badge bg-completed">Completed</span></td>
+                                <td class="fw-medium text-dark">8,500</td>
+                                <td class="text-success fw-semibold">98%</td>
+                                <td class="text-danger fw-semibold">2%</td>
+                                <td class="text-muted small">Admin User</td>
+                                <td class="text-muted small">Jun 15, 2026</td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2 me-1" title="View"><i
+                                            class="fas fa-eye text-muted"></i></button>
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2 me-1" title="Duplicate"><i
+                                            class="far fa-copy text-primary"></i></button>
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2" title="Delete"><i
+                                            class="far fa-trash-alt text-danger"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="fw-bold text-dark">Vitamins Restock Promo</div>
+                                    <div class="text-muted small">Get 20% off all vitamins today!</div>
+                                </td>
+                                <td><span class="status-badge bg-sending">Sending</span></td>
+                                <td class="fw-medium text-dark">4,200</td>
+                                <td class="text-success fw-semibold">45%</td>
+                                <td class="text-danger fw-semibold">-</td>
+                                <td class="text-muted small">Sarah Pharm</td>
+                                <td class="text-muted small">Jul 27, 2026</td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2 me-1" title="View"><i
+                                            class="fas fa-eye text-muted"></i></button>
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2 me-1" title="Duplicate"><i
+                                            class="far fa-copy text-primary"></i></button>
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2" title="Delete"><i
+                                            class="far fa-trash-alt text-danger"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="fw-bold text-dark">Holiday Operating Hours</div>
+                                    <div class="text-muted small">Important: Pharmacy hours for the holidays</div>
+                                </td>
+                                <td><span class="status-badge bg-draft">Draft</span></td>
+                                <td class="fw-medium text-dark">-</td>
+                                <td class="text-success fw-semibold">-</td>
+                                <td class="text-danger fw-semibold">-</td>
+                                <td class="text-muted small">Admin User</td>
+                                <td class="text-muted small">-</td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2 me-1" title="Edit"><i
+                                            class="fas fa-pen text-muted"></i></button>
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2 me-1" title="Duplicate"><i
+                                            class="far fa-copy text-primary"></i></button>
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2" title="Delete"><i
+                                            class="far fa-trash-alt text-danger"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Send Confirmation Modal -->
+    <div class="modal fade" id="sendModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: var(--card-radius); border: none;">
+                <div class="modal-header border-bottom p-4">
+                    <h5 class="modal-title fw-bold d-flex align-items-center gap-2">
+                        <i class="fas fa-paper-plane text-success"></i> Send Email Campaign?
+                    </h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div
+                        class="alert alert-warning border-warning bg-warning bg-opacity-10 d-flex gap-3 rounded-4 mb-4">
+                        <i class="fas fa-exclamation-circle text-warning fs-4 mt-1"></i>
+                        <div>
+                            <p class="fw-bold mb-1 text-dark">You are about to send this campaign to 58 customers.</p>
+                            <small class="text-muted">This action cannot be undone once the emails enter the delivery
+                                queue.</small>
+                        </div>
+                    </div>
+
+                    <div class="bg-light p-3 rounded-4 border mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted small">Campaign Name:</span>
+                            <span class="fw-bold small text-dark">Summer Health Essentials Promo</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">Recipients:</span>
+                            <span class="fw-bold small text-dark">58 Customers</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-outline-custom w-100" data-bs-dismiss="modal">Cancel</button>
+                        <button class="btn btn-green w-100" id="confirmSendBtn">Send Now <i
+                                class="fas fa-paper-plane ms-2"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS[cite: 2, 3] -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sidebar Nav Toggles[cite: 2, 3]
+        const toggles = [
+            { btn: 'featuredToggle', menu: 'featuredMenu' }
+        ];
+        toggles.forEach(t => {
+            const btn = document.getElementById(t.btn);
+            const menu = document.getElementById(t.menu);
+            if (btn && menu) {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    menu.classList.toggle('show');
+                    const icon = btn.querySelector('.fa-chevron-down');
+                    icon.style.transform = menu.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0)';
+                });
+            }
+        });
+
+        // Mobile Sidebar[cite: 2, 3]
+        const sidebar = document.getElementById('sidebar');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        mobileMenuBtn.addEventListener('click', () => { sidebar.classList.add('mobile-open'); sidebarOverlay.classList.add('show'); });
+        sidebarOverlay.addEventListener('click', () => { sidebar.classList.remove('mobile-open'); sidebarOverlay.classList.remove('show'); });
+
+        // Handle Modal Send Simulation
+        document.getElementById('confirmSendBtn').addEventListener('click', function () {
+            // Hide modal
+            const sendModalEl = document.getElementById('sendModal');
+            const sendModal = bootstrap.Modal.getInstance(sendModalEl);
+            sendModal.hide();
+
+            // Show success alert
+            const alert = document.getElementById('successAlert');
+            alert.style.display = 'flex';
+
+            // Hide after 5 seconds
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+
+</html>

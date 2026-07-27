@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Returns & Refunds | Cedar Care POS</title>
+
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Primary Colors */
+            --pos-green: #0b7a42;
+            --pos-green-hover: #086134;
+            --pos-green-light: #eef7f2;
+
+            /* Warning/Danger Colors (Used carefully) */
+            --pos-danger: #ef4444;
+            --pos-danger-hover: #dc2626;
+            --pos-danger-light: #fef2f2;
+
+            /* Backgrounds */
+            --pos-bg-body: #f4f6f8;
+            --pos-bg-sidebar: #ffffff;
+            --pos-bg-card: #ffffff;
+
+            /* Typography */
+            --pos-text-main: #1f2937;
+            --pos-text-muted: #6b7280;
+            --pos-border: #e5e7eb;
+
+            /* Layout & Sizing */
+            --sidebar-width: 240px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.03);
+
+            /* Fonts */
+            --font-body: 'Inter', sans-serif;
+            --font-tech: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--pos-bg-body);
+            color: var(--pos-text-main);
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .tech-font {
+            font-family: var(--font-tech);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--pos-bg-sidebar);
+            border-right: 1px solid var(--pos-border);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            z-index: 1040;
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--pos-border);
+        }
+
+        .sidebar-logo {
+            font-family: var(--font-tech);
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--pos-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-nav {
+            padding: 20px 12px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--pos-text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            margin-bottom: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .nav-item:hover {
+            background-color: var(--pos-bg-body);
+            color: var(--pos-text-main);
+        }
+
+        .nav-item.active {
+            background-color: var(--pos-green-light);
+            color: var(--pos-green);
+            font-weight: 600;
+        }
+
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+
+        /* Main Content Area */
+        .main-wrapper {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        /* Top Header */
+        .top-header {
+            background-color: var(--pos-bg-card);
+            border-bottom: 1px solid var(--pos-border);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 5;
+            flex-shrink: 0;
+        }
+
+        .breadcrumb-nav {
+            color: var(--pos-text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .breadcrumb-nav span {
+            color: var(--pos-text-main);
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cashier-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            transition: 0.2s;
+        }
+
+        .cashier-profile:hover {
+            background-color: var(--pos-bg-body);
+        }
+
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            color: var(--pos-text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 8px;
+            height: 8px;
+            background-color: var(--pos-danger);
+            border-radius: 50%;
+        }
+
+        /* Page Content Workspace */
+        .pos-container {
+            padding: 24px;
+            height: calc(100vh - 73px);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Search Section */
+        .search-card {
+            background: var(--pos-bg-card);
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            box-shadow: var(--shadow-subtle);
+            flex-shrink: 0;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 16px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--pos-text-main);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-control {
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-sm);
+            padding: 10px 16px;
+            font-size: 0.95rem;
+            width: 100%;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--pos-green);
+            box-shadow: 0 0 0 3px rgba(11, 122, 66, 0.1);
+        }
+
+        .btn-search {
+            background: var(--pos-bg-body);
+            color: var(--pos-text-main);
+            border: 1px solid var(--pos-border);
+            padding: 10px 24px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            height: 42px;
+            /* Matches input height */
+        }
+
+        .btn-search:hover {
+            background: var(--pos-green);
+            color: white;
+            border-color: var(--pos-green);
+        }
+
+        /* Layout Grid */
+        .refund-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* Receipt Details Section */
+        .receipt-card {
+            background: var(--pos-bg-card);
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-subtle);
+            overflow: hidden;
+        }
+
+        .receipt-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--pos-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fafafa;
+        }
+
+        .receipt-info h5 {
+            margin: 0 0 4px 0;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .receipt-info p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--pos-text-muted);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+        .table th {
+            background: #fff;
+            color: var(--pos-text-muted);
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--pos-border);
+            text-align: left;
+        }
+
+        .table td {
+            padding: 16px 20px;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--pos-border);
+            font-size: 0.9rem;
+        }
+
+        .table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table tr.selected {
+            background-color: var(--pos-danger-light);
+        }
+
+        /* Refund Inputs */
+        .qty-input-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-input-group input {
+            width: 60px;
+            text-align: center;
+            padding: 6px;
+        }
+
+        .reason-select {
+            width: 140px;
+            padding: 6px 10px;
+        }
+
+        /* Custom Checkbox */
+        .custom-checkbox {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            border: 1px solid var(--pos-border);
+            cursor: pointer;
+            /* accent-color: var(--pos-danger); */
+        }
+
+        /* Summary Section */
+        .summary-card {
+            background: var(--pos-bg-card);
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-subtle);
+            position: sticky;
+            top: 24px;
+        }
+
+        .inventory-note {
+            background-color: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            font-size: 0.85rem;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .inventory-note i {
+            margin-top: 2px;
+            font-size: 1rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: var(--pos-text-muted);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--pos-border);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--pos-text-main);
+            margin-bottom: 24px;
+        }
+
+        .total-refund-amount {
+            color: var(--pos-danger);
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-approve {
+            background: var(--pos-danger);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+        }
+
+        .btn-approve:hover {
+            background: var(--pos-danger-hover);
+        }
+
+        .btn-cancel {
+            background: white;
+            color: var(--pos-text-main);
+            border: 1px solid var(--pos-border);
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+        }
+
+        .btn-cancel:hover {
+            background: var(--pos-bg-body);
+        }
+
+        /* Mobile Adjustments */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1030;
+            display: none;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--pos-text-main);
+        }
+
+        @media (max-width: 1199px) {
+            .refund-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 991px) {
+            body {
+                overflow-y: auto;
+                display: block;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .sidebar-overlay.show {
+                display: block;
+            }
+
+            .main-wrapper {
+                width: 100%;
+                height: auto;
+                overflow: visible;
+            }
+
+            .pos-container {
+                height: auto;
+                overflow: visible;
+            }
+
+            .mobile-toggle {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <a href="../index.html"><img src="../assets/img/logo.png" alt="Cedar Care Pharmacy" height="40"></a>
+            </div>
+        </div>
+        <nav class="sidebar-nav custom-scrollbar">
+            <a href="pos_new_sale.html" class="nav-item"><i class="fas fa-shopping-cart"></i> New Sale</a>
+            <a href="pos_sales_history.html" class="nav-item"><i class="fas fa-receipt"></i> Sales History</a>
+            <a href="pos_returns.html" class="nav-item active"><i class="fas fa-undo"></i> Returns & Refunds</a>
+            <a href="pos_customers.html" class="nav-item"><i class="fas fa-users"></i> Customers</a>
+            <a href="pos_register.html" class="nav-item"><i class="fas fa-cash-register"></i> Open Register</a>
+            <a href="pos_reports.html" class="nav-item"><i class="fas fa-chart-line"></i> Reports</a>
+            <a href="pos_settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="breadcrumb-nav">
+                <button class="mobile-toggle me-3" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+                <div class="d-none d-sm-block">Dashboard / POS / <span>Returns & Refunds</span></div>
+                <div class="d-sm-none fw-bold text-dark fs-5">Returns</div>
+            </div>
+
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class="far fa-bell"></i>
+                    <div class="notification-dot"></div>
+                </button>
+
+                <!-- Fixed Dropdown Profile -->
+                <div class="dropdown">
+                    <div class="cashier-profile" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="https://ui-avatars.com/api/?name=Jane+Doe&background=eef7f2&color=0b7a42"
+                            alt="Cashier" width="32" class="rounded-circle">
+                        <span class="d-none d-md-inline">Jane Doe</span>
+                        <i class="fas fa-chevron-down text-muted" style="font-size: 0.75rem;"></i>
+                    </div>
+                    <ul class="dropdown-menu dropdown-menu-end border border-light shadow-sm rounded-3 mt-2">
+                        <li>
+                            <h6 class="dropdown-header">Jane Doe (Cashier)</h6>
+                        </li>
+                        <li><a class="dropdown-item py-2 small fw-medium" href="pos_settings.html"><i
+                                    class="fas fa-user-circle me-2 text-muted"></i> Profile</a></li>
+                        <li><a class="dropdown-item py-2 small fw-medium" href="pos_register.html"><i
+                                    class="fas fa-lock me-2 text-muted"></i> Lock Register</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item py-2 small fw-bold text-danger" href="../login.html"><i
+                                    class="fas fa-sign-out-alt me-2"></i> Log out</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- POS Workspace -->
+        <div class="pos-container custom-scrollbar">
+
+            <!-- Search Section -->
+            <div class="search-card">
+                <form class="search-form">
+                    <div class="form-group">
+                        <label class="form-label">Receipt Number</label>
+                        <input type="text" class="form-control tech-font" placeholder="e.g. RCP-09822"
+                            value="RCP-09822">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Customer Name</label>
+                        <input type="text" class="form-control" placeholder="Optional">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="text" class="form-control tech-font" placeholder="Optional">
+                    </div>
+                    <button type="button" class="btn-search"><i class="fas fa-search me-2"></i> Find Receipt</button>
+                </form>
+            </div>
+
+            <!-- Two Column Layout -->
+            <div class="refund-grid">
+
+                <!-- Left Column: Receipt Details & Item Selection -->
+                <div class="receipt-card">
+
+                    <div class="receipt-header">
+                        <div class="receipt-info">
+                            <h5 class="tech-font">Receipt #RCP-09822</h5>
+                            <p>Purchased on 22 Jul 2026, 13:42</p>
+                        </div>
+                        <div class="text-end">
+                            <div class="fw-bold text-dark">Eleojo Arawa</div>
+                            <span class="badge bg-light text-dark border mt-1"><i
+                                    class="fas fa-credit-card me-1 text-muted"></i> POS / Card</span>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive custom-scrollbar">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px;"></th>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Qty Bought</th>
+                                    <th>Refund Qty</th>
+                                    <th>Reason</th>
+                                    <th class="text-end">Refund Amt</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Selected Item -->
+                                <tr class="selected">
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td>
+                                        <div class="fw-bold text-dark">UniPlex Douon Syrup 150ml</div>
+                                        <div class="text-muted small tech-font">UP-001</div>
+                                    </td>
+                                    <td class="tech-font">₦950.00</td>
+                                    <td class="tech-font">2</td>
+                                    <td>
+                                        <div class="qty-input-group">
+                                            <input type="number" class="form-control form-control-sm tech-font"
+                                                value="1" min="1" max="2">
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <select class="form-select form-select-sm reason-select">
+                                            <option>Defective</option>
+                                            <option selected>Customer Changed Mind</option>
+                                            <option>Wrong Item</option>
+                                            <option>Expired</option>
+                                        </select>
+                                    </td>
+                                    <td class="text-end fw-bold tech-font text-dark">₦950.00</td>
+                                </tr>
+
+                                <!-- Unselected Item -->
+                                <tr>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td>
+                                        <div class="fw-bold text-dark">Boska Analgesics (Sachet)</div>
+                                        <div class="text-muted small tech-font">BK-092</div>
+                                    </td>
+                                    <td class="tech-font">₦1,400.00</td>
+                                    <td class="tech-font">1</td>
+                                    <td>
+                                        <div class="qty-input-group">
+                                            <input type="number" class="form-control form-control-sm tech-font"
+                                                value="0" min="0" max="1" disabled>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <select class="form-select form-select-sm reason-select" disabled>
+                                            <option selected>Select Reason...</option>
+                                            <option>Defective</option>
+                                            <option>Customer Changed Mind</option>
+                                            <option>Wrong Item</option>
+                                        </select>
+                                    </td>
+                                    <td class="text-end fw-bold tech-font text-muted">₦0.00</td>
+                                </tr>
+
+                                <!-- Unselected Item -->
+                                <tr>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td>
+                                        <div class="fw-bold text-dark">Apex Blood Pressure Monitor</div>
+                                        <div class="text-muted small tech-font">AP-092</div>
+                                    </td>
+                                    <td class="tech-font">₦10,150.00</td>
+                                    <td class="tech-font">1</td>
+                                    <td>
+                                        <div class="qty-input-group">
+                                            <input type="number" class="form-control form-control-sm tech-font"
+                                                value="0" min="0" max="1" disabled>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <select class="form-select form-select-sm reason-select" disabled>
+                                            <option selected>Select Reason...</option>
+                                            <option>Defective</option>
+                                            <option>Customer Changed Mind</option>
+                                            <option>Wrong Item</option>
+                                        </select>
+                                    </td>
+                                    <td class="text-end fw-bold tech-font text-muted">₦0.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Refund Summary & Actions -->
+                <div class="summary-card">
+
+                    <h5 class="fw-bold mb-4 border-bottom pb-3">Refund Summary</h5>
+
+                    <div class="inventory-note">
+                        <i class="fas fa-info-circle"></i>
+                        <div>Refunded items will automatically be added back to stock.</div>
+                    </div>
+
+                    <div class="summary-row tech-font">
+                        <span>Items Selected</span>
+                        <span class="fw-bold text-dark">1 Item (Qty: 1)</span>
+                    </div>
+                    <div class="summary-row tech-font">
+                        <span>Subtotal to Refund</span>
+                        <span class="fw-bold text-dark">₦950.00</span>
+                    </div>
+                    <div class="summary-row tech-font">
+                        <span>Tax Refund (7.5%)</span>
+                        <span>₦71.25</span>
+                    </div>
+
+                    <div class="summary-total tech-font border-top pt-3 mt-3">
+                        <span>Total Refund</span>
+                        <span class="total-refund-amount">₦1,021.25</span>
+                    </div>
+
+                    <div class="action-buttons mt-4">
+                        <button class="btn-approve">
+                            <i class="fas fa-undo-alt me-2"></i> Approve Refund
+                        </button>
+                        <button class="btn-cancel">
+                            Cancel
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS (Required for Dropdown) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Mobile Sidebar Script -->
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.add('mobile-open');
+            sidebarOverlay.classList.add('show');
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('mobile-open');
+            sidebarOverlay.classList.remove('show');
+        });
+    </script>
+</body>
+
+</html>

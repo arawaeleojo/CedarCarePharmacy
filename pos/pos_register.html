@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open / Close Register | Cedar Care POS</title>
+
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Primary Colors */
+            --pos-green: #0b7a42;
+            --pos-green-hover: #086134;
+            --pos-green-light: #eef7f2;
+
+            /* Backgrounds */
+            --pos-bg-body: #f4f6f8;
+            --pos-bg-sidebar: #ffffff;
+            --pos-bg-card: #ffffff;
+
+            /* Typography */
+            --pos-text-main: #1f2937;
+            --pos-text-muted: #6b7280;
+            --pos-border: #e5e7eb;
+
+            /* Layout & Sizing */
+            --sidebar-width: 240px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.03);
+
+            /* Fonts */
+            --font-body: 'Inter', sans-serif;
+            --font-tech: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--pos-bg-body);
+            color: var(--pos-text-main);
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .tech-font {
+            font-family: var(--font-tech);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--pos-bg-sidebar);
+            border-right: 1px solid var(--pos-border);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            z-index: 1040;
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--pos-border);
+        }
+
+        .sidebar-logo {
+            font-family: var(--font-tech);
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--pos-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-nav {
+            padding: 20px 12px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--pos-text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            margin-bottom: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .nav-item:hover {
+            background-color: var(--pos-bg-body);
+            color: var(--pos-text-main);
+        }
+
+        .nav-item.active {
+            background-color: var(--pos-green-light);
+            color: var(--pos-green);
+            font-weight: 600;
+        }
+
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+
+        /* Main Content Area */
+        .main-wrapper {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        /* Top Header */
+        .top-header {
+            background-color: var(--pos-bg-card);
+            border-bottom: 1px solid var(--pos-border);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 5;
+            flex-shrink: 0;
+        }
+
+        .breadcrumb-nav {
+            color: var(--pos-text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .breadcrumb-nav span {
+            color: var(--pos-text-main);
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cashier-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            transition: 0.2s;
+        }
+
+        .cashier-profile:hover {
+            background-color: var(--pos-bg-body);
+        }
+
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            color: var(--pos-text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 8px;
+            height: 8px;
+            background-color: #ef4444;
+            border-radius: 50%;
+        }
+
+        /* Page Content Workspace */
+        .pos-container {
+            padding: 24px;
+            height: calc(100vh - 73px);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Cards Styling */
+        .dash-card {
+            background: var(--pos-bg-card);
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-subtle);
+            height: 100%;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--pos-border);
+            padding-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Forms */
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--pos-text-main);
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            background-color: #fff;
+            width: 100%;
+        }
+
+        .form-control:focus {
+            border-color: var(--pos-green);
+            box-shadow: 0 0 0 3px rgba(11, 122, 66, 0.1);
+            outline: none;
+        }
+
+        .form-control:disabled,
+        .form-control[readonly] {
+            background-color: var(--pos-bg-body);
+            color: var(--pos-text-muted);
+            cursor: not-allowed;
+        }
+
+        .input-group-text {
+            background-color: var(--pos-bg-body);
+            border: 1px solid var(--pos-border);
+            border-right: none;
+            color: var(--pos-text-muted);
+            font-weight: 600;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+        }
+
+        .input-group .form-control {
+            border-left: none;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            padding-left: 0;
+        }
+
+        .input-group .form-control:focus {
+            border-color: var(--pos-border);
+            box-shadow: none;
+        }
+
+        .input-group:focus-within {
+            border-radius: var(--radius-sm);
+            box-shadow: 0 0 0 3px rgba(11, 122, 66, 0.1);
+        }
+
+        .input-group:focus-within .input-group-text,
+        .input-group:focus-within .form-control {
+            border-color: var(--pos-green);
+        }
+
+        /* Buttons */
+        .btn-green {
+            background-color: var(--pos-green);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+        }
+
+        .btn-green:hover {
+            background-color: var(--pos-green-hover);
+        }
+
+        .btn-danger-outline {
+            background-color: white;
+            color: #ef4444;
+            border: 1px solid #ef4444;
+            padding: 14px 24px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+        }
+
+        .btn-danger-outline:hover {
+            background-color: #fef2f2;
+        }
+
+        /* Register Info Grid */
+        .register-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .info-box {
+            background: var(--pos-bg-body);
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--pos-border);
+        }
+
+        .info-box label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--pos-text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .info-box span {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--pos-text-main);
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            background-color: var(--pos-green-light);
+            color: var(--pos-green);
+        }
+
+        /* Close Summary Section */
+        .close-summary {
+            background: #fff;
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: var(--pos-text-muted);
+        }
+
+        .summary-row.total {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--pos-border);
+            font-weight: 700;
+            color: var(--pos-text-main);
+        }
+
+        .summary-value {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--pos-text-main);
+        }
+
+        /* Dynamic Colors */
+        .text-positive {
+            color: var(--pos-green) !important;
+        }
+
+        .text-shortage {
+            color: #ef4444 !important;
+        }
+
+        /* Mobile Adjustments */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1030;
+            display: none;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--pos-text-main);
+        }
+
+        @media (max-width: 991px) {
+            body {
+                overflow-y: auto;
+                display: block;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .sidebar-overlay.show {
+                display: block;
+            }
+
+            .main-wrapper {
+                width: 100%;
+                height: auto;
+                overflow: visible;
+            }
+
+            .pos-container {
+                height: auto;
+                overflow: visible;
+                padding: 16px;
+            }
+
+            .mobile-toggle {
+                display: block !important;
+            }
+
+            .register-info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <a href="../index.html"><img src="../assets/img/logo.png" alt="Cedar Care Pharmacy" height="40"></a>
+            </div>
+        </div>
+        <nav class="sidebar-nav custom-scrollbar">
+            <a href="pos_new_sale.html" class="nav-item"><i class="fas fa-shopping-cart"></i> New Sale</a>
+            <a href="pos_sales_history.html" class="nav-item"><i class="fas fa-receipt"></i> Sales History</a>
+            <a href="pos_returns.html" class="nav-item"><i class="fas fa-undo"></i> Returns & Refunds</a>
+            <a href="pos_customers.html" class="nav-item"><i class="fas fa-users"></i> Customers</a>
+            <a href="pos_register.html" class="nav-item active"><i class="fas fa-cash-register"></i> Open Register</a>
+            <a href="pos_reports.html" class="nav-item"><i class="fas fa-chart-line"></i> Reports</a>
+            <a href="pos_settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="breadcrumb-nav">
+                <button class="mobile-toggle me-3" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+                <div class="d-none d-sm-block">Dashboard / POS / <span>Register Management</span></div>
+                <div class="d-sm-none fw-bold text-dark fs-5">Register</div>
+            </div>
+
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class="far fa-bell"></i>
+                    <div class="notification-dot"></div>
+                </button>
+
+                <!-- Fixed Dropdown Profile -->
+                <div class="dropdown">
+                    <div class="cashier-profile" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="https://ui-avatars.com/api/?name=Jane+Doe&background=eef7f2&color=0b7a42"
+                            alt="Cashier" width="32" class="rounded-circle">
+                        <span class="d-none d-md-inline">Jane Doe</span>
+                        <i class="fas fa-chevron-down text-muted" style="font-size: 0.75rem;"></i>
+                    </div>
+                    <ul class="dropdown-menu dropdown-menu-end border border-light shadow-sm rounded-3 mt-2">
+                        <li>
+                            <h6 class="dropdown-header">Jane Doe (Cashier)</h6>
+                        </li>
+                        <li><a class="dropdown-item py-2 small fw-medium" href="pos_settings.html"><i
+                                    class="fas fa-user-circle me-2 text-muted"></i> Profile</a></li>
+                        <li><a class="dropdown-item py-2 small fw-medium" href="pos_register.html"><i
+                                    class="fas fa-lock me-2 text-muted"></i> Lock Register</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item py-2 small fw-bold text-danger" href="../login.html"><i
+                                    class="fas fa-sign-out-alt me-2"></i> Log out</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- POS Workspace -->
+        <div class="pos-container custom-scrollbar">
+
+            <div class="row g-4">
+
+                <!-- Card One: Open Register -->
+                <div class="col-lg-5">
+                    <div class="dash-card">
+                        <div class="card-title text-muted">
+                            <i class="fas fa-door-open"></i> Start New Shift
+                        </div>
+
+                        <!-- Opacity reduced to signify that a register is already open in this mockup -->
+                        <div style="opacity: 0.6; pointer-events: none;">
+                            <div class="mb-4">
+                                <label class="form-label">Cashier</label>
+                                <input type="text" class="form-control fw-bold" value="Jane Doe" readonly>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Opening Cash Amount</label>
+                                <div class="d-flex input-group">
+                                    <span class="input-group-text tech-font border-end-0">₦</span>
+                                    <input type="number" class="form-control tech-font ps-0" placeholder="0.00"
+                                        value="0.00">
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Opening Notes (Optional)</label>
+                                <textarea class="form-control" rows="4"
+                                    placeholder="Any notes before starting the shift..."></textarea>
+                            </div>
+
+                            <button class="btn-green" disabled>
+                                Open Register
+                            </button>
+                        </div>
+                        <div class="mt-3 text-center small text-muted fw-semibold">
+                            <i class="fas fa-info-circle"></i> A register is currently active.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Two: Current Register & Close Summary -->
+                <div class="col-lg-7">
+                    <div class="dash-card">
+                        <div class="card-title text-dark">
+                            <i class="fas fa-cash-register"></i> Current Register Status
+                        </div>
+
+                        <!-- Current Info Grid -->
+                        <div class="register-info-grid">
+                            <div class="info-box">
+                                <label>Register ID</label>
+                                <span class="tech-font text-primary">REG-0842</span>
+                            </div>
+                            <div class="info-box">
+                                <label>Status</label>
+                                <span class="status-badge"><i class="fas fa-circle text-success me-1"
+                                        style="font-size: 0.5rem;"></i> Active</span>
+                            </div>
+                            <div class="info-box">
+                                <label>Cashier</label>
+                                <span>Jane Doe</span>
+                            </div>
+                            <div class="info-box">
+                                <label>Open Time</label>
+                                <span class="tech-font">Today, 08:30 AM</span>
+                            </div>
+                            <div class="info-box">
+                                <label>Opening Cash</label>
+                                <span class="tech-font">₦20,000.00</span>
+                            </div>
+                            <div class="info-box">
+                                <label>Current Cash Sales</label>
+                                <span class="tech-font">₦145,200.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Close Register Summary -->
+                        <h6 class="fw-bold mb-3 mt-4">Close Register Summary</h6>
+
+                        <div class="close-summary">
+                            <div class="summary-row">
+                                <span>Opening Cash</span>
+                                <span class="summary-value tech-font">₦20,000.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Cash Sales</span>
+                                <span class="summary-value tech-font">₦145,200.00</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Expected Cash in Drawer</span>
+                                <span class="tech-font fs-5" id="expectedCash">₦165,200.00</span>
+                            </div>
+
+                            <div class="summary-row align-items-center mt-4">
+                                <span class="fw-bold text-dark">Actual Cash Counted</span>
+                                <div class="d-flex input-group" style="width: 200px;">
+                                    <span class="input-group-text tech-font bg-white">₦</span>
+                                    <input type="number" id="actualCashInput"
+                                        class="form-control tech-font ps-0 fw-bold" placeholder="0.00" value="165200">
+                                </div>
+                            </div>
+
+                            <div class="summary-row align-items-center mt-3 p-3 rounded" id="differenceContainer"
+                                style="background-color: var(--pos-bg-body);">
+                                <span class="fw-bold text-dark">Difference</span>
+                                <span class="tech-font fs-5 text-positive fw-bold" id="differenceAmount">₦0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <button class="btn-danger-outline">
+                                <i class="fas fa-lock me-2"></i> Close Register
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- UI Logic Script -->
+    <script>
+        // Sidebar Mobile Toggle
+        const sidebar = document.getElementById('sidebar');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.add('mobile-open');
+            sidebarOverlay.classList.add('show');
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('mobile-open');
+            sidebarOverlay.classList.remove('show');
+        });
+
+        // Difference Calculator Logic
+        const expectedAmount = 165200; // Hardcoded expected amount for the mockup (Opening 20k + Sales 145.2k)
+        const actualCashInput = document.getElementById('actualCashInput');
+        const differenceAmount = document.getElementById('differenceAmount');
+        const differenceContainer = document.getElementById('differenceContainer');
+
+        function formatCurrency(num) {
+            return '₦' + Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function calculateDifference() {
+            const actualAmount = parseFloat(actualCashInput.value) || 0;
+            const diff = actualAmount - expectedAmount;
+
+            // Remove previous classes
+            differenceAmount.classList.remove('text-positive', 'text-shortage');
+            differenceContainer.style.backgroundColor = 'var(--pos-bg-body)';
+
+            if (diff > 0) {
+                // Positive balance (Over)
+                differenceAmount.textContent = '+' + formatCurrency(diff);
+                differenceAmount.classList.add('text-positive');
+                differenceContainer.style.backgroundColor = '#dcfce3'; // Light green bg
+            } else if (diff < 0) {
+                // Shortage
+                differenceAmount.textContent = '-' + formatCurrency(diff);
+                differenceAmount.classList.add('text-shortage');
+                differenceContainer.style.backgroundColor = '#fef2f2'; // Light red bg
+            } else {
+                // Exact match
+                differenceAmount.textContent = formatCurrency(0);
+                differenceAmount.classList.add('text-positive');
+            }
+        }
+
+        // Listen for input changes
+        actualCashInput.addEventListener('input', calculateDifference);
+
+        // Initial calculation
+        calculateDifference();
+    </script>
+</body>
+
+</html>

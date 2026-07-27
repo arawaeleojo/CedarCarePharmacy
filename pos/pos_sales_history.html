@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales History | Cedar Care POS</title>
+
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Primary Colors */
+            --pos-green: #0b7a42;
+            --pos-green-hover: #086134;
+            --pos-green-light: #eef7f2;
+
+            /* Backgrounds */
+            --pos-bg-body: #f4f6f8;
+            --pos-bg-sidebar: #ffffff;
+            --pos-bg-card: #ffffff;
+
+            /* Typography */
+            --pos-text-main: #1f2937;
+            --pos-text-muted: #6b7280;
+            --pos-border: #e5e7eb;
+
+            /* Layout & Sizing */
+            --sidebar-width: 240px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.03);
+
+            /* Fonts */
+            --font-body: 'Inter', sans-serif;
+            --font-tech: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--pos-bg-body);
+            color: var(--pos-text-main);
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .tech-font {
+            font-family: var(--font-tech);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--pos-bg-sidebar);
+            border-right: 1px solid var(--pos-border);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            z-index: 1040;
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--pos-border);
+        }
+
+        .sidebar-logo {
+            font-family: var(--font-tech);
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--pos-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-nav {
+            padding: 20px 12px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--pos-text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            margin-bottom: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .nav-item:hover {
+            background-color: var(--pos-bg-body);
+            color: var(--pos-text-main);
+        }
+
+        .nav-item.active {
+            background-color: var(--pos-green-light);
+            color: var(--pos-green);
+            font-weight: 600;
+        }
+
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+
+        /* Main Content Area */
+        .main-wrapper {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        /* Top Header */
+        .top-header {
+            background-color: var(--pos-bg-card);
+            border-bottom: 1px solid var(--pos-border);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 5;
+            flex-shrink: 0;
+        }
+
+        .breadcrumb-nav {
+            color: var(--pos-text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .breadcrumb-nav span {
+            color: var(--pos-text-main);
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cashier-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            transition: 0.2s;
+        }
+
+        .cashier-profile:hover {
+            background-color: var(--pos-bg-body);
+        }
+
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            color: var(--pos-text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 8px;
+            height: 8px;
+            background-color: #ef4444;
+            border-radius: 50%;
+        }
+
+        /* Page Content Workspace */
+        .pos-container {
+            padding: 24px;
+            height: calc(100vh - 73px);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Summary Cards */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            flex-shrink: 0;
+        }
+
+        .summary-card {
+            background: var(--pos-bg-card);
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .summary-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background-color: var(--pos-green-light);
+            color: var(--pos-green);
+            flex-shrink: 0;
+        }
+
+        .summary-details h3 {
+            margin: 0 0 4px 0;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--pos-text-main);
+        }
+
+        .summary-details p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--pos-text-muted);
+            font-weight: 500;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: var(--pos-bg-card);
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-subtle);
+            flex-shrink: 0;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            background: var(--pos-bg-body);
+            border: 1px solid var(--pos-border);
+            color: var(--pos-text-muted);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-pill:hover,
+        .filter-pill.active {
+            background: var(--pos-green);
+            border-color: var(--pos-green);
+            color: white;
+        }
+
+        .filter-input,
+        .filter-select {
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            color: var(--pos-text-main);
+            outline: none;
+            background: #fff;
+            height: 38px;
+        }
+
+        .filter-input:focus,
+        .filter-select:focus {
+            border-color: var(--pos-green);
+        }
+
+        .search-receipt {
+            position: relative;
+            width: 250px;
+        }
+
+        .search-receipt i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--pos-text-muted);
+        }
+
+        .search-receipt input {
+            width: 100%;
+            padding-left: 36px;
+        }
+
+        /* Table Section */
+        .table-card {
+            background: var(--pos-bg-card);
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-subtle);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        .table-responsive {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .table {
+            margin-bottom: 0;
+            width: 100%;
+        }
+
+        .table thead th {
+            background-color: #f9fafb;
+            color: var(--pos-text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--pos-border);
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        .table tbody td {
+            padding: 16px 20px;
+            vertical-align: middle;
+            color: var(--pos-text-main);
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--pos-border);
+            white-space: nowrap;
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f9fafb;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .bg-completed {
+            background-color: #dcfce3;
+            color: #16a34a;
+        }
+
+        .bg-refunded {
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* Action Buttons */
+        .action-cell {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            background: white;
+            border: 1px solid var(--pos-border);
+            color: var(--pos-text-muted);
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .action-btn:hover {
+            background: var(--pos-bg-body);
+            color: var(--pos-text-main);
+            border-color: #d1d5db;
+        }
+
+        .action-btn.refund:hover {
+            color: #dc2626;
+            border-color: #fca5a5;
+            background: #fef2f2;
+        }
+
+        /* Pagination */
+        .pagination-container {
+            padding: 16px 20px;
+            border-top: 1px solid var(--pos-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+        }
+
+        .pagination-info {
+            font-size: 0.85rem;
+            color: var(--pos-text-muted);
+        }
+
+        .pagination {
+            display: flex;
+            gap: 4px;
+            margin: 0;
+            list-style: none;
+        }
+
+        .page-item .page-link {
+            border: 1px solid var(--pos-border);
+            color: var(--pos-text-main);
+            border-radius: var(--radius-sm);
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .page-item.active .page-link {
+            background: var(--pos-green);
+            color: white;
+            border-color: var(--pos-green);
+        }
+
+        .page-item.disabled .page-link {
+            color: var(--pos-text-muted);
+            background: var(--pos-bg-body);
+            cursor: not-allowed;
+        }
+
+        /* Mobile Adjustments */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1030;
+            display: none;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--pos-text-main);
+        }
+
+        @media (max-width: 1199px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filter-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 991px) {
+            body {
+                overflow-y: auto;
+                display: block;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .sidebar-overlay.show {
+                display: block;
+            }
+
+            .main-wrapper {
+                width: 100%;
+                height: auto;
+                overflow: visible;
+            }
+
+            .pos-container {
+                height: auto;
+                overflow: visible;
+            }
+
+            .mobile-toggle {
+                display: block !important;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table-card {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <a href="../index.html"><img src="../assets/img/logo.png" alt="Cedar Care Pharmacy" height="40"></a>
+            </div>
+        </div>
+        <nav class="sidebar-nav custom-scrollbar">
+            <a href="pos_new_sale.html" class="nav-item"><i class="fas fa-shopping-cart"></i> New Sale</a>
+            <a href="pos_sales_history.html" class="nav-item active"><i class="fas fa-receipt"></i> Sales History</a>
+            <a href="pos_returns.html" class="nav-item"><i class="fas fa-undo"></i> Returns & Refunds</a>
+            <a href="pos_customers.html" class="nav-item"><i class="fas fa-users"></i> Customers</a>
+            <a href="pos_register.html" class="nav-item"><i class="fas fa-cash-register"></i> Open Register</a>
+            <a href="pos_reports.html" class="nav-item"><i class="fas fa-chart-line"></i> Reports</a>
+            <a href="pos_settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="breadcrumb-nav">
+                <button class="mobile-toggle me-3" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+                <div class="d-none d-sm-block">Dashboard / POS / <span>Sales History</span></div>
+                <div class="d-sm-none fw-bold text-dark fs-5">Sales History</div>
+            </div>
+
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class="far fa-bell"></i>
+                    <div class="notification-dot"></div>
+                </button>
+
+                <!-- Fixed Dropdown Profile -->
+                <div class="dropdown">
+                    <div class="cashier-profile" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="https://ui-avatars.com/api/?name=Jane+Doe&background=eef7f2&color=0b7a42"
+                            alt="Cashier" width="32" class="rounded-circle">
+                        <span class="d-none d-md-inline">Jane Doe</span>
+                        <i class="fas fa-chevron-down text-muted" style="font-size: 0.75rem;"></i>
+                    </div>
+                    <ul class="dropdown-menu dropdown-menu-end border border-light shadow-sm rounded-3 mt-2">
+                        <li>
+                            <h6 class="dropdown-header">Jane Doe (Cashier)</h6>
+                        </li>
+                        <li><a class="dropdown-item py-2 small fw-medium" href="pos_settings.html"><i
+                                    class="fas fa-user-circle me-2 text-muted"></i> Profile</a></li>
+                        <li><a class="dropdown-item py-2 small fw-medium" href="pos_register.html"><i
+                                    class="fas fa-lock me-2 text-muted"></i> Lock Register</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item py-2 small fw-bold text-danger" href="../login.html"><i
+                                    class="fas fa-sign-out-alt me-2"></i> Log out</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- POS Workspace -->
+        <div class="pos-container custom-scrollbar">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <h3 class="fw-bolder m-0">Sales History</h3>
+                <button class="btn btn-outline-secondary bg-white border"
+                    style="font-weight: 600; font-size: 0.9rem; padding: 8px 16px; border-radius: var(--radius-sm);">
+                    <i class="fas fa-file-csv me-2"></i> Export CSV
+                </button>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-icon"><i class="fas fa-tags"></i></div>
+                    <div class="summary-details">
+                        <h3 class="tech-font">₦145,200</h3>
+                        <p>Today's Sales</p>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon bg-opacity-10 text-primary" style="background-color: #e0f2fe;"><i
+                            class="fas fa-receipt"></i></div>
+                    <div class="summary-details">
+                        <h3 class="tech-font">42</h3>
+                        <p>Transactions</p>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon bg-opacity-10 text-warning" style="background-color: #fef3c7;"><i
+                            class="fas fa-chart-pie"></i></div>
+                    <div class="summary-details">
+                        <h3 class="tech-font">₦3,457</h3>
+                        <p>Average Sale</p>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon bg-opacity-10 text-success" style="background-color: #dcfce3;"><i
+                            class="fas fa-wallet"></i></div>
+                    <div class="summary-details">
+                        <h3 class="tech-font">₦1,245,000</h3>
+                        <p>Filtered Revenue</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-section">
+                <div class="filter-group">
+                    <div class="filter-pill active">Today</div>
+                    <div class="filter-pill">Yesterday</div>
+                    <div class="filter-pill">This Week</div>
+                    <input type="date" class="filter-input tech-font" title="Custom Date Range">
+                </div>
+
+                <div class="filter-group">
+                    <select class="filter-select">
+                        <option value="">All Cashiers</option>
+                        <option value="jane_doe">Jane Doe</option>
+                        <option value="mark_smith">Mark Smith</option>
+                    </select>
+
+                    <select class="filter-select">
+                        <option value="">All Payments</option>
+                        <option value="cash">Cash</option>
+                        <option value="card">Card / POS</option>
+                        <option value="transfer">Transfer</option>
+                        <option value="split">Split Payment</option>
+                    </select>
+
+                    <div class="search-receipt">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="filter-input tech-font" placeholder="Search receipt #...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Card -->
+            <div class="table-card">
+                <div class="table-responsive custom-scrollbar">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Receipt Number</th>
+                                <th>Date & Time</th>
+                                <th>Customer</th>
+                                <th>Cashier</th>
+                                <th>Payment Method</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold tech-font">#RCP-09823</td>
+                                <td class="tech-font text-muted">22 Jul 2026, 14:15</td>
+                                <td class="fw-medium">Walk-in Customer</td>
+                                <td class="text-muted">Jane Doe</td>
+                                <td><i class="fas fa-money-bill-wave text-success me-2"></i>Cash</td>
+                                <td class="fw-bold tech-font">₦3,547.50</td>
+                                <td><span class="status-badge bg-completed">Completed</span></td>
+                                <td>
+                                    <div class="action-cell">
+                                        <button class="action-btn" title="View"><i class="fas fa-eye"></i> View</button>
+                                        <button class="action-btn" title="Print"><i class="fas fa-print"></i></button>
+                                        <button class="action-btn refund" title="Refund"><i
+                                                class="fas fa-undo"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold tech-font">#RCP-09822</td>
+                                <td class="tech-font text-muted">22 Jul 2026, 13:42</td>
+                                <td class="fw-medium">Eleojo Arawa</td>
+                                <td class="text-muted">Jane Doe</td>
+                                <td><i class="fas fa-credit-card text-primary me-2"></i>POS / Card</td>
+                                <td class="fw-bold tech-font">₦12,500.00</td>
+                                <td><span class="status-badge bg-completed">Completed</span></td>
+                                <td>
+                                    <div class="action-cell">
+                                        <button class="action-btn" title="View"><i class="fas fa-eye"></i> View</button>
+                                        <button class="action-btn" title="Print"><i class="fas fa-print"></i></button>
+                                        <button class="action-btn refund" title="Refund"><i
+                                                class="fas fa-undo"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold tech-font text-decoration-line-through text-muted">#RCP-09821</td>
+                                <td class="tech-font text-muted">22 Jul 2026, 11:20</td>
+                                <td class="fw-medium text-muted">Walk-in Customer</td>
+                                <td class="text-muted">Jane Doe</td>
+                                <td><i class="fas fa-exchange-alt text-warning me-2"></i>Transfer</td>
+                                <td class="fw-bold tech-font text-muted">₦4,200.00</td>
+                                <td><span class="status-badge bg-refunded">Refunded</span></td>
+                                <td>
+                                    <div class="action-cell">
+                                        <button class="action-btn" title="View"><i class="fas fa-eye"></i> View</button>
+                                        <button class="action-btn" title="Print"><i class="fas fa-print"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold tech-font">#RCP-09820</td>
+                                <td class="tech-font text-muted">22 Jul 2026, 10:05</td>
+                                <td class="fw-medium">Sarah Johnson</td>
+                                <td class="text-muted">Mark Smith</td>
+                                <td><i class="fas fa-divide text-info me-2"></i>Split</td>
+                                <td class="fw-bold tech-font">₦25,000.00</td>
+                                <td><span class="status-badge bg-completed">Completed</span></td>
+                                <td>
+                                    <div class="action-cell">
+                                        <button class="action-btn" title="View"><i class="fas fa-eye"></i> View</button>
+                                        <button class="action-btn" title="Print"><i class="fas fa-print"></i></button>
+                                        <button class="action-btn refund" title="Refund"><i
+                                                class="fas fa-undo"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold tech-font">#RCP-09819</td>
+                                <td class="tech-font text-muted">22 Jul 2026, 09:30</td>
+                                <td class="fw-medium">Walk-in Customer</td>
+                                <td class="text-muted">Jane Doe</td>
+                                <td><i class="fas fa-money-bill-wave text-success me-2"></i>Cash</td>
+                                <td class="fw-bold tech-font">₦1,150.00</td>
+                                <td><span class="status-badge bg-completed">Completed</span></td>
+                                <td>
+                                    <div class="action-cell">
+                                        <button class="action-btn" title="View"><i class="fas fa-eye"></i> View</button>
+                                        <button class="action-btn" title="Print"><i class="fas fa-print"></i></button>
+                                        <button class="action-btn refund" title="Refund"><i
+                                                class="fas fa-undo"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold tech-font">#RCP-09818</td>
+                                <td class="tech-font text-muted">22 Jul 2026, 08:45</td>
+                                <td class="fw-medium">Walk-in Customer</td>
+                                <td class="text-muted">Mark Smith</td>
+                                <td><i class="fas fa-credit-card text-primary me-2"></i>POS / Card</td>
+                                <td class="fw-bold tech-font">₦8,900.00</td>
+                                <td><span class="status-badge bg-completed">Completed</span></td>
+                                <td>
+                                    <div class="action-cell">
+                                        <button class="action-btn" title="View"><i class="fas fa-eye"></i> View</button>
+                                        <button class="action-btn" title="Print"><i class="fas fa-print"></i></button>
+                                        <button class="action-btn refund" title="Refund"><i
+                                                class="fas fa-undo"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-container">
+                    <div class="pagination-info">
+                        Showing <strong>1</strong> to <strong>6</strong> of <strong>42</strong> entries
+                    </div>
+                    <ul class="pagination">
+                        <li class="page-item disabled"><a class="page-link" href="#"><i
+                                    class="fas fa-chevron-left"></i></a></li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">...</a></li>
+                        <li class="page-item"><a class="page-link" href="#">7</a></li>
+                        <li class="page-item"><a class="page-link" href="#"><i class="fas fa-chevron-right"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS (Required for Dropdown) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Mobile Sidebar Script -->
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.add('mobile-open');
+            sidebarOverlay.classList.add('show');
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('mobile-open');
+            sidebarOverlay.classList.remove('show');
+        });
+    </script>
+</body>
+
+</html>

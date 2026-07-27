@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Cedar Care POS</title>
+
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Primary Colors */
+            --pos-green: #0b7a42;
+            --pos-green-hover: #086134;
+            --pos-green-light: #eef7f2;
+
+            /* Backgrounds */
+            --pos-bg-body: #f4f6f8;
+            --pos-bg-sidebar: #ffffff;
+            --pos-bg-card: #ffffff;
+
+            /* Typography */
+            --pos-text-main: #1f2937;
+            --pos-text-muted: #6b7280;
+            --pos-border: #e5e7eb;
+
+            /* Layout & Sizing */
+            --sidebar-width: 240px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.03);
+
+            /* Fonts */
+            --font-body: 'Inter', sans-serif;
+            --font-tech: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--pos-bg-body);
+            color: var(--pos-text-main);
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .tech-font {
+            font-family: var(--font-tech);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--pos-bg-sidebar);
+            border-right: 1px solid var(--pos-border);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            z-index: 1040;
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--pos-border);
+        }
+
+        .sidebar-logo {
+            font-family: var(--font-tech);
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--pos-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-nav {
+            padding: 20px 12px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--pos-text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            margin-bottom: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .nav-item:hover {
+            background-color: var(--pos-bg-body);
+            color: var(--pos-text-main);
+        }
+
+        .nav-item.active {
+            background-color: var(--pos-green-light);
+            color: var(--pos-green);
+            font-weight: 600;
+        }
+
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+
+        /* Main Content Area */
+        .main-wrapper {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        /* Top Header */
+        .top-header {
+            background-color: var(--pos-bg-card);
+            border-bottom: 1px solid var(--pos-border);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 5;
+            flex-shrink: 0;
+        }
+
+        .breadcrumb-nav {
+            color: var(--pos-text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .breadcrumb-nav span {
+            color: var(--pos-text-main);
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cashier-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            transition: 0.2s;
+        }
+
+        .cashier-profile:hover {
+            background-color: var(--pos-bg-body);
+        }
+
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            color: var(--pos-text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 8px;
+            height: 8px;
+            background-color: #ef4444;
+            border-radius: 50%;
+        }
+
+        /* Page Content Workspace */
+        .pos-container {
+            padding: 24px;
+            height: calc(100vh - 73px);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Settings Layout */
+        .settings-container {
+            background: var(--pos-bg-card);
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-subtle);
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        /* Custom Tabs Styling */
+        .settings-tabs-header {
+            display: flex;
+            border-bottom: 1px solid var(--pos-border);
+            background-color: #fafafa;
+            overflow-x: auto;
+            flex-shrink: 0;
+        }
+
+        .settings-tab-btn {
+            background: none;
+            border: none;
+            padding: 16px 24px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--pos-text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .settings-tab-btn:hover {
+            color: var(--pos-text-main);
+        }
+
+        .settings-tab-btn.active {
+            color: var(--pos-green);
+            border-bottom-color: var(--pos-green);
+            background-color: #fff;
+        }
+
+        /* Tab Content Body */
+        .settings-tab-content {
+            padding: 32px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* Form Controls */
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--pos-text-main);
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-sm);
+            padding: 10px 16px;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--pos-green);
+            box-shadow: 0 0 0 3px rgba(11, 122, 66, 0.1);
+            outline: none;
+        }
+
+        /* Receipt Preview Styling */
+        .receipt-preview-box {
+            background: #fff;
+            border: 1px dashed var(--pos-border);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            max-width: 300px;
+            margin: 0 auto;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .receipt-preview-logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--pos-green);
+            margin-bottom: 4px;
+        }
+
+        /* Checkboxes & Switches */
+        .form-check-input {
+            width: 2.2rem;
+            height: 1.2rem;
+            cursor: pointer;
+            /* accent-color: var(--pos-green); */
+        }
+
+        .form-check-input:checked {
+            background-color: var(--pos-green);
+            border-color: var(--pos-green);
+        }
+
+        /* Payment Methods Grid */
+        .payment-method-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+            background: #fafafa;
+        }
+
+        /* Save Button Bar */
+        .settings-footer {
+            padding: 20px 32px;
+            border-top: 1px solid var(--pos-border);
+            background: #fff;
+            display: flex;
+            justify-content: flex-end;
+            flex-shrink: 0;
+        }
+
+        .btn-green {
+            background-color: var(--pos-green);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-green:hover {
+            background-color: var(--pos-green-hover);
+        }
+
+        /* Mobile Adjustments */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1030;
+            display: none;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--pos-text-main);
+        }
+
+        @media (max-width: 991px) {
+            body {
+                overflow-y: auto;
+                display: block;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .sidebar-overlay.show {
+                display: block;
+            }
+
+            .main-wrapper {
+                width: 100%;
+                height: auto;
+                overflow: visible;
+            }
+
+            .pos-container {
+                height: auto;
+                overflow: visible;
+                padding: 16px;
+            }
+
+            .mobile-toggle {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <a href="../index.html"><img src="../assets/img/logo.png" alt="Cedar Care Pharmacy" height="40"></a>
+            </div>
+        </div>
+        <nav class="sidebar-nav custom-scrollbar">
+            <a href="pos_new_sale.html" class="nav-item"><i class="fas fa-shopping-cart"></i> New Sale</a>
+            <a href="pos_sales_history.html" class="nav-item"><i class="fas fa-receipt"></i> Sales History</a>
+            <a href="pos_returns.html" class="nav-item"><i class="fas fa-undo"></i> Returns & Refunds</a>
+            <a href="pos_customers.html" class="nav-item"><i class="fas fa-users"></i> Customers</a>
+            <a href="pos_register.html" class="nav-item"><i class="fas fa-cash-register"></i> Open Register</a>
+            <a href="pos_reports.html" class="nav-item"><i class="fas fa-chart-line"></i> Reports</a>
+            <a href="pos_settings.html" class="nav-item active"><i class="fas fa-cog"></i> Settings</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="breadcrumb-nav">
+                <button class="mobile-toggle me-3" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+                <div class="d-none d-sm-block">Dashboard / POS / <span>Settings</span></div>
+                <div class="d-sm-none fw-bold text-dark fs-5">Settings</div>
+            </div>
+
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class="far fa-bell"></i>
+                    <div class="notification-dot"></div>
+                </button>
+
+                <div class="dropdown">
+                    <div class="cashier-profile" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="https://ui-avatars.com/api/?name=Jane+Doe&background=eef7f2&color=0b7a42"
+                            alt="Cashier" width="32" class="rounded-circle">
+                        <span class="d-none d-md-inline">Jane Doe</span>
+                        <i class="fas fa-chevron-down text-muted" style="font-size: 0.75rem;"></i>
+                    </div>
+                    <ul class="dropdown-menu dropdown-menu-end border border-light shadow-sm rounded-3 mt-2">
+                        <li>
+                            <h6 class="dropdown-header">Jane Doe (Cashier)</h6>
+                        </li>
+                        <li><a class="dropdown-item py-2 small fw-medium" href="pos_settings.html"><i
+                                    class="fas fa-user-circle me-2 text-muted"></i> Profile</a></li>
+                        <li><a class="dropdown-item py-2 small fw-medium" href="pos_register.html"><i
+                                    class="fas fa-lock me-2 text-muted"></i> Lock Register</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item py-2 small fw-bold text-danger" href="../login.html"><i
+                                    class="fas fa-sign-out-alt me-2"></i> Log out</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- POS Workspace -->
+        <div class="pos-container">
+
+            <div class="settings-container">
+
+                <!-- Settings Tabs Header -->
+                <div class="settings-tabs-header custom-scrollbar" id="settingsTab" role="tablist">
+                    <button class="settings-tab-btn active" data-bs-toggle="pill" data-bs-target="#tab-receipt"
+                        type="button"><i class="fas fa-receipt"></i> Receipt</button>
+                    <button class="settings-tab-btn" data-bs-toggle="pill" data-bs-target="#tab-printer"
+                        type="button"><i class="fas fa-print"></i> Printer</button>
+                    <button class="settings-tab-btn" data-bs-toggle="pill" data-bs-target="#tab-scanner"
+                        type="button"><i class="fas fa-barcode"></i> Barcode Scanner</button>
+                    <button class="settings-tab-btn" data-bs-toggle="pill" data-bs-target="#tab-payments"
+                        type="button"><i class="fas fa-wallet"></i> Payment Methods</button>
+                    <button class="settings-tab-btn" data-bs-toggle="pill" data-bs-target="#tab-sync" type="button"><i
+                            class="fas fa-sync"></i> Sync Settings</button>
+                </div>
+
+                <!-- Settings Tab Contents -->
+                <div class="settings-tab-content tab-content custom-scrollbar">
+
+                    <!-- 1. Receipt Tab -->
+                    <div class="tab-pane fade show active" id="tab-receipt">
+                        <div class="row g-4">
+                            <div class="col-lg-7">
+                                <h5 class="fw-bold mb-4">Receipt Configuration</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">Store Name</label>
+                                    <input type="text" class="form-control" value="Cedar Care Pharmacy">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="text" class="form-control tech-font" value="+234 800 CEDAR CARE">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Address</label>
+                                    <textarea class="form-control"
+                                        rows="2">12 Cedarcare Street, Surulere, Lagos, Nigeria</textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Receipt Footer</label>
+                                    <input type="text" class="form-control"
+                                        value="Thank you for shopping with us! Please take your drugs as prescribed.">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Logo Upload</label>
+                                    <input type="file" class="form-control">
+                                </div>
+                            </div>
+
+                            <!-- Receipt Preview Column -->
+                            <div class="col-lg-5">
+                                <h5 class="fw-bold mb-4">Receipt Preview</h5>
+                                <div class="receipt-preview-box tech-font">
+                                    <div class="receipt-preview-logo">CEDAR CARE PHARMACY</div>
+                                    <p class="text-muted small mb-2">12 Cedarcare Street, Surulere<br>Tel: +234 800
+                                        CEDAR CARE</p>
+                                    <hr style="border-style: dashed;">
+                                    <div class="text-start small my-2">
+                                        <div class="d-flex justify-content-between"><span>UniPlex Syrup
+                                                x1</span><span>₦950.00</span></div>
+                                        <div class="d-flex justify-content-between"><span>Boska Sachet
+                                                x1</span><span>₦1,400.00</span></div>
+                                    </div>
+                                    <hr style="border-style: dashed;">
+                                    <div class="d-flex justify-content-between fw-bold small">
+                                        <span>TOTAL:</span><span>₦2,350.00</span></div>
+                                    <p class="text-muted mt-3 mb-0" style="font-size: 0.75rem;">Thank you for shopping
+                                        with us! Please take your drugs as prescribed.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Printer Tab -->
+                    <div class="tab-pane fade" id="tab-printer">
+                        <div class="row">
+                            <div class="col-lg-7">
+                                <h5 class="fw-bold mb-4">Thermal Printer Setup</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">Printer Name</label>
+                                    <select class="form-select">
+                                        <option selected>EPSON TM-T88VI (USB / Network)</option>
+                                        <option>Star Micronics TSP100</option>
+                                        <option>Xprinter XP-80C</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Receipt Width</label>
+                                    <select class="form-select">
+                                        <option selected>80mm (Standard)</option>
+                                        <option>58mm (Compact)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-4 form-check form-switch pt-2">
+                                    <input class="form-check-input me-2" type="checkbox" id="autoPrintSwitch" checked>
+                                    <label class="form-check-label fw-bold text-dark pt-1" for="autoPrintSwitch">Auto
+                                        Print</label>
+                                    <div class="text-muted small">Automatically print receipt immediately upon
+                                        completing transaction checkout.</div>
+                                </div>
+                                <button type="button" class="btn btn-outline-secondary btn-sm"><i
+                                        class="fas fa-print me-2"></i> Test Print</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Barcode Scanner Tab -->
+                    <div class="tab-pane fade" id="tab-scanner">
+                        <div class="row">
+                            <div class="col-lg-7">
+                                <h5 class="fw-bold mb-4">Barcode Scanner Configuration</h5>
+                                <div class="mb-4">
+                                    <label class="form-label">Connection Status</label>
+                                    <div
+                                        class="p-3 bg-light border rounded-3 d-flex align-items-center justify-content-between">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="fas fa-circle text-success" style="font-size: 0.75rem;"></i>
+                                            <span class="fw-bold text-dark">Connected (HID Mode - Honeywell
+                                                1470g)</span>
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-dark">Reconnect</button>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Scanner Test Input</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-barcode"></i></span>
+                                        <input type="text" class="form-control tech-font"
+                                            placeholder="Click here and scan a product barcode to test...">
+                                    </div>
+                                    <div class="form-text mt-2">Scanned items will output their barcode code string in
+                                        real-time above.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Payment Methods Tab -->
+                    <div class="tab-pane fade" id="tab-payments">
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <h5 class="fw-bold mb-4">Active Payment Methods</h5>
+                                <p class="text-muted small mb-4">Configure which payment channels are visible and
+                                    enabled during POS checkout.</p>
+
+                                <div class="payment-method-row">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <i class="fas fa-money-bill-wave text-success fs-4"></i>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">Cash</h6>
+                                            <p class="text-muted small mb-0">Accept physical currency notes and coins
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" checked>
+                                    </div>
+                                </div>
+
+                                <div class="payment-method-row">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <i class="fas fa-credit-card text-primary fs-4"></i>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">Card</h6>
+                                            <p class="text-muted small mb-0">POS Terminal card payment integration</p>
+                                        </div>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" checked>
+                                    </div>
+                                </div>
+
+                                <div class="payment-method-row">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <i class="fas fa-university text-info fs-4"></i>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">Transfer</h6>
+                                            <p class="text-muted small mb-0">Direct bank account transfer with automated
+                                                verification</p>
+                                        </div>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" checked>
+                                    </div>
+                                </div>
+
+                                <div class="payment-method-row">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <i class="fas fa-mobile-alt text-warning fs-4"></i>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">Mobile Money</h6>
+                                            <p class="text-muted small mb-0">USSD and mobile wallet channels</p>
+                                        </div>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Sync Settings Tab -->
+                    <div class="tab-pane fade" id="tab-sync">
+                        <div class="row">
+                            <div class="col-lg-7">
+                                <h5 class="fw-bold mb-4">Cloud & Offline Database Sync</h5>
+
+                                <div class="p-4 bg-light border rounded-3 mb-4">
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span class="text-muted fw-semibold">Internet Status</span>
+                                        <span class="badge bg-success"><i class="fas fa-wifi me-1"></i> Online</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span class="text-muted fw-semibold">Last Sync</span>
+                                        <span class="tech-font fw-bold text-dark">Today, 14:10 PM</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="text-muted fw-semibold">Pending Uploads</span>
+                                        <span class="tech-font fw-bold text-primary">0 Transactions</span>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-outline-dark">
+                                    <i class="fas fa-sync-alt me-2"></i> Sync Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Footer Save Action -->
+                <div class="settings-footer">
+                    <button class="btn-green">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Mobile Sidebar Script -->
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.add('mobile-open');
+            sidebarOverlay.classList.add('show');
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('mobile-open');
+            sidebarOverlay.classList.remove('show');
+        });
+    </script>
+</body>
+
+</html>

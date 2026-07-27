@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discount Management - Cedar Care Pharmacy</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-green: #0b7a42;
+            --primary-light: #eef7f2;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --bg-body: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+            --sidebar-width: 280px;
+            --card-radius: 18px;
+            --btn-radius: 12px;
+            --shadow-subtle: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Sidebar & Layout Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: #fff;
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1040;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: margin-left 0.3s ease, width 0.3s ease;
+        }
+
+        @media (max-width: 991.98px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+
+        .sidebar-logo {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-nav {
+            padding: 24px 16px;
+            flex-grow: 1;
+        }
+
+        .nav-link-custom {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            font-weight: 500;
+            border-radius: var(--btn-radius);
+            margin-bottom: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link-custom:hover {
+            background-color: var(--primary-light);
+            color: var(--primary-green);
+        }
+
+        .nav-link-custom.active {
+            background-color: var(--primary-green);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(11, 122, 66, 0.2);
+        }
+
+        .nav-link-custom i {
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nested-nav {
+            list-style: none;
+            padding-left: 38px;
+            margin-bottom: 8px;
+            display: none;
+        }
+
+        .nested-nav.show {
+            display: block;
+        }
+
+        .nested-link {
+            display: block;
+            padding: 8px 12px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .nested-link:hover,
+        .nested-link.active {
+            color: var(--primary-green);
+            background-color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        /* Top Header */
+        .top-header {
+            background-color: #fff;
+            padding: 16px 32px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+        }
+
+        /* Dash Card & UI Elements */
+        .dash-card {
+            background: var(--card-bg);
+            border-radius: var(--card-radius);
+            padding: 24px;
+            box-shadow: var(--shadow-subtle);
+            border: none;
+            height: 100%;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background-color: var(--primary-light);
+            color: var(--primary-green);
+        }
+
+        .btn-green {
+            background-color: var(--primary-green);
+            color: white;
+            border-radius: var(--btn-radius);
+            padding: 10px 24px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+        }
+
+        .btn-green:hover {
+            background-color: #086134;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-custom {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: var(--btn-radius);
+            padding: 10px 20px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .btn-outline-custom:hover {
+            background-color: #f8fafc;
+            color: var(--primary-green);
+            border-color: var(--border-color);
+        }
+
+        /* Forms & Inputs */
+        .form-control,
+        .form-select {
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            font-size: 0.95rem;
+            box-shadow: none !important;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary-green);
+            background-color: #fff;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        /* Tables & Badges */
+        .table-rounded-wrapper {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .table thead th {
+            background-color: #f9fafb;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 16px;
+            vertical-align: middle;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .bg-active {
+            background-color: #dcfce3;
+            color: #16a34a;
+        }
+
+        .bg-scheduled {
+            background-color: #eff6ff;
+            color: #2563eb;
+        }
+
+        .bg-draft {
+            background-color: #f3f4f6;
+            color: #4b5563;
+        }
+
+        .bg-expired {
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+
+        .bg-cancelled {
+            background-color: #fffbeb;
+            color: #d97706;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1030;
+            display: none;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
+        }
+
+        .customer-list-container {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary-green);
+            border-color: var(--primary-green);
+        }
+
+        .success-alert {
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .price-preview del {
+            color: #9ca3af;
+            font-size: 0.85rem;
+            margin-right: 6px;
+        }
+
+        .price-preview span {
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        .filter-tab {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .filter-tab.active,
+        .filter-tab:hover {
+            color: var(--primary-green);
+            border-bottom-color: var(--primary-green);
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            background-color: #f9fafb;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-green);
+            background-color: var(--primary-light);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Layout -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <a href="../index.html"><img src="../assets/img/logo.png" alt="Cedar Care Pharmacy" height="40"></a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link-custom"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="orders.html" class="nav-link-custom"><i class="fas fa-box"></i> Orders</a>
+            <a href="categories.html" class="nav-link-custom"><i class="fas fa-tags"></i> Categories</a>
+            <a href="products.html" class="nav-link-custom"><i class="fas fa-pills"></i> Products</a>
+
+            <a href="#" class="nav-link-custom" id="featuredToggle">
+                <i class="fas fa-star"></i> Featured <i class="fas fa-chevron-down ms-auto"
+                    style="font-size: 0.8rem;"></i>
+            </a>
+            <ul class="nested-nav" id="featuredMenu">
+                <li><a href="featured_categories.html" class="nested-link">Featured Categories</a></li>
+                <li><a href="featured_products.html#products" class="nested-link">Featured Products</a></li>
+            </ul>
+
+            <a href="discounts.html" class="nav-link-custom active"><i class="fas fa-percent"></i> Discounts</a>
+            <a href="inventory.html" class="nav-link-custom"><i class="fas fa-warehouse"></i> Inventory</a>
+            <a href="customers.html" class="nav-link-custom"><i class="fas fa-users"></i> Customers</a>
+            <a href="payments.html" class="nav-link-custom"><i class="fas fa-credit-card"></i> Payments</a>
+            <a href="email_campaigns.html" class="nav-link-custom"><i class="fas fa-envelope-open-text"></i> Email
+                Campaigns</a>
+            <a href="outreaches.html" class="nav-link-custom"><i class="fas fa-hand-holding-medical"></i> Outreaches</a>
+            <a href="profile.html" class="nav-link-custom"><i class="fas fa-user-shield"></i> Profile</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn border-0 d-lg-none" id="mobileMenuBtn"><i
+                        class="fas fa-bars fs-4 text-dark"></i></button>
+                <div class="d-none d-sm-block">
+                    <h4 class="fw-bolder mb-0">Discount Management</h4>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="dropdown">
+                    <a href="#"
+                        class="d-flex align-items-center text-decoration-none dropdown-toggle text-dark fw-semibold"
+                        data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=eef7f2&color=0b7a42"
+                            alt="Admin" class="rounded-circle me-2" width="40">
+                        <span class="d-none d-md-inline">Admin User</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm rounded-4 mt-3">
+                        <li><a class="dropdown-item py-2" href="profile.html">My Profile</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item py-2 text-danger" href="../login.html">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-4 p-md-5">
+            <!-- Page Header Actions -->
+            <div
+                class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-5 gap-3">
+                <div>
+                    <h3 class="fw-bolder mb-1">Promotions & Discounts</h3>
+                    <p class="text-muted mb-0 small">Create and manage promotional discounts for products.</p>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="#discount-history" class="btn-outline-custom text-decoration-none"><i
+                            class="fas fa-history me-2"></i>Discount History</a>
+                    <button class="btn-green"><i class="fas fa-plus me-2"></i>Create Discount</button>
+                </div>
+            </div>
+
+            <!-- Success Alert -->
+            <div class="alert alert-success border-0 bg-success bg-opacity-10 d-flex align-items-center justify-content-between rounded-4 p-3 mb-4 success-alert"
+                id="successAlert">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="stat-icon bg-success text-white" style="width: 36px; height: 36px; font-size: 1rem;"><i
+                            class="fas fa-check"></i></div>
+                    <div>
+                        <h6 class="fw-bold text-success mb-0">Discount Created Successfully</h6>
+                        <small class="text-success text-opacity-75">24 Products Updated</small>
+                    </div>
+                </div>
+                <button class="btn btn-close shadow-none"
+                    onclick="document.getElementById('successAlert').style.display='none'"></button>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="row g-4 mb-4">
+                <div class="col-sm-6 col-xl-3">
+                    <div class="dash-card d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="fas fa-tags"></i></div>
+                        <div>
+                            <h4 class="fw-bold mb-0">12</h4>
+                            <small class="text-muted">Active Discounts</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="dash-card d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-0">5</h4>
+                            <small class="text-muted">Scheduled Discounts</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="dash-card d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-history"></i></div>
+                        <div>
+                            <h4 class="fw-bold mb-0">104</h4>
+                            <small class="text-muted">Expired Discounts</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="dash-card d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-warning bg-opacity-10 text-warning"><i class="fas fa-pills"></i></div>
+                        <div>
+                            <h4 class="fw-bold mb-0">842</h4>
+                            <small class="text-muted">Products on Discount</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Split Layout -->
+            <div class="row g-4 mb-5">
+
+                <!-- Left Column: Discount Details -->
+                <div class="col-xl-4 d-flex flex-column">
+                    <div class="dash-card p-0 flex-grow-1 d-flex flex-column">
+                        <div class="p-4 border-bottom">
+                            <h5 class="fw-bold mb-0">Discount Details</h5>
+                        </div>
+
+                        <div class="p-4 flex-grow-1 overflow-auto">
+                            <div class="mb-3">
+                                <label class="form-label">Discount Name</label>
+                                <input type="text" class="form-control" placeholder="e.g. Weekend Vitamin Sale">
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-6">
+                                    <label class="form-label">Discount Type</label>
+                                    <select class="form-select">
+                                        <option value="percentage">Percentage (%)</option>
+                                        <option value="fixed">Fixed Amount (₦)</option>
+                                    </select>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label">Value</label>
+                                    <input type="number" class="form-control" placeholder="e.g. 10">
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-6">
+                                    <label class="form-label">Start Date</label>
+                                    <input type="datetime-local" class="form-control">
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label">End Date</label>
+                                    <input type="datetime-local" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-6">
+                                    <label class="form-label">Status</label>
+                                    <select class="form-select">
+                                        <option value="active">Active</option>
+                                        <option value="scheduled">Scheduled</option>
+                                        <option value="draft">Draft</option>
+                                    </select>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label">Priority</label>
+                                    <select class="form-select">
+                                        <option value="high">High</option>
+                                        <option value="medium" selected>Medium</option>
+                                        <option value="low">Low</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Promotion Banner (Optional)</label>
+                                <div class="upload-area">
+                                    <i class="fas fa-cloud-upload-alt fs-3 text-muted mb-2"></i>
+                                    <p class="small text-muted mb-0">Click to upload image<br>(1200 x 400px recommended)
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="mb-2">
+                                <label class="form-label">Internal Notes</label>
+                                <textarea class="form-control" rows="3"
+                                    placeholder="Leave a note for other administrators..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Products Selection -->
+                <div class="col-xl-8 d-flex flex-column">
+                    <div class="dash-card p-0 flex-grow-1 d-flex flex-column">
+                        <div
+                            class="p-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-3">
+                            <h5 class="fw-bold mb-0">Products</h5>
+                            <span
+                                class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-2 fw-bold">Selected:
+                                24 Products</span>
+                        </div>
+
+                        <!-- Search & Filters -->
+                        <div class="p-4 pb-0">
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-7">
+                                    <div class="position-relative">
+                                        <i class="fas fa-search position-absolute text-muted"
+                                            style="top: 50%; left: 15px; transform: translateY(-50%);"></i>
+                                        <input type="text" class="form-control rounded-pill ps-5"
+                                            placeholder="Search by Product Name, SKU, Barcode...">
+                                    </div>
+                                </div>
+                                <div class="col-md-5">
+                                    <select class="form-select rounded-pill">
+                                        <option value="">All Categories</option>
+                                        <option value="pain">Pain Relief</option>
+                                        <option value="vitamins" selected>Vitamins</option>
+                                        <option value="baby">Baby Care</option>
+                                        <option value="rx">Prescription</option>
+                                        <option value="personal">Personal Care</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2 mb-3">
+                                <button class="btn btn-sm btn-outline-custom"><i class="fas fa-check-square me-1"></i>
+                                    Select All</button>
+                                <button class="btn btn-sm btn-outline-custom text-danger border-danger"><i
+                                        class="far fa-square me-1"></i> Clear Selection</button>
+                                <button class="btn btn-sm btn-green ms-auto"><i class="fas fa-magic me-1"></i> Apply
+                                    Preview</button>
+                            </div>
+                        </div>
+
+                        <!-- Products Table -->
+                        <div class="customer-list-container border-top">
+                            <div class="table-responsive">
+                                <table class="table mb-0 align-middle">
+                                    <thead class="position-sticky top-0 bg-white" style="z-index: 5;">
+                                        <tr>
+                                            <th style="width: 40px;"><input type="checkbox" class="form-check-input">
+                                            </th>
+                                            <th>Product</th>
+                                            <th>Category</th>
+                                            <th>Stock</th>
+                                            <th>Price Preview</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><input type="checkbox" class="form-check-input" checked></td>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-3">
+                                                    <div class="bg-light rounded p-1 border">
+                                                        <img src="https://placehold.co/40x40/eef7f2/0b7a42?text=VitC"
+                                                            class="rounded" width="40" alt="Product">
+                                                    </div>
+                                                    <div>
+                                                        <div class="fw-bold text-dark fs-6">Vitamin C 1000mg</div>
+                                                        <div class="text-muted small">SKU: VIT-C-1000</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-muted small">Vitamins</td>
+                                            <td class="fw-medium">45</td>
+                                            <td class="price-preview">
+                                                <del>₦5,000</del>
+                                                <span>₦4,500</span>
+                                            </td>
+                                            <td><span class="status-badge bg-active"><i
+                                                        class="fas fa-check-circle me-1"></i> Valid</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><input type="checkbox" class="form-check-input" checked></td>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-3">
+                                                    <div class="bg-light rounded p-1 border">
+                                                        <img src="https://placehold.co/40x40/eef7f2/0b7a42?text=Mult"
+                                                            class="rounded" width="40" alt="Product">
+                                                    </div>
+                                                    <div>
+                                                        <div class="fw-bold text-dark fs-6">Daily Multivitamin</div>
+                                                        <div class="text-muted small">SKU: MUL-DAY-30</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-muted small">Vitamins</td>
+                                            <td class="fw-medium">112</td>
+                                            <td class="price-preview">
+                                                <del>₦7,500</del>
+                                                <span>₦6,750</span>
+                                            </td>
+                                            <td><span class="status-badge bg-active"><i
+                                                        class="fas fa-check-circle me-1"></i> Valid</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><input type="checkbox" class="form-check-input" disabled></td>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-3 opacity-50">
+                                                    <div class="bg-light rounded p-1 border">
+                                                        <img src="https://placehold.co/40x40/eef7f2/0b7a42?text=Calc"
+                                                            class="rounded" width="40" alt="Product">
+                                                    </div>
+                                                    <div>
+                                                        <div class="fw-bold text-dark fs-6">Calcium + D3</div>
+                                                        <div class="text-muted small">SKU: CAL-D3-60</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-muted small opacity-50">Vitamins</td>
+                                            <td class="fw-medium text-danger opacity-50">0</td>
+                                            <td class="text-muted small opacity-50">₦4,200</td>
+                                            <td><span class="status-badge bg-expired"><i
+                                                        class="fas fa-times-circle me-1"></i> Conflict / OOS</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><input type="checkbox" class="form-check-input" checked></td>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-3">
+                                                    <div class="bg-light rounded p-1 border">
+                                                        <img src="https://placehold.co/40x40/eef7f2/0b7a42?text=Omg3"
+                                                            class="rounded" width="40" alt="Product">
+                                                    </div>
+                                                    <div>
+                                                        <div class="fw-bold text-dark fs-6">Omega-3 Fish Oil</div>
+                                                        <div class="text-muted small">SKU: OMG-3-100</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-muted small">Vitamins</td>
+                                            <td class="fw-medium">28</td>
+                                            <td class="price-preview">
+                                                <del>₦9,000</del>
+                                                <span>₦8,100</span>
+                                            </td>
+                                            <td><span class="status-badge bg-active"><i
+                                                        class="fas fa-check-circle me-1"></i> Valid</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Bottom Action Bar (Full Width) -->
+                <div class="col-12">
+                    <div class="dash-card py-3 px-4 d-flex justify-content-between align-items-center bg-white">
+                        <button class="btn text-muted fw-bold">Cancel</button>
+                        <div class="d-flex gap-3">
+                            <button class="btn btn-outline-custom">Save Draft</button>
+                            <button class="btn btn-outline-custom"><i class="fas fa-eye me-2"></i>Preview Promo</button>
+                            <button class="btn btn-green shadow-sm px-4" data-bs-toggle="modal"
+                                data-bs-target="#createDiscountModal">Create Discount <i
+                                    class="fas fa-check-circle ms-2"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Discounts Table Section -->
+            <div id="discount-history" class="dash-card p-0 mb-4">
+                <div class="p-4 border-bottom">
+                    <h5 class="fw-bold mb-3">Discount History</h5>
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 border-bottom">
+                        <div class="d-flex gap-1 overflow-auto">
+                            <button class="filter-tab active">All Discounts</button>
+                            <button class="filter-tab">Active</button>
+                            <button class="filter-tab">Scheduled</button>
+                            <button class="filter-tab">Draft</button>
+                            <button class="filter-tab">Expired</button>
+                        </div>
+                        <div class="d-flex gap-2 pb-2">
+                            <input type="text" class="form-control form-control-sm rounded-pill px-3 shadow-none border"
+                                placeholder="Search Campaign..." style="width: 200px;">
+                            <input type="date"
+                                class="form-control form-control-sm rounded-pill px-3 shadow-none border text-muted">
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive table-rounded-wrapper border-0 rounded-0">
+                    <table class="table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Discount Name</th>
+                                <th>Type</th>
+                                <th>Value</th>
+                                <th>Products</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Status</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold text-dark">Weekend Vitamin Sale</td>
+                                <td class="text-muted small">Percentage</td>
+                                <td class="fw-bold text-success">10%</td>
+                                <td class="fw-medium">24</td>
+                                <td class="text-muted small">Jul 27, 2026</td>
+                                <td class="text-muted small">Jul 30, 2026</td>
+                                <td><span class="status-badge bg-active">Active</span></td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2 me-1" title="View"><i
+                                            class="fas fa-eye text-muted"></i></button>
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2 me-1" title="Edit"><i
+                                            class="fas fa-pen text-primary"></i></button>
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2 me-1" title="Duplicate"><i
+                                            class="far fa-copy text-muted"></i></button>
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2" title="Deactivate"><i
+                                            class="fas fa-power-off text-danger"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold text-dark">Pain Relief Special</td>
+                                <td class="text-muted small">Fixed Amount</td>
+                                <td class="fw-bold text-success">₦500</td>
+                                <td class="fw-medium">12</td>
+                                <td class="text-muted small">Aug 01, 2026</td>
+                                <td class="text-muted small">Aug 15, 2026</td>
+                                <td><span class="status-badge bg-scheduled">Scheduled</span></td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2 me-1" title="View"><i
+                                            class="fas fa-eye text-muted"></i></button>
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2 me-1" title="Edit"><i
+                                            class="fas fa-pen text-primary"></i></button>
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2 me-1" title="Duplicate"><i
+                                            class="far fa-copy text-muted"></i></button>
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2" title="Delete"><i
+                                            class="far fa-trash-alt text-danger"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold text-dark">Summer Skincare Promo</td>
+                                <td class="text-muted small">Percentage</td>
+                                <td class="fw-bold text-muted">15%</td>
+                                <td class="fw-medium">45</td>
+                                <td class="text-muted small">Jun 01, 2026</td>
+                                <td class="text-muted small">Jun 30, 2026</td>
+                                <td><span class="status-badge bg-expired">Expired</span></td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2 me-1" title="View"><i
+                                            class="fas fa-eye text-muted"></i></button>
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2 me-1" title="Duplicate"><i
+                                            class="far fa-copy text-muted"></i></button>
+                                    <button class="btn btn-sm btn-light border rounded-3 px-2" title="Delete"><i
+                                            class="far fa-trash-alt text-danger"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Empty State Example (Hidden by default for demonstration) -->
+            <div class="dash-card p-5 text-center d-none">
+                <i class="fas fa-tags text-muted opacity-25 mb-3" style="font-size: 5rem;"></i>
+                <h4 class="fw-bold text-dark mb-2">No Discounts Yet</h4>
+                <p class="text-muted mb-4">Create your first promotional discount.</p>
+                <button class="btn btn-green px-4 py-2"><i class="fas fa-plus me-2"></i>Create Discount</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Create Confirmation Modal -->
+    <div class="modal fade" id="createDiscountModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: var(--card-radius); border: none;">
+                <div class="modal-header border-bottom p-4">
+                    <h5 class="modal-title fw-bold d-flex align-items-center gap-2">
+                        <i class="fas fa-tags text-success"></i> Create Discount?
+                    </h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <div class="bg-light p-4 rounded-4 mb-4 border">
+                        <p class="mb-1 text-dark fs-5">This discount will be applied to</p>
+                        <h2 class="fw-bold text-success mb-0">24</h2>
+                        <p class="text-muted small fw-semibold mb-0">Selected Products</p>
+                    </div>
+
+                    <p class="text-muted mb-4 small">Please confirm the details before proceeding. Active discounts will
+                        immediately affect customer pricing on the storefront.</p>
+
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-outline-custom w-100 fw-bold" data-bs-dismiss="modal">Cancel</button>
+                        <button class="btn btn-green w-100 fw-bold" id="confirmCreateBtn">Create Discount</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sidebar Nav Toggles
+        const toggles = [
+            { btn: 'featuredToggle', menu: 'featuredMenu' }
+        ];
+        toggles.forEach(t => {
+            const btn = document.getElementById(t.btn);
+            const menu = document.getElementById(t.menu);
+            if (btn && menu) {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    menu.classList.toggle('show');
+                    const icon = btn.querySelector('.fa-chevron-down');
+                    icon.style.transform = menu.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0)';
+                });
+            }
+        });
+
+        // Mobile Sidebar
+        const sidebar = document.getElementById('sidebar');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        mobileMenuBtn.addEventListener('click', () => { sidebar.classList.add('mobile-open'); sidebarOverlay.classList.add('show'); });
+        sidebarOverlay.addEventListener('click', () => { sidebar.classList.remove('mobile-open'); sidebarOverlay.classList.remove('show'); });
+
+        // Handle Filter Tabs interaction
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Handle Modal Confirm Button
+        document.getElementById('confirmCreateBtn').addEventListener('click', function () {
+            // Hide modal
+            const createModalEl = document.getElementById('createDiscountModal');
+            const createModal = bootstrap.Modal.getInstance(createModalEl);
+            createModal.hide();
+
+            // Show success alert
+            const alert = document.getElementById('successAlert');
+            alert.style.display = 'flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Hide after 5 seconds
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+
+</html>

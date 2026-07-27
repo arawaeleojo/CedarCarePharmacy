@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS | Cedar Care Pharmacy</title>
+
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Primary Colors */
+            --pos-green: #0b7a42;
+            --pos-green-hover: #086134;
+            --pos-green-light: #eef7f2;
+
+            /* Backgrounds */
+            --pos-bg-body: #f4f6f8;
+            --pos-bg-sidebar: #ffffff;
+            --pos-bg-card: #ffffff;
+
+            /* Typography */
+            --pos-text-main: #1f2937;
+            --pos-text-muted: #6b7280;
+            --pos-border: #e5e7eb;
+
+            /* Layout & Sizing */
+            --sidebar-width: 240px;
+            --cart-width: 380px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.03);
+
+            /* Fonts */
+            --font-body: 'Inter', sans-serif;
+            --font-tech: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--pos-bg-body);
+            color: var(--pos-text-main);
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .tech-font {
+            font-family: var(--font-tech);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--pos-bg-sidebar);
+            border-right: 1px solid var(--pos-border);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            z-index: 1040;
+            transition: 0.3s;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--pos-border);
+        }
+
+        .sidebar-logo {
+            font-family: var(--font-tech);
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--pos-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-nav {
+            padding: 20px 12px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--pos-text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            margin-bottom: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .nav-item:hover {
+            background-color: var(--pos-bg-body);
+            color: var(--pos-text-main);
+        }
+
+        .nav-item.active {
+            background-color: var(--pos-green-light);
+            color: var(--pos-green);
+            font-weight: 600;
+        }
+
+        /* Main Content Area */
+        .main-wrapper {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        /* Top Header */
+        .top-header {
+            background-color: var(--pos-bg-card);
+            border-bottom: 1px solid var(--pos-border);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 5;
+            flex-shrink: 0;
+        }
+
+        .breadcrumb-nav {
+            color: var(--pos-text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .breadcrumb-nav span {
+            color: var(--pos-text-main);
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cashier-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            transition: 0.2s;
+        }
+
+        .cashier-profile:hover {
+            background-color: var(--pos-bg-body);
+        }
+
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            color: var(--pos-text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 8px;
+            height: 8px;
+            background-color: #ef4444;
+            border-radius: 50%;
+        }
+
+        /* Two Column POS Layout */
+        .pos-container {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            padding: 20px 24px;
+            height: calc(100vh - 73px);
+            overflow: hidden;
+        }
+
+        /* Left Column: Products */
+        .products-section {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            overflow: hidden;
+        }
+
+        /* Search Bar */
+        .search-container {
+            display: flex;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .search-wrapper {
+            flex-grow: 1;
+            position: relative;
+            background: var(--pos-bg-card);
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-md);
+            padding: 2px;
+            display: flex;
+            align-items: center;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .search-wrapper i.fa-search {
+            position: absolute;
+            left: 16px;
+            color: var(--pos-text-muted);
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 12px 16px 12px 42px;
+            font-size: 0.95rem;
+            outline: none;
+            font-family: var(--font-body);
+        }
+
+        .scanner-btn {
+            background-color: var(--pos-green-light);
+            color: var(--pos-green);
+            border: none;
+            border-radius: var(--radius-md);
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            cursor: pointer;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+
+        .scanner-btn:hover {
+            background-color: #d1ebd9;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+            flex-shrink: 0;
+        }
+
+        .category-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-tab {
+            background: var(--pos-bg-card);
+            border: 1px solid var(--pos-border);
+            color: var(--pos-text-muted);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .category-tab:hover {
+            border-color: var(--pos-green);
+            color: var(--pos-green);
+        }
+
+        .category-tab.active {
+            background: var(--pos-green);
+            border-color: var(--pos-green);
+            color: white;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+            overflow-y: auto;
+            padding-bottom: 20px;
+            padding-right: 8px;
+            align-content: start;
+        }
+
+        /* Custom Scrollbar for Grid and Cart */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+
+        .product-card {
+            background: var(--pos-bg-card);
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: 0.2s;
+            cursor: pointer;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .product-card:hover {
+            border-color: var(--pos-green);
+            transform: translateY(-2px);
+        }
+
+        .product-img-wrapper {
+            background: var(--pos-bg-body);
+            border-radius: var(--radius-sm);
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .product-img-wrapper img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+
+        .product-meta .sku {
+            font-size: 0.7rem;
+            color: var(--pos-text-muted);
+            margin-bottom: 2px;
+        }
+
+        .product-meta h6 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            height: 2.6em;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--pos-text-main);
+        }
+
+        .product-stock {
+            font-size: 0.7rem;
+            color: var(--pos-text-muted);
+            font-weight: 500;
+        }
+
+        .add-btn {
+            background: var(--pos-green-light);
+            color: var(--pos-green);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .product-card:hover .add-btn {
+            background: var(--pos-green);
+            color: white;
+        }
+
+        /* Right Column: Sticky Cart */
+        .cart-section {
+            width: var(--cart-width);
+            background: var(--pos-bg-card);
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .cart-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--pos-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .cart-header h5 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .cart-header .badge {
+            background: var(--pos-green-light);
+            color: var(--pos-green);
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 50px;
+        }
+
+        /* Cart Items List */
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 12px 20px;
+            min-height: 220px;
+            /* Ensured minimum height for at least 3 items */
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--pos-border);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-details h6 {
+            margin: 0 0 4px 0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .item-price {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--pos-text-muted);
+        }
+
+        .item-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            background: var(--pos-bg-body);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--pos-border);
+            height: 30px;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            width: 28px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pos-text-main);
+            cursor: pointer;
+        }
+
+        .qty-input {
+            width: 24px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0;
+        }
+
+        .remove-btn {
+            color: #ef4444;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            opacity: 0.7;
+            transition: 0.2s;
+        }
+
+        .remove-btn:hover {
+            opacity: 1;
+        }
+
+        /* Cart Footer / Summary */
+        .cart-footer {
+            border-top: 1px solid var(--pos-border);
+            padding: 12px 20px 16px 20px;
+            /* Reduced top padding slightly */
+            background: var(--pos-bg-card);
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
+            flex-shrink: 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            /* Reduced from 8px */
+            font-size: 0.85rem;
+            color: var(--pos-text-muted);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            /* Reduced from 12px */
+            padding-top: 10px;
+            /* Reduced from 12px */
+            border-top: 1px dashed var(--pos-border);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--pos-text-main);
+        }
+
+        /* Payment Buttons */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 12px 0;
+            /* Reduced from 16px */
+        }
+
+        .payment-btn {
+            background: var(--pos-bg-body);
+            border: 1px solid var(--pos-border);
+            border-radius: var(--radius-sm);
+            padding: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--pos-text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .payment-btn i {
+            font-size: 1.1rem;
+            color: var(--pos-text-muted);
+        }
+
+        .payment-btn.active {
+            background: var(--pos-green-light);
+            border-color: var(--pos-green);
+            color: var(--pos-green);
+        }
+
+        .payment-btn.active i {
+            color: var(--pos-green);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-primary-massive {
+            background: var(--pos-green);
+            color: white;
+            border: none;
+            padding: 12px;
+            /* Reduced from 14px */
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary-massive:hover {
+            background: var(--pos-green-hover);
+        }
+
+        .secondary-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1px solid var(--pos-border);
+            color: var(--pos-text-main);
+            padding: 8px;
+            /* Reduced from 10px 8px */
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .btn-secondary:hover {
+            background: var(--pos-bg-body);
+        }
+
+        .btn-cancel {
+            color: #ef4444;
+            border-color: #fecaca;
+        }
+
+        .btn-cancel:hover {
+            background: #fef2f2;
+        }
+
+        /* Sidebar Overlay for Mobile */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1030;
+            display: none;
+        }
+
+        /* --- RESPONSIVE LOGIC --- */
+        @media (max-width: 1199px) {
+            :root {
+                --cart-width: 340px;
+                --sidebar-width: 220px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+        }
+
+        @media (max-width: 991px) {
+            body {
+                overflow-y: auto;
+                display: block;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .sidebar-overlay.show {
+                display: block;
+            }
+
+            .main-wrapper {
+                width: 100%;
+                height: auto;
+                overflow: visible;
+            }
+
+            .pos-container {
+                flex-direction: column;
+                height: auto;
+                padding: 16px;
+            }
+
+            .cart-section {
+                width: 100%;
+                height: auto;
+            }
+
+            .products-section {
+                overflow: visible;
+            }
+
+            .product-grid {
+                overflow-y: visible;
+                padding-bottom: 0;
+            }
+
+            .cart-items {
+                max-height: 300px;
+                min-height: auto;
+            }
+
+            .mobile-toggle {
+                display: block !important;
+            }
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--pos-text-main);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <a href="../index.html"><img src="../assets/img/logo.png" alt="Cedar Care Pharmacy" height="40"></a>
+            </div>
+        </div>
+        <nav class="sidebar-nav custom-scrollbar">
+            <a href="pos_new_sale.html" class="nav-item active"><i class="fas fa-shopping-cart"></i> New Sale</a>
+            <a href="pos_sales_history.html" class="nav-item"><i class="fas fa-receipt"></i> Sales History</a>
+            <a href="pos_returns.html" class="nav-item"><i class="fas fa-undo"></i> Returns & Refunds</a>
+            <a href="pos_customers.html" class="nav-item"><i class="fas fa-users"></i> Customers</a>
+            <a href="pos_register.html" class="nav-item"><i class="fas fa-cash-register"></i> Open Register</a>
+            <a href="pos_reports.html" class="nav-item"><i class="fas fa-chart-line"></i> Reports</a>
+            <a href="pos_settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="breadcrumb-nav">
+                <button class="mobile-toggle me-3" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+                <div class="d-none d-sm-block">Dashboard / POS / <span>New Sale</span></div>
+                <div class="d-sm-none fw-bold text-dark fs-5">New Sale</div>
+            </div>
+
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class="far fa-bell"></i>
+                    <div class="notification-dot"></div>
+                </button>
+
+                <!-- Fixed Dropdown Profile -->
+                <div class="dropdown">
+                    <div class="cashier-profile" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="https://ui-avatars.com/api/?name=Jane+Doe&background=eef7f2&color=0b7a42"
+                            alt="Cashier" width="32" class="rounded-circle">
+                        <span class="d-none d-md-inline">Jane Doe</span>
+                        <i class="fas fa-chevron-down text-muted" style="font-size: 0.75rem;"></i>
+                    </div>
+                    <ul class="dropdown-menu dropdown-menu-end border border-light shadow-sm rounded-3 mt-2">
+                        <li>
+                            <h6 class="dropdown-header">Jane Doe (Cashier)</h6>
+                        </li>
+                        <li><a class="dropdown-item py-2 small fw-medium" href="pos_settings.html"><i
+                                    class="fas fa-user-circle me-2 text-muted"></i> Profile</a></li>
+                        <li><a class="dropdown-item py-2 small fw-medium" href="pos_register.html"><i
+                                    class="fas fa-lock me-2 text-muted"></i> Lock Register</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item py-2 small fw-bold text-danger" href="../login.html"><i
+                                    class="fas fa-sign-out-alt me-2"></i> Log out</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- POS Workspace -->
+        <div class="pos-container">
+
+            <!-- Left Column: Products -->
+            <section class="products-section">
+
+                <!-- Search & Scanner -->
+                <div class="search-container">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search by product name, SKU, or generic name...">
+                    </div>
+                    <button class="scanner-btn" title="Scan Barcode">
+                        <i class="fas fa-barcode"></i>
+                    </button>
+                </div>
+
+                <!-- Categories -->
+                <div class="category-tabs">
+                    <div class="category-tab active">All</div>
+                    <div class="category-tab">Pain Relief</div>
+                    <div class="category-tab">Antibiotics</div>
+                    <div class="category-tab">Baby Care</div>
+                    <div class="category-tab">Vitamins</div>
+                    <div class="category-tab">Prescription</div>
+                    <div class="category-tab">Personal Care</div>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="product-grid custom-scrollbar">
+
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=200" alt="Product">
+                        </div>
+                        <div class="product-meta">
+                            <div class="sku tech-font">UP-001</div>
+                            <h6>UniPlex Douon Syrup 150ml</h6>
+                        </div>
+                        <div class="product-footer">
+                            <div>
+                                <div class="product-price tech-font">₦950.00</div>
+                                <div class="product-stock">45 in stock</div>
+                            </div>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1628771065518-0d82f1938462?w=200" alt="Product">
+                        </div>
+                        <div class="product-meta">
+                            <div class="sku tech-font">BK-092</div>
+                            <h6>Boska Analgesics (Sachet)</h6>
+                        </div>
+                        <div class="product-footer">
+                            <div>
+                                <div class="product-price tech-font">₦1,400.00</div>
+                                <div class="product-stock">120 in stock</div>
+                            </div>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1550831107-1553da8c8464?w=200" alt="Product">
+                        </div>
+                        <div class="product-meta">
+                            <div class="sku tech-font">BB-104</div>
+                            <h6>Befihve Balsam 200ML</h6>
+                        </div>
+                        <div class="product-footer">
+                            <div>
+                                <div class="product-price tech-font">₦7,500.00</div>
+                                <div class="product-stock">18 in stock</div>
+                            </div>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1576602976047-174e57a47881?w=200" alt="Product">
+                        </div>
+                        <div class="product-meta">
+                            <div class="sku tech-font">WW-022</div>
+                            <h6>Wellwoman Original Vitamins</h6>
+                        </div>
+                        <div class="product-footer">
+                            <div>
+                                <div class="product-price tech-font">₦12,500.00</div>
+                                <div class="product-stock">8 in stock</div>
+                            </div>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=200" alt="Product">
+                        </div>
+                        <div class="product-meta">
+                            <div class="sku tech-font">AP-092</div>
+                            <h6>Apex Blood Pressure Monitor</h6>
+                        </div>
+                        <div class="product-footer">
+                            <div>
+                                <div class="product-price tech-font">₦25,000.00</div>
+                                <div class="product-stock">5 in stock</div>
+                            </div>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" style="opacity: 0.6;">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=200" alt="Product"
+                                style="filter: grayscale(1);">
+                        </div>
+                        <div class="product-meta">
+                            <div class="sku tech-font">AM-011</div>
+                            <h6>Amoxicillin 500mg Caps</h6>
+                        </div>
+                        <div class="product-footer">
+                            <div>
+                                <div class="product-price tech-font">₦2,200.00</div>
+                                <div class="product-stock text-danger">Out of stock</div>
+                            </div>
+                            <button class="add-btn" disabled
+                                style="background: var(--pos-bg-body); color: var(--pos-text-muted);"><i
+                                    class="fas fa-ban"></i></button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Right Column: Sticky Cart -->
+            <section class="cart-section">
+
+                <div class="cart-header">
+                    <h5>Current Order</h5>
+                    <span class="badge tech-font">3 Items</span>
+                </div>
+
+                <!-- Cart Items (Now with enforced minimum height) -->
+                <div class="cart-items custom-scrollbar">
+
+                    <div class="cart-item">
+                        <div class="item-details">
+                            <h6>UniPlex Douon Syrup 150ml</h6>
+                            <div class="item-price tech-font">₦950.00</div>
+                        </div>
+                        <div class="item-controls">
+                            <div class="qty-control tech-font">
+                                <button class="qty-btn"><i class="fas fa-minus small"></i></button>
+                                <input type="text" class="qty-input tech-font" value="2" readonly>
+                                <button class="qty-btn"><i class="fas fa-plus small"></i></button>
+                            </div>
+                            <button class="remove-btn"><i class="far fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="cart-item">
+                        <div class="item-details">
+                            <h6>Boska Analgesics (Sachet)</h6>
+                            <div class="item-price tech-font">₦1,400.00</div>
+                        </div>
+                        <div class="item-controls">
+                            <div class="qty-control tech-font">
+                                <button class="qty-btn"><i class="fas fa-minus small"></i></button>
+                                <input type="text" class="qty-input tech-font" value="1" readonly>
+                                <button class="qty-btn"><i class="fas fa-plus small"></i></button>
+                            </div>
+                            <button class="remove-btn"><i class="far fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="cart-item">
+                        <div class="item-details">
+                            <h6>Befihve Balsam 200ML</h6>
+                            <div class="item-price tech-font">₦7,500.00</div>
+                        </div>
+                        <div class="item-controls">
+                            <div class="qty-control tech-font">
+                                <button class="qty-btn"><i class="fas fa-minus small"></i></button>
+                                <input type="text" class="qty-input tech-font" value="1" readonly>
+                                <button class="qty-btn"><i class="fas fa-plus small"></i></button>
+                            </div>
+                            <button class="remove-btn"><i class="far fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Cart Footer & Checkout (Slightly condensed padding to allow room for items) -->
+                <div class="cart-footer">
+
+                    <!-- Summary -->
+                    <div class="summary-area tech-font">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span class="fw-bold text-dark">₦10,800.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Discount</span>
+                            <span>₦0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax (VAT 7.5%)</span>
+                            <span>₦810.00</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <span style="color: var(--pos-green);">₦11,610.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="payment-methods">
+                        <div class="payment-btn active">
+                            <i class="fas fa-money-bill-wave"></i>
+                            Cash
+                        </div>
+                        <div class="payment-btn">
+                            <i class="fas fa-credit-card"></i>
+                            POS / Card
+                        </div>
+                        <div class="payment-btn">
+                            <i class="fas fa-exchange-alt"></i>
+                            Transfer
+                        </div>
+                        <div class="payment-btn">
+                            <i class="fas fa-divide"></i>
+                            Split
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="btn-primary-massive">
+                            Complete Sale <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+
+                        <div class="secondary-actions">
+                            <button class="btn-secondary"><i class="fas fa-print mb-1 d-block"></i> Print</button>
+                            <button class="btn-secondary"><i class="fas fa-envelope mb-1 d-block"></i> Email</button>
+                            <button class="btn-secondary btn-cancel"><i class="fas fa-trash-alt mb-1 d-block"></i>
+                                Clear</button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Mobile Sidebar Script -->
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.add('mobile-open');
+            sidebarOverlay.classList.add('show');
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('mobile-open');
+            sidebarOverlay.classList.remove('show');
+        });
+    </script>
+</body>
+
+</html>
