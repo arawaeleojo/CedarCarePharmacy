@@ -12,6 +12,7 @@
         rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="../components/sidebar.css" rel="stylesheet">
     <style>
         :root {
             --primary-green: #0b7a42;
@@ -212,49 +213,7 @@
 <body>
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    <aside class="sidebar" id="sidebar">
-        <div class="sidebar-logo">
-            <a href="../index.html"><img src="../assets/img/logo.png" alt="Cedar Care Pharmacy" height="40"></a>
-        </div>
-        <nav class="sidebar-nav">
-            <a href="dashboard.html" class="nav-link-custom"><i class="fas fa-th-large"></i> Dashboard</a>
-            <a href="orders.html" class="nav-link-custom"><i class="fas fa-box"></i> Orders</a>
-            <a href="categories.html" class="nav-link-custom"><i class="fas fa-tags"></i> Categories</a>
-            <a href="products.html" class="nav-link-custom"><i class="fas fa-pills"></i> Products</a>
-
-            <a href="#" class="nav-link-custom" id="featuredToggle">
-                <i class="fas fa-star"></i> Featured <i class="fas fa-chevron-down ms-auto"
-                    style="font-size: 0.8rem;"></i>
-            </a>
-            <ul class="nested-nav" id="featuredMenu">
-                <li><a href="featured_categories.html" class="nested-link">Featured Categories</a></li>
-                <li><a href="featured_products.html#products" class="nested-link">Featured Products</a></li>
-            </ul>
-
-            <a href="discounts.html" class="nav-link-custom"><i class="fas fa-percent"></i> Discounts</a>
-            <a href="inventory.html" class="nav-link-custom"><i class="fas fa-warehouse"></i> Inventory</a>
-            <a href="customers.html" class="nav-link-custom active"><i class="fas fa-users"></i> Customers</a>
-            <a href="payments.html" class="nav-link-custom"><i class="fas fa-credit-card"></i> Payments</a>
-            <a href="email_campaigns.html" class="nav-link-custom"><i class="fas fa-envelope-open-text"></i> Email
-                Campaigns</a>
-            <a href="outreaches.html" class="nav-link-custom"><i class="fas fa-hand-holding-medical"></i> Outreaches</a>
-
-            <!-- <a href="#" class="nav-link-custom" id="settingsToggle">
-                <i class="fas fa-cog"></i> Settings <i class="fas fa-chevron-down ms-auto"
-                    style="font-size: 0.8rem;"></i>
-            </a>
-            <ul class="nested-nav" id="settingsMenu">
-                <li><a href="settings.html#general" class="nested-link">General</a></li>
-                <li><a href="settings.html#branding" class="nested-link">Branding</a></li>
-                <li><a href="settings.html#payments" class="nested-link">Payments</a></li>
-                <li><a href="settings.html#shipping" class="nested-link">Shipping</a></li>
-                <li><a href="settings.html#homepage" class="nested-link">Homepage</a></li>
-                <li><a href="settings.html#contact" class="nested-link">Contact Info</a></li>
-            </ul> -->
-
-            <a href="profile.html" class="nav-link-custom"><i class="fas fa-user-shield"></i> Profile</a>
-        </nav>
-    </aside>
+    <aside class="sidebar" id="sidebar-container"></aside>
 
     <main class="main-content">
         <header class="top-header">
@@ -396,6 +355,17 @@
             </div>
         </div>
     </div>
+
+    <script src="../components/sidebar.js"></script>
+    
+    <!-- 3. Initialize the sidebar and tell it which page is active -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // The second argument ('dashboard') highlights the active menu item
+            const sidebar = new SidebarComponent('sidebar-container', 'customers');
+            sidebar.render();
+        });
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>

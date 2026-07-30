@@ -6,14 +6,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Categories - Cedar Care Pharmacy</title>
-    <!-- [Insert exact same <head> structure & CSS styling from dashboard.html here] -->
+
+    <!-- Favicon -->
     <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+
+    <!-- Google Fonts: Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Component Specific CSS -->
+    <link href="../components/sidebar.css" rel="stylesheet">
+
     <style>
         :root {
             --primary-green: #0b7a42;
@@ -83,65 +94,6 @@
         .sidebar-nav {
             padding: 24px 16px;
             flex-grow: 1;
-        }
-
-        .nav-link-custom {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            color: var(--text-muted);
-            font-weight: 500;
-            border-radius: var(--btn-radius);
-            margin-bottom: 8px;
-            text-decoration: none;
-            transition: all 0.2s ease;
-        }
-
-        .nav-link-custom:hover {
-            background-color: var(--primary-light);
-            color: var(--primary-green);
-        }
-
-        .nav-link-custom.active {
-            background-color: var(--primary-green);
-            color: white;
-            font-weight: 600;
-            box-shadow: 0 4px 15px rgba(11, 122, 66, 0.2);
-        }
-
-        .nav-link-custom i {
-            font-size: 1.1rem;
-            width: 24px;
-            text-align: center;
-        }
-
-        .nested-nav {
-            list-style: none;
-            padding-left: 38px;
-            margin-bottom: 8px;
-            display: none;
-        }
-
-        .nested-nav.show {
-            display: block;
-        }
-
-        .nested-link {
-            display: block;
-            padding: 8px 12px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: 0.2s;
-        }
-
-        .nested-link:hover,
-        .nested-link.active {
-            color: var(--primary-green);
-            background-color: var(--primary-light);
-            font-weight: 600;
         }
 
         .top-header {
@@ -228,6 +180,12 @@
             color: #6b7280;
         }
 
+        .bg-featured {
+            background-color: #fffbeb;
+            color: #d97706;
+            border: 1px solid #fde68a;
+        }
+
         .form-label {
             font-size: 0.85rem;
             font-weight: 600;
@@ -244,74 +202,28 @@
             box-shadow: none;
         }
 
-        .form-control:focus {
+        .form-control:focus,
+        .form-select:focus {
             border-color: var(--primary-green);
             box-shadow: 0 0 0 3px rgba(11, 122, 66, 0.1);
         }
 
-        .sidebar-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 1030;
-            display: none;
-        }
-
-        .sidebar-overlay.show {
-            display: block;
+        .bulk-actions-bar {
+            background-color: var(--primary-light);
+            border: 1px solid #c6e6d3;
+            border-radius: var(--btn-radius);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
         }
     </style>
 </head>
 
 <body>
 
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-    <aside class="sidebar" id="sidebar">
-        <div class="sidebar-logo">
-            <a href="../index.html"><img src="../assets/img/logo.png" alt="Cedar Care Pharmacy" height="40"></a>
-        </div>
-        <nav class="sidebar-nav">
-            <a href="dashboard.html" class="nav-link-custom"><i class="fas fa-th-large"></i> Dashboard</a>
-            <a href="orders.html" class="nav-link-custom"><i class="fas fa-box"></i> Orders</a>
-            <a href="categories.html" class="nav-link-custom active"><i class="fas fa-tags"></i> Categories</a>
-            <a href="products.html" class="nav-link-custom"><i class="fas fa-pills"></i> Products</a>
-
-            <a href="#" class="nav-link-custom" id="featuredToggle">
-                <i class="fas fa-star"></i> Featured <i class="fas fa-chevron-down ms-auto"
-                    style="font-size: 0.8rem;"></i>
-            </a>
-            <ul class="nested-nav" id="featuredMenu">
-                <li><a href="featured_categories.html" class="nested-link">Featured Categories</a></li>
-                <li><a href="featured_products.html#products" class="nested-link">Featured Products</a></li>
-            </ul>
-
-            <a href="discounts.html" class="nav-link-custom"><i class="fas fa-percent"></i> Discounts</a>
-            <a href="inventory.html" class="nav-link-custom"><i class="fas fa-warehouse"></i> Inventory</a>
-            <a href="customers.html" class="nav-link-custom"><i class="fas fa-users"></i> Customers</a>
-            <a href="payments.html" class="nav-link-custom"><i class="fas fa-credit-card"></i> Payments</a>
-            <a href="email_campaigns.html" class="nav-link-custom"><i class="fas fa-envelope-open-text"></i> Email
-                Campaigns</a>
-            <a href="outreaches.html" class="nav-link-custom"><i class="fas fa-hand-holding-medical"></i> Outreaches</a>
-            <!-- <a href="#" class="nav-link-custom" id="settingsToggle">
-                <i class="fas fa-cog"></i> Settings <i class="fas fa-chevron-down ms-auto"
-                    style="font-size: 0.8rem;"></i>
-            </a>
-            <ul class="nested-nav" id="settingsMenu">
-                <li><a href="settings.html#general" class="nested-link">General</a></li>
-                <li><a href="settings.html#branding" class="nested-link">Branding</a></li>
-                <li><a href="settings.html#payments" class="nested-link">Payments</a></li>
-                <li><a href="settings.html#shipping" class="nested-link">Shipping</a></li>
-                <li><a href="settings.html#homepage" class="nested-link">Homepage</a></li>
-                <li><a href="settings.html#contact" class="nested-link">Contact Info</a></li>
-            </ul> -->
-
-            <a href="profile.html" class="nav-link-custom"><i class="fas fa-user-shield"></i> Profile</a>
-        </nav>
-    </aside>
+    <aside class="sidebar" id="sidebar-container"></aside>
 
     <main class="main-content">
         <header class="top-header">
@@ -322,10 +234,11 @@
             </div>
             <div class="header-actions">
                 <div class="dropdown">
-                    <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle text-dark fw-semibold"
+                    <a href="#"
+                        class="d-flex align-items-center text-decoration-none dropdown-toggle text-dark fw-semibold"
                         data-bs-toggle="dropdown">
-                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=eef7f2&color=0b7a42" alt="Admin"
-                            class="rounded-circle me-2" width="40">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=eef7f2&color=0b7a42"
+                            alt="Admin" class="rounded-circle me-2" width="40">
                         <span class="d-none d-md-inline">Admin User</span>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm rounded-4 mt-3">
@@ -346,63 +259,225 @@
                         class="fas fa-plus me-2"></i> Add Category</button>
             </div>
 
+            <!-- Filters & Search -->
+            <div class="row mb-4 g-3">
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i
+                                class="fas fa-search"></i></span>
+                        <input type="text" class="form-control border-start-0 ps-0 shadow-sm"
+                            placeholder="Search categories...">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select shadow-sm">
+                        <option>All Departments</option>
+                        <option>Pharmacy</option>
+                        <option>Supermarket</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select shadow-sm">
+                        <option>All Visibilities</option>
+                        <option>Featured Only</option>
+                        <option>Standard Only</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select class="form-select shadow-sm">
+                        <option>All Status</option>
+                        <option>Active</option>
+                        <option>Inactive</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Bulk Actions (Visible when checkboxes are checked) -->
+            <div class="bulk-actions-bar">
+                <div>
+                    <span class="fw-bold text-success me-3"><i class="fas fa-check-square me-2"></i> 1 Category
+                        Selected</span>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-light border fw-semibold">Activate</button>
+                    <button class="btn btn-sm btn-light border fw-semibold">Deactivate</button>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-light border fw-semibold dropdown-toggle"
+                            data-bs-toggle="dropdown">Feature Settings</button>
+                        <ul class="dropdown-menu shadow-sm border-0">
+                            <li><a class="dropdown-item" href="#">Mark as Featured</a></li>
+                            <li><a class="dropdown-item" href="#">Remove Featured</a></li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-sm btn-danger fw-semibold text-white" data-bs-toggle="modal"
+                        data-bs-target="#deleteCategoryModal"><i class="fas fa-trash-alt me-1"></i> Delete</button>
+                </div>
+            </div>
+
+            <!-- Categories Table -->
             <div class="dash-card p-0">
                 <div class="table-responsive table-rounded-wrapper border-0">
-                    <table class="table">
+                    <table class="table align-middle">
                         <thead>
                             <tr>
-                                <th>Image</th>
+                                <th class="text-center" style="width: 50px;">
+                                    <input class="form-check-input shadow-none" type="checkbox">
+                                </th>
+                                <th>Category Image</th>
                                 <th>Category Name</th>
+                                <th>Department</th>
                                 <th>Products</th>
+                                <th>Featured</th>
                                 <th>Status</th>
-                                <th>Created Date</th>
-                                <th>Action</th>
+                                <th class="text-end">Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=100"
-                                        class="rounded-3 border p-1 bg-white" width="45" height="45"
-                                        style="object-fit: contain;"></td>
+                                <td class="text-center"><input class="form-check-input shadow-none" type="checkbox">
+                                </td>
+                                <td>
+                                    <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=100"
+                                        class="rounded-3 border p-1 bg-light" width="45" height="45"
+                                        style="object-fit: contain;">
+                                </td>
                                 <td class="fw-bold text-dark">Pain Management</td>
-                                <td>42</td>
+                                <td>Pharmacy</td>
+                                <td><span class="badge bg-light text-dark border px-2 py-1">42 Products</span></td>
+                                <td><span class="status-badge bg-featured"><i class="fas fa-star me-1 text-warning"></i>
+                                        Featured</span></td>
                                 <td><span class="status-badge bg-active">Active</span></td>
-                                <td>Jan 12, 2026</td>
-                                <td>
-                                    <button class="btn btn-sm btn-light border me-1"><i
-                                            class="fas fa-edit text-muted"></i></button>
-                                    <button class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal"
-                                        data-bs-target="#deleteCategoryModal"><i class="fas fa-trash-alt"></i></button>
+                                <td class="text-end">
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-light border rounded-circle shadow-none"
+                                            data-bs-toggle="dropdown">
+                                            <i class="fas fa-ellipsis-v text-muted px-1"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                                            <li><a class="dropdown-item py-2" href="#"><i
+                                                        class="far fa-eye me-2 text-muted"></i> View</a></li>
+                                            <li><a class="dropdown-item py-2" href="#"><i
+                                                        class="far fa-edit me-2 text-muted"></i> Edit</a></li>
+                                            <li><a class="dropdown-item py-2" href="#"><i
+                                                        class="far fa-copy me-2 text-muted"></i> Duplicate</a></li>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li><a class="dropdown-item py-2 text-danger" href="#"
+                                                    data-bs-toggle="modal" data-bs-target="#deleteCategoryModal"><i
+                                                        class="far fa-trash-alt me-2"></i> Delete</a></li>
+                                        </ul>
+                                    </div>
                                 </td>
                             </tr>
                             <tr>
-                                <td><img src="https://images.unsplash.com/photo-1550831107-1553da8c8464?w=100"
-                                        class="rounded-3 border p-1 bg-white" width="45" height="45"
-                                        style="object-fit: contain;"></td>
+                                <td class="text-center"><input class="form-check-input shadow-none" type="checkbox">
+                                </td>
+                                <td>
+                                    <img src="https://images.unsplash.com/photo-1550831107-1553da8c8464?w=100"
+                                        class="rounded-3 border p-1 bg-light" width="45" height="45"
+                                        style="object-fit: contain;">
+                                </td>
                                 <td class="fw-bold text-dark">Cough & Cold</td>
-                                <td>28</td>
+                                <td>Pharmacy</td>
+                                <td><span class="badge bg-light text-dark border px-2 py-1">28 Products</span></td>
+                                <td><span class="text-muted small">-</span></td>
                                 <td><span class="status-badge bg-active">Active</span></td>
-                                <td>Jan 15, 2026</td>
-                                <td>
-                                    <button class="btn btn-sm btn-light border me-1"><i
-                                            class="fas fa-edit text-muted"></i></button>
-                                    <button class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal"
-                                        data-bs-target="#deleteCategoryModal"><i class="fas fa-trash-alt"></i></button>
+                                <td class="text-end">
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-light border rounded-circle shadow-none"
+                                            data-bs-toggle="dropdown">
+                                            <i class="fas fa-ellipsis-v text-muted px-1"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                                            <li><a class="dropdown-item py-2" href="#"><i
+                                                        class="far fa-eye me-2 text-muted"></i> View</a></li>
+                                            <li><a class="dropdown-item py-2" href="#"><i
+                                                        class="far fa-edit me-2 text-muted"></i> Edit</a></li>
+                                            <li><a class="dropdown-item py-2" href="#"><i
+                                                        class="far fa-copy me-2 text-muted"></i> Duplicate</a></li>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li><a class="dropdown-item py-2 text-danger" href="#"
+                                                    data-bs-toggle="modal" data-bs-target="#deleteCategoryModal"><i
+                                                        class="far fa-trash-alt me-2"></i> Delete</a></li>
+                                        </ul>
+                                    </div>
                                 </td>
                             </tr>
                             <tr>
-                                <td><img src="https://images.unsplash.com/photo-1576602976047-174e57a47881?w=100"
-                                        class="rounded-3 border p-1 bg-white" width="45" height="45"
-                                        style="object-fit: contain;"></td>
-                                <td class="fw-bold text-dark">Vitamins & Supplements</td>
-                                <td>56</td>
-                                <td><span class="status-badge bg-inactive">Inactive</span></td>
-                                <td>Feb 02, 2026</td>
+                                <td class="text-center"><input class="form-check-input shadow-none" type="checkbox">
+                                </td>
                                 <td>
-                                    <button class="btn btn-sm btn-light border me-1"><i
-                                            class="fas fa-edit text-muted"></i></button>
-                                    <button class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal"
-                                        data-bs-target="#deleteCategoryModal"><i class="fas fa-trash-alt"></i></button>
+                                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=100"
+                                        class="rounded-3 border p-1 bg-light" width="45" height="45"
+                                        style="object-fit: cover;">
+                                </td>
+                                <td class="fw-bold text-dark">Fresh Produce</td>
+                                <td>Supermarket</td>
+                                <td><span class="badge bg-light text-dark border px-2 py-1">115 Products</span></td>
+                                <td><span class="status-badge bg-featured"><i class="fas fa-star me-1 text-warning"></i>
+                                        Featured</span></td>
+                                <td><span class="status-badge bg-active">Active</span></td>
+                                <td class="text-end">
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-light border rounded-circle shadow-none"
+                                            data-bs-toggle="dropdown">
+                                            <i class="fas fa-ellipsis-v text-muted px-1"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                                            <li><a class="dropdown-item py-2" href="#"><i
+                                                        class="far fa-eye me-2 text-muted"></i> View</a></li>
+                                            <li><a class="dropdown-item py-2" href="#"><i
+                                                        class="far fa-edit me-2 text-muted"></i> Edit</a></li>
+                                            <li><a class="dropdown-item py-2" href="#"><i
+                                                        class="far fa-copy me-2 text-muted"></i> Duplicate</a></li>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li><a class="dropdown-item py-2 text-danger" href="#"
+                                                    data-bs-toggle="modal" data-bs-target="#deleteCategoryModal"><i
+                                                        class="far fa-trash-alt me-2"></i> Delete</a></li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><input class="form-check-input shadow-none" type="checkbox">
+                                </td>
+                                <td>
+                                    <div class="rounded-3 border bg-light d-flex align-items-center justify-content-center text-muted"
+                                        style="width: 45px; height: 45px;">
+                                        <i class="fas fa-image"></i>
+                                    </div>
+                                </td>
+                                <td class="fw-bold text-dark">Vitamins & Supplements</td>
+                                <td>Pharmacy</td>
+                                <td><span class="badge bg-light text-dark border px-2 py-1">0 Products</span></td>
+                                <td><span class="text-muted small">-</span></td>
+                                <td><span class="status-badge bg-inactive">Inactive</span></td>
+                                <td class="text-end">
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-light border rounded-circle shadow-none"
+                                            data-bs-toggle="dropdown">
+                                            <i class="fas fa-ellipsis-v text-muted px-1"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                                            <li><a class="dropdown-item py-2" href="#"><i
+                                                        class="far fa-eye me-2 text-muted"></i> View</a></li>
+                                            <li><a class="dropdown-item py-2" href="#"><i
+                                                        class="far fa-edit me-2 text-muted"></i> Edit</a></li>
+                                            <li><a class="dropdown-item py-2" href="#"><i
+                                                        class="far fa-copy me-2 text-muted"></i> Duplicate</a></li>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li><a class="dropdown-item py-2 text-danger" href="#"
+                                                    data-bs-toggle="modal" data-bs-target="#deleteCategoryModal"><i
+                                                        class="far fa-trash-alt me-2"></i> Delete</a></li>
+                                        </ul>
+                                    </div>
                                 </td>
                             </tr>
                         </tbody>
@@ -412,38 +487,78 @@
         </div>
     </main>
 
-    <!-- Modal: Add Category -->
+    <!-- Modal: Add / Edit Category -->
     <div class="modal fade" id="addCategoryModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content" style="border-radius: var(--card-radius); border: none;">
                 <div class="modal-header border-bottom p-4 pb-3">
                     <h5 class="modal-title fw-bold">Add New Category</h5>
                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"
                         aria-label="Close"></button>
                 </div>
-                <div class="modal-body p-4">
+                <div class="modal-body p-4 bg-light">
                     <form>
-                        <div class="mb-3">
-                            <label class="form-label">Category Name</label>
-                            <input type="text" class="form-control" placeholder="e.g., Baby Care">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Description</label>
-                            <textarea class="form-control" rows="3" placeholder="Category description..."></textarea>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Category Image</label>
-                            <input type="file" class="form-control bg-light">
-                        </div>
-                        <div
-                            class="mb-4 d-flex justify-content-between align-items-center bg-light p-3 rounded-3 border">
-                            <label class="form-label mb-0">Active Status</label>
-                            <div class="form-check form-switch m-0">
-                                <input class="form-check-input fs-5 shadow-none" type="checkbox" role="switch" checked>
+                        <div class="dash-card mb-4 p-4">
+                            <h6 class="fw-bold border-bottom pb-2 mb-3">Basic Information</h6>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-7">
+                                    <label class="form-label">Category Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" placeholder="e.g., Baby Care" required>
+                                </div>
+                                <div class="col-md-5">
+                                    <label class="form-label">Department <span class="text-danger">*</span></label>
+                                    <select class="form-select" required>
+                                        <option value="">Select Department...</option>
+                                        <option>Pharmacy</option>
+                                        <option>Supermarket</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label">Short Description</label>
+                                <textarea class="form-control" rows="2"
+                                    placeholder="Brief summary of this category..."></textarea>
                             </div>
                         </div>
-                        <div class="d-grid">
-                            <button type="button" class="btn btn-green fw-bold py-2">Save Category</button>
+
+                        <div class="dash-card mb-4 p-4">
+                            <h6 class="fw-bold border-bottom pb-2 mb-3">Media</h6>
+                            <div class="mb-2">
+                                <label class="form-label">Category Image</label>
+                                <input type="file" class="form-control bg-light">
+                                <small class="text-muted mt-1 d-block">Recommended size: 400x400px. Max size:
+                                    2MB.</small>
+                            </div>
+                        </div>
+
+                        <div class="dash-card p-4">
+                            <h6 class="fw-bold border-bottom pb-2 mb-3">Display Settings</h6>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div
+                                        class="form-check form-switch bg-light p-3 rounded border d-flex align-items-center">
+                                        <input class="form-check-input ms-0 me-3 shadow-none fs-5 mt-0" type="checkbox"
+                                            id="featuredToggle">
+                                        <label class="form-check-label fw-bold mb-0" for="featuredToggle">Featured
+                                            Category</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div
+                                        class="form-check form-switch bg-light p-3 rounded border d-flex align-items-center">
+                                        <input class="form-check-input ms-0 me-3 shadow-none fs-5 mt-0" type="checkbox"
+                                            id="activeToggle" checked>
+                                        <label class="form-check-label fw-bold text-success mb-0"
+                                            for="activeToggle">Active Status</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                            <button type="button" class="btn btn-light border px-4 fw-bold"
+                                data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-green px-5">Save Category</button>
                         </div>
                     </form>
                 </div>
@@ -462,10 +577,10 @@
                         <i class="fas fa-trash-alt"></i>
                     </div>
                     <h5 class="fw-bold mb-2">Delete Category?</h5>
-                    <p class="text-muted mb-4 small">This action cannot be undone. Products under this category may
+                    <p class="text-muted mb-4 small">This action cannot be undone. Products under this category will
                         become uncategorized.</p>
                     <div class="d-grid gap-2">
-                        <button type="button" class="btn btn-danger fw-bold rounded-pill">Yes, Delete</button>
+                        <button type="button" class="btn btn-danger fw-bold rounded-pill shadow-sm">Yes, Delete</button>
                         <button type="button" class="btn btn-light fw-bold rounded-pill border"
                             data-bs-dismiss="modal">Cancel</button>
                     </div>
@@ -474,30 +589,17 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Sidebar Script Init -->
+    <script src="../components/sidebar.js"></script>
     <script>
-        const toggles = [
-            { btn: 'featuredToggle', menu: 'featuredMenu' },
-            { btn: 'settingsToggle', menu: 'settingsMenu' }
-        ];
-        toggles.forEach(t => {
-            const btn = document.getElementById(t.btn);
-            const menu = document.getElementById(t.menu);
-            if (btn && menu) {
-                btn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    menu.classList.toggle('show');
-                    const icon = btn.querySelector('.fa-chevron-down');
-                    icon.style.transform = menu.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0)';
-                });
-            }
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = new SidebarComponent('sidebar-container');
+            sidebar.render();
         });
-        const sidebar = document.getElementById('sidebar');
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const sidebarOverlay = document.getElementById('sidebarOverlay');
-        mobileMenuBtn.addEventListener('click', () => { sidebar.classList.add('mobile-open'); sidebarOverlay.classList.add('show'); });
-        sidebarOverlay.addEventListener('click', () => { sidebar.classList.remove('mobile-open'); sidebarOverlay.classList.remove('show'); });
     </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>

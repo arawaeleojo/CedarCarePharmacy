@@ -1,0 +1,213 @@
+/* components/sidebar.css */
+
+:root {
+    --pos-green: #0b7a42;
+    --pos-green-light: #eef7f2;
+    --pos-bg-sidebar: #ffffff;
+    --pos-bg-body: #f4f6f8;
+    --pos-text-main: #1f2937;
+    --pos-text-muted: #6b7280;
+    --pos-border: #e5e7eb;
+    --font-tech: 'Space Grotesk', sans-serif;
+    --radius-sm: 8px;
+}
+
+/* Sidebar Architecture */
+.sidebar {
+    width: 260px;
+    background-color: var(--pos-bg-sidebar);
+    border-right: 1px solid var(--pos-border);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    z-index: 1040;
+    flex-shrink: 0;
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--pos-border);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.sidebar-logo {
+    display: block;
+    text-decoration: none;
+    width: 100%;
+}
+
+.brand-logo {
+    max-width: 100%;
+    height: auto;
+    max-height: 45px; 
+    object-fit: contain;
+}
+
+.sidebar-nav {
+    padding: 20px 12px;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+/* Reusable Sidebar Item Styles (Namespaced) */
+.sidebar-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: var(--pos-text-muted);
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    margin-bottom: 4px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+}
+
+.sidebar-nav-item i.nav-icon { 
+    width: 20px; 
+    text-align: center; 
+    font-size: 1.1rem; 
+}
+
+.sidebar-nav-item:hover { 
+    background-color: var(--pos-bg-body); 
+    color: var(--pos-text-main); 
+}
+
+/* Active State for Parent Level */
+.sidebar-nav-item.active { 
+    background-color: var(--pos-green-light) !important; 
+    color: var(--pos-green) !important; 
+    font-weight: 600 !important; 
+}
+
+/* Nested Dropdown Styles */
+.nav-dropdown {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-toggle-btn {
+    justify-content: flex-start;
+}
+
+.dropdown-chevron {
+    margin-left: auto;
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+/* Expanded State for Nested Menus */
+.nav-dropdown.expanded .dropdown-chevron {
+    transform: rotate(90deg);
+}
+
+.nav-dropdown.expanded .sidebar-nav-item.dropdown-toggle-btn:not(.active) {
+    color: var(--pos-text-main);
+}
+
+.nav-submenu {
+    display: none;
+    flex-direction: column;
+    padding-left: 20px;
+    margin-bottom: 8px;
+    border-left: 2px solid var(--pos-green-light);
+    margin-left: 24px;
+}
+
+.nav-dropdown.expanded .nav-submenu {
+    display: flex;
+}
+
+/* Submenu Icon & Layout Styles */
+.submenu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    color: var(--pos-text-muted);
+    font-size: 0.9rem;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: 0.2s;
+    margin-bottom: 2px;
+}
+
+.submenu-icon {
+    font-size: 0.85rem;
+    width: 16px;
+    text-align: center;
+    opacity: 0.8;
+}
+
+.submenu-item:hover {
+    color: var(--pos-text-main);
+    background-color: var(--pos-bg-body);
+}
+
+/* Active State for Nested Children */
+.submenu-item.active {
+    color: var(--pos-green) !important;
+    font-weight: 600 !important;
+    background-color: var(--pos-green-light) !important;
+}
+
+/* Notification Badges */
+.nav-badge {
+    background-color: #ef4444; 
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 50px;
+    margin-left: auto;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+
+/* Mobile Responsiveness */
+@media (max-width: 991px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+        z-index: 1060 !important; /* Bulletproof Z-index above the overlay */
+        box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+    }
+
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0,0,0,0.4);
+        z-index: 1050 !important; /* Forces overlay to stay below the sidebar */
+        display: none;
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+        opacity: 1;
+    }
+}

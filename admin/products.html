@@ -6,27 +6,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Products - Cedar Care Pharmacy</title>
-    <!-- [Insert exact same <head> structure & CSS styling from dashboard.html here] -->
+
+    <!-- Favicon -->
     <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
         rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Component Specific CSS -->
+    <link href="../components/sidebar.css" rel="stylesheet">
+
     <style>
         :root {
             --primary-green: #0b7a42;
             --primary-light: #eef7f2;
             --text-main: #1f2937;
             --text-muted: #6b7280;
+            --text-light: #9ca3af;
             --bg-body: #f8fafc;
             --card-bg: #ffffff;
             --border-color: #e5e7eb;
+            --border-light: #f3f4f6;
             --sidebar-width: 280px;
-            --card-radius: 18px;
+            --card-radius: 20px;
             --btn-radius: 12px;
-            --shadow-subtle: 0 10px 30px rgba(0, 0, 0, 0.04);
+            --input-radius: 14px;
+            --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.03);
+            --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.06);
         }
 
         body {
@@ -36,6 +52,12 @@
             overflow-x: hidden;
         }
 
+        /* Typography Polish */
+        .font-space {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Layout Constraints */
         .sidebar {
             width: var(--sidebar-width);
             background-color: #fff;
@@ -75,75 +97,6 @@
             }
         }
 
-        .sidebar-logo {
-            padding: 24px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .sidebar-nav {
-            padding: 24px 16px;
-            flex-grow: 1;
-        }
-
-        .nav-link-custom {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            color: var(--text-muted);
-            font-weight: 500;
-            border-radius: var(--btn-radius);
-            margin-bottom: 8px;
-            text-decoration: none;
-            transition: all 0.2s ease;
-        }
-
-        .nav-link-custom:hover {
-            background-color: var(--primary-light);
-            color: var(--primary-green);
-        }
-
-        .nav-link-custom.active {
-            background-color: var(--primary-green);
-            color: white;
-            font-weight: 600;
-            box-shadow: 0 4px 15px rgba(11, 122, 66, 0.2);
-        }
-
-        .nav-link-custom i {
-            font-size: 1.1rem;
-            width: 24px;
-            text-align: center;
-        }
-
-        .nested-nav {
-            list-style: none;
-            padding-left: 38px;
-            margin-bottom: 8px;
-            display: none;
-        }
-
-        .nested-nav.show {
-            display: block;
-        }
-
-        .nested-link {
-            display: block;
-            padding: 8px 12px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: 0.2s;
-        }
-
-        .nested-link:hover,
-        .nested-link.active {
-            color: var(--primary-green);
-            background-color: var(--primary-light);
-            font-weight: 600;
-        }
-
         .top-header {
             background-color: #fff;
             padding: 16px 32px;
@@ -156,35 +109,141 @@
             z-index: 1020;
         }
 
+        /* Buttons & Cards */
         .dash-card {
             background: var(--card-bg);
             border-radius: var(--card-radius);
-            padding: 24px;
+            padding: 28px;
             box-shadow: var(--shadow-subtle);
-            border: none;
-            height: 100%;
+            border: 1px solid rgba(229, 231, 235, 0.5);
         }
 
         .btn-green {
             background-color: var(--primary-green);
             color: white;
             border-radius: var(--btn-radius);
-            padding: 10px 24px;
+            padding: 12px 24px;
             font-weight: 600;
-            transition: 0.3s;
+            transition: all 0.3s ease;
             border: none;
+            box-shadow: 0 4px 12px rgba(11, 122, 66, 0.15);
         }
 
         .btn-green:hover {
             background-color: #086134;
             color: white;
             transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(11, 122, 66, 0.25);
         }
 
-        .table-rounded-wrapper {
-            border-radius: 16px;
-            overflow: hidden;
+        .btn-outline-secondary {
+            border-radius: var(--btn-radius);
+            font-weight: 500;
+            padding: 12px 20px;
+            border-color: var(--border-color);
+            color: var(--text-main);
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-secondary:hover {
+            background-color: var(--bg-body);
+            border-color: #d1d5db;
+        }
+
+        /* Refined Filters */
+        .filter-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .filter-control {
+            background-color: var(--bg-body);
+            border: 1px solid transparent;
+            border-radius: var(--input-radius);
+            padding: 12px 18px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-weight: 500;
+            width: 100%;
+            transition: all 0.2s ease;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        select.filter-control {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+
+        .filter-control:focus,
+        .filter-control:hover {
+            background-color: #fff;
+            border-color: var(--border-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+            outline: none;
+        }
+
+        .search-group {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-body);
+            border-radius: var(--input-radius);
+            border: 1px solid transparent;
+            padding: 0 16px;
+            transition: all 0.2s ease;
+        }
+
+        .search-group:focus-within {
+            background-color: #fff;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 4px rgba(11, 122, 66, 0.08);
+        }
+
+        .search-group input {
+            background: transparent;
+            border: none;
+            padding: 12px 12px 12px 12px;
+            width: 100%;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .search-group input:focus {
+            outline: none;
+        }
+
+        .search-group input::placeholder {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Bulk Actions Bar */
+        .bulk-actions-bar {
+            background-color: #fff;
             border: 1px solid var(--border-color);
+            border-radius: var(--card-radius);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        /* Refined Table */
+        .table-rounded-wrapper {
+            background: #fff;
+            border-radius: var(--card-radius);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-subtle);
+            overflow: hidden;
         }
 
         .table {
@@ -192,146 +251,249 @@
         }
 
         .table thead th {
-            background-color: #f9fafb;
-            color: var(--text-muted);
-            font-weight: 600;
-            text-transform: uppercase;
+            background-color: #fff;
+            border-bottom: 2px solid var(--border-light);
+            padding: 20px 24px;
+            font-family: 'Space Grotesk', sans-serif;
             font-size: 0.75rem;
-            padding: 16px;
-            border-bottom: 1px solid var(--border-color);
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            color: var(--text-light);
+            text-transform: uppercase;
             white-space: nowrap;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .table thead th:hover {
+            color: var(--text-main);
+        }
+
+        .table thead th i {
+            font-size: 0.7rem;
+            margin-left: 6px;
+            color: #d1d5db;
         }
 
         .table tbody td {
-            padding: 16px;
+            padding: 20px 24px;
             vertical-align: middle;
             color: var(--text-main);
-            font-size: 0.95rem;
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-light);
+            transition: background-color 0.2s ease;
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table tbody tr:hover td {
+            background-color: #fafbfc;
+        }
+
+        /* Table Components */
+        .product-img-wrapper {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            padding: 4px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
         }
 
         .status-badge {
-            padding: 6px 12px;
+            padding: 6px 14px;
             border-radius: 50px;
             font-size: 0.75rem;
             font-weight: 700;
             display: inline-block;
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: 0.3px;
         }
 
         .bg-active {
             background-color: #dcfce3;
-            color: #16a34a;
+            color: #059669;
         }
 
         .bg-inactive {
             background-color: #f3f4f6;
-            color: #6b7280;
+            color: #4b5563;
         }
 
         .bg-warning-light {
-            background-color: #fffbeb;
+            background-color: #fef3c7;
             color: #d97706;
         }
 
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            background: var(--bg-body);
+            color: var(--text-main);
+            border-color: #d1d5db;
+        }
+
+        /* Custom Checkbox */
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 2px solid #d1d5db;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .custom-checkbox:checked {
+            background-color: var(--primary-green);
+            border-color: var(--primary-green);
+        }
+
+        .custom-checkbox:focus {
+            box-shadow: 0 0 0 3px rgba(11, 122, 66, 0.15);
+        }
+
+        /* Refined Pagination */
+        .pagination-wrapper {
+            padding: 16px 24px;
+            background: #fff;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pagination-custom {
+            display: flex;
+            gap: 4px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .pagination-custom .page-link {
+            border: none;
+            color: var(--text-muted);
+            background: transparent;
+            border-radius: 10px;
+            min-width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .pagination-custom .page-link:hover:not(.disabled) {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+        }
+
+        .pagination-custom .page-item.active .page-link {
+            background-color: var(--primary-green);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(11, 122, 66, 0.2);
+        }
+
+        .pagination-custom .page-item.disabled .page-link {
+            color: #d1d5db;
+            cursor: not-allowed;
+        }
+
+        /* Modal Forms */
         .form-label {
             font-size: 0.85rem;
             font-weight: 600;
             color: var(--text-main);
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
-        .form-control,
-        .form-select {
+        .modal .form-control,
+        .modal .form-select {
             border: 1px solid var(--border-color);
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 12px 16px;
             font-size: 0.95rem;
             box-shadow: none;
         }
 
-        .form-control:focus {
+        .modal .form-control:focus,
+        .modal .form-select:focus {
             border-color: var(--primary-green);
             box-shadow: 0 0 0 3px rgba(11, 122, 66, 0.1);
         }
 
-        .sidebar-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 1030;
-            display: none;
+        .nav-tabs-custom {
+            border-bottom: 2px solid var(--border-light);
+            margin-bottom: 24px;
+            gap: 8px;
+            padding: 0 12px;
         }
 
-        .sidebar-overlay.show {
-            display: block;
+        .nav-tabs-custom .nav-link {
+            border: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 14px 20px;
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+            transition: all 0.2s ease;
+        }
+
+        .nav-tabs-custom .nav-link:hover {
+            color: var(--primary-green);
+        }
+
+        .nav-tabs-custom .nav-link.active {
+            color: var(--primary-green);
+            border-bottom: 3px solid var(--primary-green);
+            background: transparent;
         }
     </style>
 </head>
 
 <body>
 
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-    <aside class="sidebar" id="sidebar">
-        <div class="sidebar-logo">
-            <a href="../index.html"><img src="../assets/img/logo.png" alt="Cedar Care Pharmacy" height="40"></a>
-        </div>
-        <nav class="sidebar-nav">
-            <a href="dashboard.html" class="nav-link-custom"><i class="fas fa-th-large"></i> Dashboard</a>
-            <a href="orders.html" class="nav-link-custom"><i class="fas fa-box"></i> Orders</a>
-            <a href="categories.html" class="nav-link-custom"><i class="fas fa-tags"></i> Categories</a>
-            <a href="products.html" class="nav-link-custom active"><i class="fas fa-pills"></i> Products</a>
-
-            <a href="#" class="nav-link-custom" id="featuredToggle">
-                <i class="fas fa-star"></i> Featured <i class="fas fa-chevron-down ms-auto"
-                    style="font-size: 0.8rem;"></i>
-            </a>
-            <ul class="nested-nav" id="featuredMenu">
-                <li><a href="featured_categories.html" class="nested-link">Featured Categories</a></li>
-                <li><a href="featured_products.html#products" class="nested-link">Featured Products</a></li>
-            </ul>
-
-            <a href="discounts.html" class="nav-link-custom"><i class="fas fa-percent"></i> Discounts</a>
-            <a href="inventory.html" class="nav-link-custom"><i class="fas fa-warehouse"></i> Inventory</a>
-            <a href="customers.html" class="nav-link-custom"><i class="fas fa-users"></i> Customers</a>
-            <a href="payments.html" class="nav-link-custom"><i class="fas fa-credit-card"></i> Payments</a>
-            <a href="email_campaigns.html" class="nav-link-custom"><i class="fas fa-envelope-open-text"></i> Email
-                Campaigns</a>
-            <a href="outreaches.html" class="nav-link-custom"><i class="fas fa-hand-holding-medical"></i> Outreaches</a>
-
-            <!-- <a href="#" class="nav-link-custom" id="settingsToggle">
-                <i class="fas fa-cog"></i> Settings <i class="fas fa-chevron-down ms-auto"
-                    style="font-size: 0.8rem;"></i>
-            </a>
-            <ul class="nested-nav" id="settingsMenu">
-                <li><a href="settings.html#general" class="nested-link">General</a></li>
-                <li><a href="settings.html#branding" class="nested-link">Branding</a></li>
-                <li><a href="settings.html#payments" class="nested-link">Payments</a></li>
-                <li><a href="settings.html#shipping" class="nested-link">Shipping</a></li>
-                <li><a href="settings.html#homepage" class="nested-link">Homepage</a></li>
-                <li><a href="settings.html#contact" class="nested-link">Contact Info</a></li>
-            </ul> -->
-
-            <a href="profile.html" class="nav-link-custom"><i class="fas fa-user-shield"></i> Profile</a>
-        </nav>
-    </aside>
+    <aside class="sidebar" id="sidebar-container"></aside>
 
     <main class="main-content">
         <header class="top-header">
             <div class="d-flex align-items-center gap-3">
                 <button class="btn border-0 d-lg-none" id="mobileMenuBtn"><i
                         class="fas fa-bars fs-4 text-dark"></i></button>
-                <h4 class="fw-bolder mb-0 d-none d-sm-block">Products</h4>
+                <h4 class="fw-bolder mb-0 d-none d-sm-block">Pharmacy Catalog</h4>
             </div>
             <div class="header-actions">
                 <div class="dropdown">
-                    <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle text-dark fw-semibold"
+                    <a href="#"
+                        class="d-flex align-items-center text-decoration-none dropdown-toggle text-dark fw-semibold"
                         data-bs-toggle="dropdown">
-                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=eef7f2&color=0b7a42" alt="Admin"
-                            class="rounded-circle me-2" width="40">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=eef7f2&color=0b7a42"
+                            alt="Admin" class="rounded-circle me-2" width="40">
                         <span class="d-none d-md-inline">Admin User</span>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm rounded-4 mt-3">
@@ -346,223 +508,637 @@
         </header>
 
         <div class="p-4 p-md-5">
-            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
-                <h3 class="fw-bolder mb-0">All Products</h3>
-                <button class="btn btn-green" data-bs-toggle="modal" data-bs-target="#addProductModal"><i
-                        class="fas fa-plus me-2"></i> Add Product</button>
-            </div>
-
-            <!-- Filters -->
-            <div class="row mb-4 g-3">
-                <div class="col-md-4">
-                    <input type="text" class="form-control shadow-sm border-0" placeholder="Search products, SKUs...">
+            <!-- Header Section -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-5 gap-3">
+                <div>
+                    <h3 class="fw-bolder mb-1">Products</h3>
+                    <p class="text-muted small mb-0">Manage your comprehensive pharmacy product catalog.</p>
                 </div>
-                <div class="col-md-3">
-                    <select class="form-select shadow-sm border-0">
-                        <option>All Categories</option>
-                        <option>Pain Management</option>
-                        <option>Cough & Cold</option>
-                    </select>
-                </div>
-                <div class="col-md-3">
-                    <select class="form-select shadow-sm border-0">
-                        <option>All Status</option>
-                        <option>Active</option>
-                        <option>Inactive</option>
-                        <option>Low Stock</option>
-                    </select>
+                <div class="d-flex gap-3">
+                    <button class="btn btn-outline-secondary bg-white"><i class="fas fa-file-export me-2"></i> Export
+                        CSV</button>
+                    <button class="btn btn-green" data-bs-toggle="modal" data-bs-target="#addProductModal"><i
+                            class="fas fa-plus me-2"></i> Add Product</button>
                 </div>
             </div>
 
-            <div class="dash-card p-0">
-                <div class="table-responsive table-rounded-wrapper border-0">
-                    <table class="table">
-                        <thead>
-                            <tr>
-                                <th>Product Details</th>
-                                <th>SKU</th>
-                                <th>Category</th>
-                                <th>Price</th>
-                                <th>Stock</th>
-                                <th>Status</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>
-                                    <div class="d-flex align-items-center gap-3">
+            <!-- Enhanced Filters -->
+            <div class="dash-card mb-4 p-4">
+                <div class="row g-4 align-items-end">
+                    <div class="col-lg-4">
+                        <span class="filter-label">Search Catalog</span>
+                        <div class="search-group">
+                            <i class="fas fa-search text-muted"></i>
+                            <input type="text" placeholder="Search Name, SKU, Barcode...">
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <span class="filter-label">Category</span>
+                        <select class="filter-control">
+                            <option>All Categories</option>
+                            <option>Analgesics</option>
+                            <option>Antibiotics</option>
+                            <option>Cough & Cold</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <span class="filter-label">Department</span>
+                        <select class="filter-control">
+                            <option>All Departments</option>
+                            <option>OTC</option>
+                            <option>Prescription (Rx)</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <span class="filter-label">Supplier</span>
+                        <select class="filter-control">
+                            <option>All Suppliers</option>
+                            <option>Emzor Pharm</option>
+                            <option>Fidson Health</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <span class="filter-label">Status</span>
+                        <select class="filter-control">
+                            <option>All Status</option>
+                            <option>Active</option>
+                            <option>Inactive</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integrated Bulk Actions Bar -->
+            <div class="bulk-actions-bar">
+                <div class="d-flex align-items-center">
+                    <div class="bg-success bg-opacity-10 text-success rounded-circle p-2 me-3 d-flex align-items-center justify-content-center"
+                        style="width: 36px; height: 36px;">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <span class="fw-bold font-space fs-5 text-dark">2</span>
+                    <span class="text-muted ms-2 fw-medium">Products Selected</span>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary bg-white border-0 shadow-sm fw-semibold">Activate</button>
+                    <button
+                        class="btn btn-outline-secondary bg-white border-0 shadow-sm fw-semibold">Deactivate</button>
+                    <div class="dropdown">
+                        <button
+                            class="btn btn-outline-secondary bg-white border-0 shadow-sm fw-semibold dropdown-toggle"
+                            data-bs-toggle="dropdown">Assign To...</button>
+                        <ul class="dropdown-menu shadow-sm border-0 rounded-4 mt-2">
+                            <li><a class="dropdown-item py-2" href="#">Category</a></li>
+                            <li><a class="dropdown-item py-2" href="#">Supplier</a></li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-danger fw-semibold border-0 shadow-sm rounded-3 px-3"><i
+                            class="fas fa-trash-alt"></i></button>
+                </div>
+            </div>
+
+            <!-- Enhanced Table -->
+            <div class="table-responsive table-rounded-wrapper border-0">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th class="text-center" style="width: 60px;">
+                                <input class="form-check-input custom-checkbox shadow-none" type="checkbox">
+                            </th>
+                            <th>Product Details <i class="fas fa-sort"></i></th>
+                            <th>Identifiers <i class="fas fa-sort"></i></th>
+                            <th>Organization <i class="fas fa-sort"></i></th>
+                            <th>Supplier <i class="fas fa-sort"></i></th>
+                            <th>Pricing (₦) <i class="fas fa-sort"></i></th>
+                            <th>Status <i class="fas fa-sort"></i></th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-center"><input class="form-check-input custom-checkbox shadow-none"
+                                    type="checkbox"></td>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="product-img-wrapper">
                                         <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=100"
-                                            class="border rounded-3 p-1 bg-white" width="45" height="45"
-                                            style="object-fit: contain;">
-                                        <div class="fw-bold text-dark">UniPlex Douon Syrup</div>
+                                            alt="Product">
                                     </div>
-                                </td>
-                                <td class="text-muted small">UP-001</td>
-                                <td>Pain Management</td>
-                                <td class="fw-semibold">₦950.00</td>
-                                <td><span class="badge bg-light text-dark border">45</span></td>
-                                <td><span class="status-badge bg-active">Active</span></td>
-                                <td>
-                                    <button class="btn btn-sm btn-light border me-1"><i
-                                            class="fas fa-edit text-muted"></i></button>
-                                    <button class="btn btn-sm btn-light border text-danger"><i
-                                            class="fas fa-trash-alt"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="d-flex align-items-center gap-3">
+                                    <div>
+                                        <div class="fw-bold text-dark fs-6">UniPlex Douon Syrup</div>
+                                        <small class="text-muted fw-medium">Paracetamol 500mg</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold font-space text-dark">UP-001</div>
+                                <small class="text-muted font-space">890123456789</small>
+                            </td>
+                            <td>
+                                <div class="fw-semibold text-dark">Analgesics</div>
+                                <small class="text-muted">OTC</small>
+                            </td>
+                            <td><span class="fw-semibold text-muted">Emzor Pharm</span></td>
+                            <td>
+                                <div class="fw-bold font-space fs-6 text-dark">950.00</div>
+                                <small class="text-muted font-space">600.00 Cost</small>
+                            </td>
+                            <td><span class="status-badge bg-active">ACTIVE</span></td>
+                            <td class="text-end pe-4">
+                                <div class="d-flex justify-content-end gap-2">
+                                    <button class="action-btn"><i class="far fa-edit"></i></button>
+                                    <div class="dropdown">
+                                        <button class="action-btn" data-bs-toggle="dropdown"><i
+                                                class="fas fa-ellipsis-v"></i></button>
+                                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-4 mt-2">
+                                            <li><a class="dropdown-item py-2 fw-medium" href="#"><i
+                                                        class="far fa-eye me-2 text-muted"></i> View Details</a></li>
+                                            <li><a class="dropdown-item py-2 fw-medium" href="#"><i
+                                                        class="far fa-copy me-2 text-muted"></i> Duplicate</a></li>
+                                            <li><a class="dropdown-item py-2 fw-medium" href="#"><i
+                                                        class="fas fa-archive me-2 text-muted"></i> Archive</a></li>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li><a class="dropdown-item py-2 fw-medium text-danger" href="#"><i
+                                                        class="far fa-trash-alt me-2"></i> Delete</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- Sample Row 2 -->
+                        <tr>
+                            <td class="text-center"><input class="form-check-input custom-checkbox shadow-none"
+                                    type="checkbox"></td>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="product-img-wrapper">
                                         <img src="https://images.unsplash.com/photo-1628771065518-0d82f1938462?w=100"
-                                            class="border rounded-3 p-1 bg-white" width="45" height="45"
-                                            style="object-fit: contain;">
-                                        <div class="fw-bold text-dark">Boska Analgesics</div>
+                                            alt="Product">
                                     </div>
-                                </td>
-                                <td class="text-muted small">BK-092</td>
-                                <td>Pain Management</td>
-                                <td class="fw-semibold">₦1,400.00</td>
-                                <td><span class="badge bg-danger text-white border border-danger">0</span></td>
-                                <td><span class="status-badge bg-inactive">Out of Stock</span></td>
-                                <td>
-                                    <button class="btn btn-sm btn-light border me-1"><i
-                                            class="fas fa-edit text-muted"></i></button>
-                                    <button class="btn btn-sm btn-light border text-danger"><i
-                                            class="fas fa-trash-alt"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="d-flex align-items-center gap-3">
-                                        <img src="https://images.unsplash.com/photo-1550831107-1553da8c8464?w=100"
-                                            class="border rounded-3 p-1 bg-white" width="45" height="45"
-                                            style="object-fit: contain;">
-                                        <div class="fw-bold text-dark">Befihve Balsam 200ML</div>
+                                    <div>
+                                        <div class="fw-bold text-dark fs-6">Boska Analgesics</div>
+                                        <small class="text-muted fw-medium">Ibuprofen 400mg</small>
                                     </div>
-                                </td>
-                                <td class="text-muted small">BB-104</td>
-                                <td>Cough & Cold</td>
-                                <td class="fw-semibold">₦7,500.00</td>
-                                <td><span class="badge bg-warning text-dark border border-warning">3</span></td>
-                                <td><span class="status-badge bg-warning-light">Low Stock</span></td>
-                                <td>
-                                    <button class="btn btn-sm btn-light border me-1"><i
-                                            class="fas fa-edit text-muted"></i></button>
-                                    <button class="btn btn-sm btn-light border text-danger"><i
-                                            class="fas fa-trash-alt"></i></button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold font-space text-dark">BK-092</div>
+                                <small class="text-muted font-space">890987654321</small>
+                            </td>
+                            <td>
+                                <div class="fw-semibold text-dark">Analgesics</div>
+                                <small class="text-muted">OTC</small>
+                            </td>
+                            <td><span class="fw-semibold text-muted">Dexa Medica</span></td>
+                            <td>
+                                <div class="fw-bold font-space fs-6 text-dark">1,400.00</div>
+                                <small class="text-muted font-space">1,100.00 Cost</small>
+                            </td>
+                            <td><span class="status-badge bg-inactive">INACTIVE</span></td>
+                            <td class="text-end pe-4">
+                                <div class="d-flex justify-content-end gap-2">
+                                    <button class="action-btn"><i class="far fa-edit"></i></button>
+                                    <div class="dropdown">
+                                        <button class="action-btn" data-bs-toggle="dropdown"><i
+                                                class="fas fa-ellipsis-v"></i></button>
+                                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-4 mt-2">
+                                            <li><a class="dropdown-item py-2 fw-medium" href="#"><i
+                                                        class="far fa-eye me-2 text-muted"></i> View Details</a></li>
+                                            <li><a class="dropdown-item py-2 fw-medium" href="#"><i
+                                                        class="far fa-copy me-2 text-muted"></i> Duplicate</a></li>
+                                            <li><a class="dropdown-item py-2 fw-medium" href="#"><i
+                                                        class="fas fa-archive me-2 text-muted"></i> Archive</a></li>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li><a class="dropdown-item py-2 fw-medium text-danger" href="#"><i
+                                                        class="far fa-trash-alt me-2"></i> Delete</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Polished Pagination -->
+                <div class="pagination-wrapper">
+                    <span class="small fw-medium text-muted">Showing <span class="text-dark fw-bold font-space">1</span>
+                        to <span class="text-dark fw-bold font-space">10</span> of <span
+                            class="text-dark fw-bold font-space">45</span> products</span>
+                    <nav>
+                        <ul class="pagination-custom">
+                            <li class="page-item disabled"><a class="page-link" href="#"><i
+                                        class="fas fa-chevron-left fs-6"></i></a></li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item"><a class="page-link" href="#"><i
+                                        class="fas fa-ellipsis-h text-muted opacity-50"></i></a></li>
+                            <li class="page-item"><a class="page-link" href="#">5</a></li>
+                            <li class="page-item"><a class="page-link" href="#"><i
+                                        class="fas fa-chevron-right fs-6"></i></a></li>
+                        </ul>
+                    </nav>
                 </div>
             </div>
         </div>
     </main>
 
-    <!-- Modal: Add Product -->
+    <!-- Modal: Add / Edit Product (Untouched functionality, updated inputs) -->
     <div class="modal fade" id="addProductModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-xl modal-dialog-centered">
-            <div class="modal-content" style="border-radius: var(--card-radius); border: none;">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content" style="border-radius: var(--card-radius); border: none; height: 90vh;">
                 <div class="modal-header border-bottom p-4 pb-3">
-                    <h5 class="modal-title fw-bold">Add New Product</h5>
+                    <h5 class="modal-title fw-bolder">Add New Product</h5>
                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"
                         aria-label="Close"></button>
                 </div>
-                <div class="modal-body p-4 bg-light">
-                    <form class="row g-4">
-                        <div class="col-lg-8">
-                            <div class="dash-card mb-4">
-                                <h6 class="fw-bold border-bottom pb-2 mb-3">General Info</h6>
-                                <div class="mb-3">
-                                    <label class="form-label">Product Name</label>
-                                    <input type="text" class="form-control" placeholder="Product name">
-                                </div>
-                                <div class="row g-3 mb-3">
-                                    <div class="col-md-6">
-                                        <label class="form-label">SKU</label>
-                                        <input type="text" class="form-control" placeholder="e.g. PRD-001">
+                <div class="modal-body p-0 bg-light">
+                    <form class="h-100 d-flex flex-column">
+
+                        <!-- Tabs Navigation -->
+                        <div class="bg-white px-4 pt-3 border-bottom">
+                            <ul class="nav nav-tabs nav-tabs-custom" id="productTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="basic-tab" data-bs-toggle="tab"
+                                        data-bs-target="#basic" type="button" role="tab">1. Basic Info</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="pricing-tab" data-bs-toggle="tab"
+                                        data-bs-target="#pricing" type="button" role="tab">2. Pricing</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="pharmacy-tab" data-bs-toggle="tab"
+                                        data-bs-target="#pharmacy" type="button" role="tab">3. Pharmacy Info</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="packaging-tab" data-bs-toggle="tab"
+                                        data-bs-target="#packaging" type="button" role="tab">4. Packaging &
+                                        Units</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="media-tab" data-bs-toggle="tab" data-bs-target="#media"
+                                        type="button" role="tab">5. Media</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="additional-tab" data-bs-toggle="tab"
+                                        data-bs-target="#additional" type="button" role="tab">6. Additional
+                                        Info</button>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Tabs Content -->
+                        <div class="tab-content flex-grow-1 overflow-auto p-4" id="productTabsContent">
+
+                            <!-- Tab 1: Basic Information -->
+                            <div class="tab-pane fade show active" id="basic" role="tabpanel">
+                                <div class="dash-card mx-auto" style="max-width: 800px; padding: 40px;">
+                                    <h5 class="fw-bolder border-bottom pb-3 mb-4">Basic Information</h5>
+                                    <div class="mb-4">
+                                        <label class="form-label">Product Name <span
+                                                class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" placeholder="e.g., Paracetamol 500mg"
+                                            required>
                                     </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label">Brand</label>
-                                        <input type="text" class="form-control" placeholder="Brand name">
+                                    <div class="row g-4 mb-4">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Generic Name</label>
+                                            <input type="text" class="form-control" placeholder="e.g., Acetaminophen">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Brand Name</label>
+                                            <input type="text" class="form-control" placeholder="e.g., Emzor">
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="mb-3">
-                                    <label class="form-label">Short Description</label>
-                                    <textarea class="form-control" rows="2" placeholder="Brief summary..."></textarea>
-                                </div>
-                                <div>
-                                    <label class="form-label">Full Description</label>
-                                    <textarea class="form-control" rows="4"
-                                        placeholder="Detailed product information..."></textarea>
+                                    <div class="row g-4 mb-4">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Category</label>
+                                            <select class="form-select">
+                                                <option value="">Select Category</option>
+                                                <option>Analgesics</option>
+                                                <option>Antibiotics</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Department</label>
+                                            <select class="form-select">
+                                                <option value="">Select Department</option>
+                                                <option>Over the Counter (OTC)</option>
+                                                <option>Prescription (Rx)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="form-label">Short Description</label>
+                                        <textarea class="form-control" rows="2"
+                                            placeholder="Brief summary..."></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="form-label">Full Description</label>
+                                        <textarea class="form-control" rows="4"
+                                            placeholder="Detailed product information..."></textarea>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="dash-card">
-                                <h6 class="fw-bold border-bottom pb-2 mb-3">Pricing & Inventory</h6>
-                                <div class="row g-3 mb-3">
-                                    <div class="col-md-6">
-                                        <label class="form-label">Regular Price (₦)</label>
-                                        <input type="number" class="form-control" placeholder="0.00">
+                            <!-- Tab 2: Pricing -->
+                            <div class="tab-pane fade" id="pricing" role="tabpanel">
+                                <div class="dash-card mx-auto" style="max-width: 800px; padding: 40px;">
+                                    <h5 class="fw-bolder border-bottom pb-3 mb-4">Pricing Strategy</h5>
+                                    <div class="row g-4 mb-4">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Cost Price (₦) <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="number" class="form-control font-space fw-bold fs-5"
+                                                placeholder="0.00" min="0" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Selling Price (₦) <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="number"
+                                                class="form-control font-space fw-bold fs-5 text-success"
+                                                placeholder="0.00" min="0" required>
+                                        </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label">Discount Price (₦) <span
-                                                class="text-muted fw-normal">- Optional</span></label>
-                                        <input type="number" class="form-control" placeholder="0.00">
+                                    <div class="row g-4 mb-4">
+                                        <div class="col-md-4">
+                                            <label class="form-label">Tax / VAT (%)</label>
+                                            <input type="number" class="form-control font-space" placeholder="7.5"
+                                                min="0">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Markup Percentage (%)</label>
+                                            <input type="number" class="form-control font-space"
+                                                placeholder="Target markup">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label text-success">Profit Margin (Auto)</label>
+                                            <div class="input-group">
+                                                <input type="text"
+                                                    class="form-control font-space fw-bold bg-light border-end-0"
+                                                    value="35.5" readonly>
+                                                <span
+                                                    class="input-group-text bg-light border-start-0 text-success fw-bold font-space">%</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="row g-3">
-                                    <div class="col-md-6">
-                                        <label class="form-label">Stock Quantity</label>
-                                        <input type="number" class="form-control" placeholder="0">
+                            </div>
+
+                            <!-- Tab 3: Pharmacy Info -->
+                            <div class="tab-pane fade" id="pharmacy" role="tabpanel">
+                                <div class="dash-card mx-auto" style="max-width: 800px; padding: 40px;">
+                                    <h5 class="fw-bolder border-bottom pb-3 mb-4">Identifiers & Pharmacological Info
+                                    </h5>
+                                    <div class="row g-4 mb-4">
+                                        <div class="col-md-6">
+                                            <label class="form-label">SKU (Must be unique) <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" class="form-control font-space"
+                                                placeholder="e.g., PRD-001" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Barcode / UPC (Must be unique)</label>
+                                            <input type="text" class="form-control font-space"
+                                                placeholder="Scan or enter barcode">
+                                        </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label">Minimum Stock Alert</label>
-                                        <input type="number" class="form-control" placeholder="10">
+                                    <div class="row g-4 mb-4">
+                                        <div class="col-md-4">
+                                            <label class="form-label">Dosage Form</label>
+                                            <select class="form-select">
+                                                <option>Tablet</option>
+                                                <option>Syrup</option>
+                                                <option>Capsule</option>
+                                                <option>Injection</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Strength</label>
+                                            <input type="text" class="form-control" placeholder="e.g., 500mg, 10ml">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Presentation</label>
+                                            <input type="text" class="form-control" placeholder="e.g., Pack of 10">
+                                        </div>
+                                    </div>
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Manufacturer</label>
+                                            <input type="text" class="form-control" placeholder="Manufacturer name">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Primary Supplier</label>
+                                            <select class="form-select">
+                                                <option>Select Supplier</option>
+                                                <option>Emzor Pharmaceuticals</option>
+                                                <option>Fidson Healthcare</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tab 4: Packaging & Units -->
+                            <div class="tab-pane fade" id="packaging" role="tabpanel">
+                                <div class="dash-card mx-auto" style="max-width: 800px; padding: 40px;">
+                                    <div
+                                        class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+                                        <h5 class="fw-bolder mb-0">Selling Units & Packaging</h5>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary"><i
+                                                class="fas fa-plus me-1"></i> Add Sub-Unit</button>
+                                    </div>
+
+                                    <div class="p-4 bg-light rounded-4 border mb-3">
+                                        <span class="badge bg-secondary mb-3 px-3 py-2 rounded-pill font-space">BASE
+                                            UNIT (LARGEST)</span>
+                                        <div class="row g-3 align-items-end">
+                                            <div class="col-md-4">
+                                                <label class="form-label small">Unit Name</label>
+                                                <input type="text" class="form-control bg-white" value="Carton"
+                                                    readonly>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label small">Qty (Self)</label>
+                                                <input type="number" class="form-control bg-white font-space fw-bold"
+                                                    value="1" readonly>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label small">Selling Price (₦)</label>
+                                                <input type="number" class="form-control font-space bg-white"
+                                                    placeholder="Base price">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-center text-muted my-3"><i
+                                            class="fas fa-arrow-down opacity-50"></i></div>
+
+                                    <div
+                                        class="p-4 bg-white rounded-4 border border-success mb-3 position-relative shadow-sm">
+                                        <button type="button"
+                                            class="btn-close position-absolute top-0 end-0 m-3 shadow-none"></button>
+                                        <div class="row g-3 align-items-end">
+                                            <div class="col-md-4">
+                                                <label class="form-label small">Sub-Unit Name</label>
+                                                <input type="text" class="form-control" placeholder="e.g., Box"
+                                                    value="Box">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label small">Qty per Carton</label>
+                                                <input type="number" class="form-control font-space fw-bold"
+                                                    placeholder="e.g., 10" value="10">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label small">Selling Price (₦)</label>
+                                                <input type="number" class="form-control font-space"
+                                                    placeholder="Price per Box">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tab 5: Media -->
+                            <div class="tab-pane fade" id="media" role="tabpanel">
+                                <div class="dash-card mx-auto" style="max-width: 800px; padding: 40px;">
+                                    <h5 class="fw-bolder border-bottom pb-3 mb-4">Product Images</h5>
+
+                                    <div class="border border-2 border-dashed rounded-4 p-5 text-center bg-light mb-5"
+                                        style="cursor: pointer; border-color: #cbd5e1;">
+                                        <i class="fas fa-cloud-upload-alt fs-1 text-success opacity-75 mb-3"></i>
+                                        <h5 class="fw-bold">Drag & Drop Images Here</h5>
+                                        <p class="text-muted mb-0">or <span
+                                                class="text-success fw-bold text-decoration-underline">Browse
+                                                files</span> from your computer</p>
+                                        <input type="file" class="d-none" multiple>
+                                    </div>
+
+                                    <h6 class="fw-bold mb-3 fs-6">Uploaded Images</h6>
+                                    <div class="d-flex gap-4 flex-wrap">
+                                        <!-- Primary Image -->
+                                        <div class="position-relative border rounded-4 p-2 border-success bg-success bg-opacity-10 shadow-sm"
+                                            style="width: 140px; height: 140px;">
+                                            <span
+                                                class="badge bg-success position-absolute top-0 start-0 m-2 rounded-pill font-space"
+                                                style="font-size: 0.6rem;">PRIMARY</span>
+                                            <button type="button"
+                                                class="btn-close position-absolute top-0 end-0 m-2 bg-white rounded-circle shadow-sm"
+                                                style="font-size: 0.6rem; padding: 6px;"></button>
+                                            <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=150"
+                                                class="w-100 h-100 rounded-3" style="object-fit: contain;">
+                                        </div>
+                                        <!-- Secondary Image -->
+                                        <div class="position-relative border rounded-4 p-2 bg-white shadow-sm"
+                                            style="width: 140px; height: 140px;">
+                                            <button type="button"
+                                                class="btn-close position-absolute top-0 end-0 m-2 bg-light rounded-circle shadow-sm"
+                                                style="font-size: 0.6rem; padding: 6px;"></button>
+                                            <img src="https://images.unsplash.com/photo-1628771065518-0d82f1938462?w=150"
+                                                class="w-100 h-100 rounded-3" style="object-fit: contain;">
+                                            <div class="position-absolute bottom-0 start-0 w-100 text-center pb-2">
+                                                <button type="button"
+                                                    class="btn btn-sm btn-light border py-1 px-3 rounded-pill fw-semibold"
+                                                    style="font-size: 0.7rem;">Set Primary</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tab 6: Additional Info & Future Ready -->
+                            <div class="tab-pane fade" id="additional" role="tabpanel">
+                                <div class="dash-card mx-auto" style="max-width: 800px; padding: 40px;">
+                                    <h5 class="fw-bolder border-bottom pb-3 mb-4">Visibility & Notes</h5>
+
+                                    <div class="row g-4 mb-4">
+                                        <div class="col-md-6">
+                                            <div
+                                                class="form-check form-switch bg-light p-4 rounded-4 border d-flex align-items-center">
+                                                <input class="form-check-input ms-0 me-3 shadow-none fs-4 mt-0"
+                                                    type="checkbox" id="statusCheck" checked>
+                                                <label class="form-check-label fw-bold text-success mb-0"
+                                                    for="statusCheck">Active Status</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div
+                                                class="form-check form-switch bg-light p-4 rounded-4 border d-flex align-items-center">
+                                                <input class="form-check-input ms-0 me-3 shadow-none fs-4 mt-0"
+                                                    type="checkbox" id="featuredCheck">
+                                                <label class="form-check-label fw-bold mb-0"
+                                                    for="featuredCheck">Featured Product</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label class="form-label">Assign to Featured Category (Optional)</label>
+                                        <select class="form-select">
+                                            <option value="">None</option>
+                                            <option>Seasonal Promotions</option>
+                                            <option>Top Sellers</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-5">
+                                        <label class="form-label">Internal Notes</label>
+                                        <textarea class="form-control" rows="3"
+                                            placeholder="Notes for staff..."></textarea>
+                                    </div>
+
+                                    <!-- Future Ready Architecture -->
+                                    <h6 class="fw-bolder border-bottom pb-3 mb-4 text-muted"><i
+                                            class="fas fa-microchip me-2"></i> Advanced Classifications</h6>
+                                    <p class="small text-muted mb-4">Enable specific pharmacy operational tracking
+                                        modules for this product.</p>
+
+                                    <div class="row g-3">
+                                        <div class="col-sm-6">
+                                            <div class="form-check d-flex align-items-center bg-light p-3 rounded-3">
+                                                <input class="form-check-input custom-checkbox shadow-none me-3 mt-0"
+                                                    type="checkbox" id="batchTracking">
+                                                <label class="form-check-label fw-semibold" for="batchTracking">Require
+                                                    Batch Tracking</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-check d-flex align-items-center bg-light p-3 rounded-3">
+                                                <input class="form-check-input custom-checkbox shadow-none me-3 mt-0"
+                                                    type="checkbox" id="expiryTracking">
+                                                <label class="form-check-label fw-semibold" for="expiryTracking">Track
+                                                    Expiry Dates</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div
+                                                class="form-check d-flex align-items-center bg-light p-3 rounded-3 border border-danger border-opacity-25">
+                                                <input class="form-check-input custom-checkbox shadow-none me-3 mt-0"
+                                                    type="checkbox" id="rxOnly">
+                                                <label class="form-check-label fw-semibold text-danger"
+                                                    for="rxOnly">Prescription Only (Rx)</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div
+                                                class="form-check d-flex align-items-center bg-light p-3 rounded-3 border border-danger border-opacity-25">
+                                                <input class="form-check-input custom-checkbox shadow-none me-3 mt-0"
+                                                    type="checkbox" id="controlledDrug">
+                                                <label class="form-check-label fw-semibold text-danger"
+                                                    for="controlledDrug">Controlled Drug</label>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="col-lg-4">
-                            <div class="dash-card mb-4">
-                                <h6 class="fw-bold border-bottom pb-2 mb-3">Organization</h6>
-                                <div class="mb-3">
-                                    <label class="form-label">Category</label>
-                                    <select class="form-select">
-                                        <option>Select Category</option>
-                                        <option>Pain Management</option>
-                                        <option>Cough & Cold</option>
-                                    </select>
-                                </div>
-                                <div class="form-check form-switch mb-3 bg-light p-3 rounded border">
-                                    <input class="form-check-input ms-0 me-3 shadow-none fs-5" type="checkbox"
-                                        id="featuredCheck">
-                                    <label class="form-check-label fw-bold" for="featuredCheck">Featured Product</label>
-                                </div>
-                                <div class="form-check form-switch bg-light p-3 rounded border">
-                                    <input class="form-check-input ms-0 me-3 shadow-none fs-5" type="checkbox"
-                                        id="statusCheck" checked>
-                                    <label class="form-check-label fw-bold text-success" for="statusCheck">Active
-                                        Status</label>
-                                </div>
-                            </div>
-
-                            <div class="dash-card">
-                                <h6 class="fw-bold border-bottom pb-2 mb-3">Product Images</h6>
-                                <div class="border border-2 border-dashed rounded-3 p-4 text-center bg-light mb-3">
-                                    <i class="fas fa-cloud-upload-alt fs-2 text-muted mb-2"></i>
-                                    <p class="small text-muted mb-0">Drag & Drop or <span
-                                            class="text-success fw-bold">Browse</span></p>
-                                    <input type="file" class="d-none">
-                                </div>
-                                <small class="text-muted d-block text-center">First image will be the display
-                                    image.</small>
-                            </div>
-                        </div>
-
-                        <div class="col-12 mt-4 text-end border-top pt-4">
-                            <button type="button" class="btn btn-light border px-4 fw-bold me-2"
+                        <!-- Modal Footer -->
+                        <div class="bg-white p-4 border-top text-end mt-auto">
+                            <button type="button" class="btn btn-outline-secondary px-4 fw-bold me-2 bg-white"
                                 data-bs-dismiss="modal">Cancel</button>
                             <button type="submit" class="btn btn-green px-5">Save Product</button>
                         </div>
@@ -572,26 +1148,17 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Sidebar Script Init -->
+    <script src="../components/sidebar.js"></script>
     <script>
-        const toggles = [{ btn: 'featuredToggle', menu: 'featuredMenu' }, { btn: 'settingsToggle', menu: 'settingsMenu' }];
-        toggles.forEach(t => {
-            const btn = document.getElementById(t.btn);
-            const menu = document.getElementById(t.menu);
-            if (btn && menu) {
-                btn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    menu.classList.toggle('show');
-                    btn.querySelector('.fa-chevron-down').style.transform = menu.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0)';
-                });
-            }
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = new SidebarComponent('sidebar-container');
+            sidebar.render();
         });
-        const sidebar = document.getElementById('sidebar');
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const sidebarOverlay = document.getElementById('sidebarOverlay');
-        mobileMenuBtn.addEventListener('click', () => { sidebar.classList.add('mobile-open'); sidebarOverlay.classList.add('show'); });
-        sidebarOverlay.addEventListener('click', () => { sidebar.classList.remove('mobile-open'); sidebarOverlay.classList.remove('show'); });
     </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
